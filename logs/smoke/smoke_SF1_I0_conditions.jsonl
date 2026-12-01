@@ -1,0 +1,2 @@
+{"K": "K04", "query": "Q2", "form": "R", "sf": "SF1", "level": "I0", "times_ms": [29.654, 35.609, 26.02, 37.431, 34.76], "status": "selesai", "n_planned": 5, "plan_structure_match": true, "n": 5, "median_ms": 34.76, "min_ms": 26.02, "max_ms": 37.431, "rho": 0.3282796317606444}
+{"K": "K01", "query": "Q2", "form": "O", "sf": "SF1", "level": "I0", "times_ms": [39.345, 37.904, 68.404, 39.475, 40.374], "status": "selesai", "n_planned": 5, "plan_structure_match": true, "n": 5, "median_ms": 39.475, "min_ms": 37.904, "max_ms": 68.404, "rho": 0.7726409119696008}
