@@ -1,0 +1,6 @@
+{"K": "K04", "query": "Q2", "form": "R", "sf": "SF1", "level": "I0", "times_ms": [349.354, 231.501, 234.657, 234.011, 233.514], "status": "selesai", "n_planned": 5, "plan_structure_match": true, "n": 5, "median_ms": 234.011, "min_ms": 231.501, "max_ms": 349.354, "rho": 0.5036216246244833}
+{"K": "K13", "query": "Q17", "form": "O", "sf": "SF1", "level": "I0", "times_ms": [], "status": "tersensor", "bound_ms_geq": 600000, "plan_note": "plan tanpa ANALYZE"}
+{"K": "K01", "query": "Q2", "form": "O", "sf": "SF1", "level": "I0", "times_ms": [228.534, 227.473, 225.549, 227.24, 227.601], "status": "selesai", "n_planned": 5, "plan_structure_match": true, "n": 5, "median_ms": 227.473, "min_ms": 225.549, "max_ms": 228.534, "rho": 0.01312243650894825}
+{"K": "K16", "query": "Q17", "form": "R", "sf": "SF1", "level": "I0", "times_ms": [], "status": "gagal_teknis", "n_planned": 5}
+{"K": "K25", "query": "Q20", "form": "O", "sf": "SF1", "level": "I0", "times_ms": [], "status": "tersensor", "bound_ms_geq": 600000, "plan_note": "plan tanpa ANALYZE"}
+{"K": "K28", "query": "Q20", "form": "R", "sf": "SF1", "level": "I0", "times_ms": [1376.558, 1375.189, 1470.079, 1483.678, 1376.759], "status": "selesai", "n_planned": 5, "plan_structure_match": true, "n": 5, "median_ms": 1376.759, "min_ms": 1375.189, "max_ms": 1483.678, "rho": 0.07880028385505382}
