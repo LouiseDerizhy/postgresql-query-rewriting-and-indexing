@@ -133,3 +133,18 @@ K05 run4 (21:40:00,876-01,379; wall 503 ms vs 401-409 ms pada eksekusi lain; exe
 K14 run3 (21:40:59,243-21:41:01,383; wall 2140 ms vs 1840-1850 ms; execution time 2058,131 ms vs median 1767,748 ms, +16%): satu sampel beban 24,2% pada 21:41:01,432; sampel 18,1% pada 21:40:57,410 tidak disertai lonjakan pada run2; Core Clocks 2492-2495 MHz; suhu ≤ 49 °C; throttling Yes 0.
 Kesimpulan: penyebab kedua lonjakan tidak teridentifikasi pada log HWiNFO; resolusi 1 detik tidak memadai untuk eksekusi 0,4 detik. Tidak ada kegagalan teknis menurut kriteria 19e; tidak ada pengulangan. Lonjakan tetap masuk perhitungan ρ dan δ.
 Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 ~22:40 | analisis plan K14 dan K26 (blok I1; tanpa eksekusi baru) | SELESAI
+Sumber: logs\g3_lingkungan2\raw\K14_plan.json dan K26_plan.json; ringkasan dengan script\plan_summarize.py (SHA-256 ⚠ isi dari Get-FileHash).
+K14 (Q17-O, I1): Hash Join antara Seq Scan lineitem (6001215 baris) dan Hash part (204 baris); SubPlan 1 dievaluasi 6088 kali lewat Bitmap Index Scan USING ix1_lineitem_partkey (±30,7 baris per panggilan). Execution Time pada berkas plan (timing menyala) 2010,261 ms; median pengukuran (TIMING OFF) 1767,748 ms.
+K26 (Q20-O, I1): SubPlan 1 dievaluasi 8508 kali lewat Bitmap Heap Scan pada lineitem dengan BitmapAnd ix1_lineitem_partkey dan ix1_lineitem_suppkey (±1,14 baris per panggilan); join lain memakai pk_partsupp dan ix1_supplier_nationkey. Execution Time pada berkas plan 845,112 ms; median pengukuran 847,410 ms.
+Belum diperiksa: plan I0 (K13, K25) dan plan R (K17, K29, K16, K28). Tidak ada klaim mekanisme sebelum plan itu dibaca.
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 ~22:50 ⚠ | analisis plan blok I0 dan I1 (tanpa eksekusi baru) | SELESAI
+Sumber: logs\g3_lingkungan2\raw\K13_plan_noanalyze.json, K25_plan_noanalyze.json, K14_plan.json, K16_plan.json, K17_plan.json, K26_plan.json, K28_plan.json, K29_plan.json; ringkasan dengan script\plan_summarize.py (SHA-256 51ED74B05F044DCAD64BAC25F6AC5D0F9285BB01D9E0DE8CCC8D65EFEA525D69). Plan I0 untuk K13 dan K25 tanpa ANALYZE: hanya perkiraan.
+O: pada I0 (K13, K25) SubPlan 1 = Seq Scan lineitem per evaluasi. Pada I1 (K14, K26) SubPlan 1 dievaluasi 6088 dan 8508 kali lewat Bitmap Index Scan (ix1_lineitem_partkey; K26 juga BitmapAnd dengan ix1_lineitem_suppkey).
+R: pada kedua level (K16, K17, K28, K29) lineitem dipindai penuh dan di-agregasi untuk semua grup (Q17: 200000 grup untuk 204 part; Q20: 909455 baris menjadi 543210 grup). K16 (I0) menghitung agregat itu pada tiga proses (loops 3). K17 (I1) memakai Index Scan ix1_lineitem_partkey 204 kali pada sisi luar. K29 tidak memakai ix1_lineitem_*; hanya ix1_supplier_nationkey.
+Execution Time berkas plan (timing menyala) vs median pengukuran (TIMING OFF), ms: K14 2010,261 vs 1767,748; K26 845,112 vs 847,410; K17 4688,223 vs 4432,686; K29 2008,65 vs 1956,249; K16 5919,604 vs 5885,379; K28 2272,968 vs 2197,664.
+Batas: struktur plan saja; waktu per node tidak diukur (TIMING OFF). Berlaku pada SF1 dan konfigurasi yang diuji.
+Penyimpangan protokol: tidak ada.
