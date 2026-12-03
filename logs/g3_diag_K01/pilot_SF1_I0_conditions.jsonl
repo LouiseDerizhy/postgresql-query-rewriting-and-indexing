@@ -1,0 +1,1 @@
+{"K": "K01", "query": "Q2", "form": "O", "sf": "SF1", "level": "I0", "times_ms": [359.807, 358.992, 359.973, 361.943, 358.322], "status": "selesai", "n_planned": 5, "plan_structure_match": true, "n": 5, "median_ms": 359.807, "min_ms": 358.322, "max_ms": 361.943, "rho": 0.01006372861006034}
