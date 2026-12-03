@@ -1,0 +1,30 @@
+\set ON_ERROR_STOP on
+\set VERBOSITY verbose
+SET statement_timeout = 600000;
+SET track_io_timing = off;
+\echo @@SETTINGS
+SELECT name || '=' || setting FROM pg_settings WHERE name IN ('statement_timeout','track_io_timing','jit','work_mem','shared_buffers','max_parallel_workers_per_gather','random_page_cost','autovacuum','server_version') ORDER BY name;
+\echo @@JSON
+EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, FORMAT JSON) SELECT s_name, s_address
+FROM supplier, nation
+WHERE s_suppkey IN (
+      SELECT ps_suppkey
+      FROM partsupp
+      WHERE ps_partkey IN (
+            SELECT p_partkey
+            FROM part
+            WHERE p_name LIKE 'forest%'
+      )
+        AND ps_availqty > (
+            SELECT 0.5 * SUM(l_quantity)
+            FROM lineitem
+            WHERE l_partkey = ps_partkey
+              AND l_suppkey = ps_suppkey
+              AND l_shipdate >= DATE '1994-01-01'
+              AND l_shipdate < DATE '1994-01-01' + INTERVAL '1 year'
+      )
+  )
+  AND s_nationkey = n_nationkey
+  AND n_name = 'CANADA'
+ORDER BY s_name;
+\echo @@END

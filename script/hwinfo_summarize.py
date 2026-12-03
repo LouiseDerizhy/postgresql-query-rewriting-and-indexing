@@ -96,7 +96,7 @@ def main():
     i_load = idx(lambda h: h.strip().startswith("Total CPU Usage"))
     i_temp = idx(
         lambda h: (
-            "[°C]" in h
+            re.search(r"\[[^\]]{0,3}C\]", h)
             and (h.startswith("Core") or h.startswith("CPU Package"))
             and "Distance" not in h
             and "TjMAX" not in h

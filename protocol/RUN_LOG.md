@@ -175,3 +175,27 @@ Kesimpulan: lonjakan tidak berasosiasi dengan perbedaan buffer, memori, temp, at
 delta_count.py (16 kondisi layak; kelayakan terpenuhi): rho tertinggi 0,3624 (K06, Q2-R, I2); delta_SF1 = 0,40; theta = 1,40. rho terurut: K06 0,362; K04 0,262; K05 0,238; K14 0,168; K16 0,109; K18 0,104; K29 0,056; K02 0,044; K27 0,036; K15 0,021; K01 0,019; K03 0,018; K17 0,014; K30 0,013; K28 0,013; K26 0,008.
 Jumlah warm-up: tetap 1 untuk SF1 (⚠ final pada G3 setelah pilot SF10; lonjakan tidak berposisi tetap).
 Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 23:22:36 | pemeriksaan lingkungan dan pembuatan indeks I1 lalu I2 pada tpch_sf10 (pilot SF10) | SELESAI
+Pemeriksaan (23:22:36): Defender RealTimeProtectionEnabled False, AntivirusEnabled True; PERFBOOSTMODE AC = 0x00000000 (powercfg /qh); skema High performance (6fecc5ae-f350-48a5-b669-b472cb895ccf); SHA-256 script\runner.py = 3F5CDD90D62C294E1942F6B5532A52625A81B7E94C9BF66EEC41320368ACFCE2; ruang disk bebas 110302740480 B; ukuran tpch_sf10 14 GB; jumlah indeks 8; berkas protocol\order\order_SF10_I0.csv, order_SF10_I1.csv, order_SF10_I2.csv ada.
+Pembuatan indeks (psql \timing; 23:24:41-23:30:23; satu pengukuran; urutan sesuai berkas ⚠ konfirmasi dengan DDL):
+I1 (create_indexes_I1.sql, Lampiran B.2): ix1_nation_regionkey 23,500 ms; ix1_supplier_nationkey 112,072 ms; ix1_partsupp_suppkey 5461,106 ms; ix1_lineitem_partkey 68033,481 ms; ix1_lineitem_suppkey 69167,763 ms; total 142797,922 ms; jumlah indeks 13.
+I2 (create_indexes_I2.sql, Lampiran B.3): ix2_lineitem_ps_cover 165166,413 ms; ix2_part_brand_container 16060,219 ms; ix2_part_size 6451,100 ms; ix2_partsupp_cover 10257,218 ms; total 197934,950 ms; jumlah indeks 17.
+Ukuran indeks (byte): ix1_lineitem_partkey 450371584; ix1_lineitem_suppkey 426090496; ix1_nation_regionkey 16384; ix1_partsupp_suppkey 54829056; ix1_supplier_nationkey 720896 (total I1 932028416); ix2_lineitem_ps_cover 2880831488; ix2_part_brand_container 99491840; ix2_part_size 159277056; ix2_partsupp_cover 324329472 (total I2 3463929856); kumulatif 4395958272.
+Urutan pilot SF10 menurut Subbab 3.6.6: blok I2, lalu B.4 dan B.2 (blok I1); I0 hanya bila kriteria kelayakan belum terpenuhi.
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 23:34:38 | pilot SF10 blok I2 (lingkungan baru) | SELESAI; tanpa kegagalan teknis; K33 tidak stabil
+Versi runner: commit 2050454 (SHA-256 3F5CDD90...FCE2, diperiksa 23:22:36)
+Lingkungan: skema daya High performance; PERFBOOSTMODE AC = 0x00000000; Defender RealTimeProtectionEnabled False (diperiksa 23:22:36); HWiNFO ke logs\g3_lingkungan2\hwinfo_SF10_I2.csv; kolom suhu tercatat; ringkasan gagal membaca karena ° tertulis sebagai U+FFFD pada log ini; skrip diperbaiki (SHA-256 …), ringkasan diulang
+Indeks: I2 (17 indeks), dibuat pada entri 23:22:36; urutan K09, K24, K12, K21, K33, K36
+Perintah: python script\runner.py run-block --phase pilot --db tpch_sf10 --sf SF10 --level I2 --out logs\g3_lingkungan2 --user postgres --hwinfo-csv logs\g3_lingkungan2\hwinfo_SF10_I2.csv --restart-cmd "net stop $svc && net start $svc"
+Hasil (median ms; rho): K09 Q2-O 4529,344; 0,092. K24 Q17-R 34482,166; 0,038. K12 Q2-R 3090,211; 0,056. K21 Q17-O 1005,910; 0,068. K33 Q20-O 10301,376; 2,527 (deret terukur 34297,364; 13222,165; 10301,376; 9666,159; 8263,785: menurun monoton). K36 Q20-R 37748,612; 0,038. Seluruh kondisi selesai, tidak ada yang tersensor.
+HWiNFO (jendela runs.jsonl ±1 s; 850 baris; beban>5%: 848): Core Clocks saat beban 2491,4-2496,3 MHz; throttling Yes 0; power-limit exceeded 0.
+Catatan: delta_SF10 sementara = 2,55 (K33), jauh di atas 0,20, sehingga aturan 19b berlaku. Deret K33 menunjukkan keadaan cache yang belum hangat setelah satu warm-up; K09 dan K21 stabil setelah satu warm-up (shared read 0 sejak eksekusi terukur pertama); K33 shared read tetap ≈ 300.000 halaman pada semua eksekusi sementara waktunya turun 66,2 s (warm-up) → 8,3 s; K33 mengikuti K24 yang memindai lineitem penuh.
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-04 00:20 | koreksi ringkasan HWiNFO SF10 I2 dan tinjauan kondisi lain | SELESAI
+Penyebab suhu=0: pada hwinfo_SF10_I2.csv simbol ° tertulis sebagai U+FFFD; skrip mencari "[°C]" persis. Perbaikan: pola \[[^\]]{0,3}C\] pada hwinfo_summarize.py (SHA-256 87F926019216473C4795BDA1A70B634669BCB6F2E560D80E6D50C2CD66737F4B). Ringkasan diulang: suhu=8, puncak 54,0 C, throttling Yes 0.
+Tinjauan run_summarize K24/K12/K36: K12 stabil setelah satu warm-up; K24 dan K36 turun ±4% sepanjang lima eksekusi (rho 0,038), shared read > 0 tetapi waktu terikat pemindaian berurutan; hanya K33 tidak stasioner. Tanpa K33, delta_SF10 sementara ≈ 0,10.
+Penyimpangan protokol: tidak ada (skrip ringkasan bukan bagian runner).
