@@ -49,7 +49,7 @@ Perintah: python script\runner.py run-block --phase pilot --db tpch_sf1 --sf SF1
 Hasil: warm-up run0 gagal teknis pada tiga percobaan (Core Thermal Throttling pada 21:01:42, 21:01:49, 21:01:55). Suhu inti naik dari ≈50 ke ≈80 °C dalam 1 detik, lalu puncak 97 dan 92 °C pada detik terakhir; execution time 4,03-4,21 s. Beban tak dikenal 21:04:16-21:05:30 (bukan dari runner; sesudah eksekusi berakhir 21:01:54).
 Penyimpangan protokol: tidak ada.
 
-## 2026-12-02 ~21:50 ⚠ ⟦tanpa catatan mesin; terjadi antara 21:05:30 dan 21:53:28⟧ | perubahan lingkungan pilot (usulan, belum final sampai G3) | DITERAPKAN
+## 2026-12-02 ~21:50 ⟦tanpa catatan mesin; terjadi antara 21:05:30 dan 21:53:28⟧ | perubahan lingkungan pilot (usulan, belum final sampai G3) | DITERAPKAN
 Perubahan 1, Windows power plan (AC), PowerShell administrator: powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX 100 (dikembalikan dari 99); powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PERFBOOSTMODE 0 (Turbo Boost mati); powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR SYSCOOLPOL 1 (active cooling); lalu powercfg /setactive SCHEME_CURRENT. ⟦perintah lengkap menggantikan "(dan seterusnya)"⟧
 Perubahan 2, Microsoft Defender: semua sakelar perlindungan Windows Security dimatikan selama sesi pengukuran, termasuk perlindungan waktu nyata; pengecualian pemindaian yang pernah ditambahkan tidak berfungsi selama pemindaian mati. ⟦semula: "Dinonaktifkan (pengecualian yang ditambahkan; status perlindungan waktu nyata saat sesi: dinonaktifkan)", ambigu⟧
 Alasan: K16 gagal teknis tiga kali (thermal throttling, puncak 82-97 °C) pada Core Clocks ≈ 4190 MHz; PROCTHROTTLEMAX 99 tidak berefek.
@@ -81,7 +81,7 @@ Perintah: python script\runner.py run-block --phase pilot --db tpch_sf1 --sf SF1
 Hasil: K01 selesai (n 5; median 359,807 ms; min 358,322; max 361,943; rho 0,010). Eksekusi terukur pertama tidak lambat; efek posisi pasca-restart tidak terbukti untuk Q2-O. Selisih median terhadap K01 dalam blok (362,804 ms) 0,8%.
 Penyimpangan protokol: tidak ada.
 
-## 2026-12-02 ~23:05 ⚠ ⟦semula ~23:05; waktu penulisan tidak tercatat, setelah 23:02:21⟧ | analisis K04 (tanpa eksekusi baru) | SELESAI
+## 2026-12-02 ~23:05 ⟦semula ~23:05; waktu penulisan tidak tercatat, setelah 23:02:21⟧ | analisis K04 (tanpa eksekusi baru) | SELESAI
 Hasil: Workers Launched 2 dari 2 pada semua eksekusi K04 di kedua lingkungan; planning time run1 sama dengan run2-run5. Pola execution time run0 > run1 > run2-run5 berulang pada dua sesi (lingkungan lama 486,6/349,4/231,5 ms; baru 553,5/462,2/366,0 ms). K01 dan K28 tidak menunjukkan pola ini. Mekanisme belum diketahui. Keputusan jumlah warm-up ditunda sampai data blok I1 dan I2 tersedia (sebelum G3).
 Penyimpangan protokol: tidak ada.
 
@@ -101,4 +101,35 @@ Observasi yang belum tercatat: median K16 pada lingkungan baru berbeda 11,4% ant
 Terverifikasi 2026-12-03 dari smoke_SF1_I0_runs.jsonl: uji 2 smoke3 (K13, timeout 1 menit) berjalan 23:14:06-23:15:06 (run0 timeout 60,1 s), bukan ~23:18; uji 1 berakhir ±23:13:38. Basis data tpch_sf01, tpch_sf1, tpch_sf10, tpch_mini ada pada daftar psql -l.
 Skala tpch_sf01 terkonfirmasi: lineitem = 600572 baris (SF0.1); uji 1 smoke3 berjalan pada SF0.1.
 ⚠ Belum dapat diverifikasi: (a) waktu perubahan lingkungan ~21:50 (antara 21:05:30 dan 21:53:28); (b) selisih ±2 menit antara "Selesai pukul" dan akhir jsonl pada blok I0 percobaan 1; (c) waktu penulisan entri analisis K04; (d) penyebab beban CPU tak dikenal 20:55:31-20:56:19 dan 21:04:16-21:05:30 (Defender dicurigai, belum dikonfirmasi).
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 ~21:05 | pemeriksaan lingkungan sebelum blok I1 | LULUS
+Versi repositori: commit 4826977 (2026-12-03 20:53:12 +0700), "log: pilot SF1 I0 lingkungan baru (Turbo mati), diagnostik K01, koreksi timestamp RUN_LOG"
+Versi runner: SHA-256 script\runner.py = 3F5CDD90D62C294E1942F6B5532A52625A81B7E94C9BF66EEC41320368ACFCE2 (sama dengan commit 2050454)
+Skema daya: High performance (6fecc5ae-f350-48a5-b669-b472cb895ccf); PERFBOOSTMODE AC = 0x00000000 (Disabled), DC = 0x00000002; diperiksa dengan powercfg /qh SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740d00 be337238-0d82-4146-a960-4f3749d470c7. Catatan: powercfg /query dengan alias tidak menampilkan pengaturan ini karena tersembunyi; gunakan /qh.
+Defender (Get-MpComputerStatus, 2026-12-03 20:29): RealTimeProtectionEnabled False; AntivirusEnabled True.
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 ~21:25 | pembuatan indeks I1 pada tpch_sf1 (pilot SF1) | SELESAI
+Berkas: sql\indexes\create_indexes_I1.sql (Lampiran B.2); skema daya dan Defender sama dengan entri ~21:05
+Perintah: psql -U postgres -d tpch_sf1 -c "\timing on" -f sql\indexes\create_indexes_I1.sql
+Hasil (psql \timing, satu pengukuran; urutan sesuai berkas): ix1_nation_regionkey 43,396 ms; ix1_supplier_nationkey 19,011 ms; ix1_partsupp_suppkey 736,547 ms; ix1_lineitem_partkey 4460,854 ms; ix1_lineitem_suppkey 4318,119 ms; total 9577,927 ms. Jumlah indeks skema public = 13 (I0 8 + I1 5).
+Ukuran indeks: 93315072 byte (≈ 89,0 MiB); lineitem_partkey 45080576; lineitem_suppkey 42622976; partsupp_suppkey 5505024; supplier_nationkey 90112; nation_regionkey 16384 byte
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 21:39:16 | pilot SF1 blok I1 (lingkungan baru) | SELESAI; tanpa kegagalan teknis
+Versi runner: commit 2050454 (SHA-256 3F5CDD90...FCE2, diperiksa ~21:05); skrip ringkasan: script\hwinfo_summarize.py (SHA-256 8CA679EA62A64F725398A8876A0B5E15FB45F4F834087BEE63879983224DABD8)
+Lingkungan: skema daya High performance (6fecc5ae-f350-48a5-b669-b472cb895ccf); PERFBOOSTMODE AC = 0x00000000 (diperiksa ~21:05 dengan powercfg /qh); tercolok AC; Defender: RealTimeProtectionEnabled False (terakhir diperiksa 20:29; tidak diperiksa ulang sebelum blok); HWiNFO ke logs\g3_lingkungan2\hwinfo_SF1_I1.csv
+Indeks: I1 (13 indeks) dibuat pada entri ~21:25; ukuran total 93315072 byte (≈ 89,0 MiB)
+Perintah: python script\runner.py run-block --phase pilot --db tpch_sf1 --sf SF1 --level I1 --out logs\g3_lingkungan2 --user postgres --hwinfo-csv logs\g3_lingkungan2\hwinfo_SF1_I1.csv --restart-cmd "net stop $svc && net start $svc"
+Hasil (median ms; rho): K29 Q20-R 1956,249; 0,056. K05 Q2-R 322,904; 0,238 (satu lonjakan run4 394,811). K26 Q20-O 847,410; 0,008. K02 Q2-O 302,678; 0,044. K14 Q17-O 1767,748; 0,168 (satu lonjakan run3 2058,131). K17 Q17-R 4432,686; 0,014. Urutan sesuai berkas conditions.jsonl; seluruh kondisi selesai, tidak ada yang tersensor.
+HWiNFO (jendela runs.jsonl ±1 s; 164 baris; 6 baris beban>20%): Core Clocks saat beban 2491,4-2495,7 MHz; suhu inti puncak 52 °C; throttling Yes 0; power-limit exceeded 0. Ulang dengan ambang beban 5%: 122 dari 164 baris; Core Clocks saat beban 2491,4-2495,7 MHz; suhu puncak 52,0 °C; throttling Yes 0.
+Catatan: K13 dan K25 tersensor pada I0 (τ = 10 menit) tetapi selesai pada I1 (K14, K26). Pola run0 > run1 > run2 pada Q2-R (K04, I0) tidak berulang pada K05 (I1). δ_SF1 sementara tetap 0,30 (K04); kelayakan δ_SF1 terpenuhi (I0 dan I1); aturan 19b berlaku; I2 belum diukur.
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 ~22:10 | analisis lonjakan blok I1 (tanpa eksekusi baru) | SELESAI
+Sumber: runs.jsonl dan hwinfo_SF1_I1.csv (script\hwinfo_summarize.py --baris; interval sampel 1 detik).
+K05 run4 (21:40:00,876-01,379; wall 503 ms vs 401-409 ms pada eksekusi lain; execution time 394,811 ms vs median 322,904 ms, +22%): sampel beban 10,4% dan 13,3% setara tetangga (10,1-11,2%); Core Clocks 2492-2494 MHz; suhu 44-49 °C; throttling Yes 0.
+K14 run3 (21:40:59,243-21:41:01,383; wall 2140 ms vs 1840-1850 ms; execution time 2058,131 ms vs median 1767,748 ms, +16%): satu sampel beban 24,2% pada 21:41:01,432; sampel 18,1% pada 21:40:57,410 tidak disertai lonjakan pada run2; Core Clocks 2492-2495 MHz; suhu ≤ 49 °C; throttling Yes 0.
+Kesimpulan: penyebab kedua lonjakan tidak teridentifikasi pada log HWiNFO; resolusi 1 detik tidak memadai untuk eksekusi 0,4 detik. Tidak ada kegagalan teknis menurut kriteria 19e; tidak ada pengulangan. Lonjakan tetap masuk perhitungan ρ dan δ.
 Penyimpangan protokol: tidak ada.
