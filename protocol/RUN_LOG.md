@@ -148,3 +148,30 @@ R: pada kedua level (K16, K17, K28, K29) lineitem dipindai penuh dan di-agregasi
 Execution Time berkas plan (timing menyala) vs median pengukuran (TIMING OFF), ms: K14 2010,261 vs 1767,748; K26 845,112 vs 847,410; K17 4688,223 vs 4432,686; K29 2008,65 vs 1956,249; K16 5919,604 vs 5885,379; K28 2272,968 vs 2197,664.
 Batas: struktur plan saja; waktu per node tidak diukur (TIMING OFF). Berlaku pada SF1 dan konfigurasi yang diuji.
 Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 22:49:20 | pemeriksaan lingkungan dan pembuatan indeks I2 pada tpch_sf1 (pilot SF1) | SELESAI
+Pemeriksaan (Get-Date 22:49:20): Defender RealTimeProtectionEnabled False, AntivirusEnabled True; powercfg /qh PERFBOOSTMODE AC = 0x00000000; SHA-256 script\runner.py = 3F5CDD90D62C294E1942F6B5532A52625A81B7E94C9BF66EEC41320368ACFCE2; runner.py baris 421 menjalankan VACUUM (ANALYZE) pada persiapan blok.
+Berkas: sql\indexes\create_indexes_I2.sql (Lampiran B.3)
+Perintah: psql -U postgres -d tpch_sf1 -c "\timing on" -f sql\indexes\create_indexes_I2.sql
+Hasil (psql \timing, satu pengukuran; urutan sesuai berkas ⚠ konfirmasi dengan DDL): ix2_lineitem_ps_cover 8857,505 ms; ix2_part_brand_container 727,224 ms; ix2_part_size 261,636 ms; ix2_partsupp_cover 891,436 ms; total 10737,801 ms. Jumlah indeks skema public = 17 (I0 8 + I1 5 + I2 4).
+Ukuran indeks (byte): ix2_lineitem_ps_cover 288260096; ix2_part_brand_container 9969664; ix2_part_size 15949824; ix2_partsupp_cover 32448512; total I2 346628096; kumulatif I1 + I2 439943168.
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 22:56:05 | pilot SF1 blok I2 (lingkungan baru) | SELESAI; tanpa kegagalan teknis
+Versi runner: commit 2050454 (SHA-256 3F5CDD90...FCE2, diperiksa 22:49:20)
+Lingkungan: skema daya High performance (6fecc5ae-f350-48a5-b669-b472cb895ccf); PERFBOOSTMODE AC = 0x00000000; Defender RealTimeProtectionEnabled False (diperiksa 22:49:20); HWiNFO ke logs\g3_lingkungan2\hwinfo_SF1_I2.csv
+Indeks: I2 (17 indeks) dibuat pada entri 22:49:20; urutan eksekusi K15, K30, K06, K03, K27, K18 (urutan runner)
+Perintah: python script\runner.py run-block --phase pilot --db tpch_sf1 --sf SF1 --level I2 --out logs\g3_lingkungan2 --user postgres --hwinfo-csv logs\g3_lingkungan2\hwinfo_SF1_I2.csv --restart-cmd "net stop $svc && net start $svc"
+Hasil (median ms; rho): K15 Q17-O 87,343; 0,021. K30 Q20-R 1950,993; 0,013. K06 Q2-R 295,399; 0,362 (satu lonjakan run2 385,225). K03 Q2-O 286,514; 0,018. K27 Q20-O 93,386; 0,036. K18 Q17-R 4098,441; 0,104 (satu lonjakan run2 4517,357). Seluruh kondisi selesai.
+HWiNFO (jendela runs.jsonl ±1 s; 143 baris; beban>5%: 81): Core Clocks saat beban 2492,1-2495,7 MHz; suhu inti puncak 51 °C; throttling Yes 0; power-limit exceeded 0.
+Catatan: δ_SF1 = 0,40 dari K06 (rho 0,3624) sesuai script\hitung_delta.py ⚠ konfirmasi dengan keluaran skrip; aturan 19b berlaku. Tiga kondisi Q2-R (K04, K05, K06) masing-masing punya satu lonjakan (posisi run1, run4, run2); tiga kondisi Q2-O tidak (rho ≤ 0,044).
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-03 ~23:15 ⚠ | analisis lonjakan: buffer dan penutupan 19b SF1 (tanpa eksekusi baru) | SELESAI
+Sumber: logs\g3_lingkungan2\raw\K03, K05, K06, K14 *_run*.json; script\run_summarize.py (SHA-256 ⚠); script\delta_count.py (SHA-256 ⚠); script\plan_summarize.py (SHA-256 51ED74B0...5D69).
+Dugaan paralelisme untuk Q2-R: ditolak (K03 dan K06 tanpa Gather; K06 tanpa Workers Launched pada seluruh eksekusi; K05 memakai 2 dari 2 worker).
+Profil buffer: K06 run1-run5 identik (shared hit 168702, read 0, temp 0, Peak Memory Usage 16401); run2 (385,225 ms) tidak berbeda. K05 run1-run5 identik (hit 173299, read 0); run4 (394,811 ms) tidak berbeda. K14 shared read 63536 (run0), 59589, 59301, 59013, 58725, 58437: turun 288 per eksekusi; run3 (2058,131 ms) mengikuti deret. K03 tanpa lonjakan; run0 shared read 149, run1-run5 read 0. Warm-up (run0) K05 dan K06 membaca 16405 dan 18630 blok, run1 membaca 0.
+Kesimpulan: lonjakan tidak berasosiasi dengan perbedaan buffer, memori, temp, atau worker; penyebab tidak teridentifikasi (resolusi HWiNFO 1 detik). Tidak ada kegagalan teknis menurut kriteria 19e. Jalur 19b: delta_s ditetapkan apa adanya.
+delta_count.py (16 kondisi layak; kelayakan terpenuhi): rho tertinggi 0,3624 (K06, Q2-R, I2); delta_SF1 = 0,40; theta = 1,40. rho terurut: K06 0,362; K04 0,262; K05 0,238; K14 0,168; K16 0,109; K18 0,104; K29 0,056; K02 0,044; K27 0,036; K15 0,021; K01 0,019; K03 0,018; K17 0,014; K30 0,013; K28 0,013; K26 0,008.
+Jumlah warm-up: tetap 1 untuk SF1 (⚠ final pada G3 setelah pilot SF10; lonjakan tidak berposisi tetap).
+Penyimpangan protokol: tidak ada.
