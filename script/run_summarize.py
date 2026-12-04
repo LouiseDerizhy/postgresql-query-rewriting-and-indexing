@@ -45,9 +45,20 @@ def main():
         "berkas | exec ms | plan ms | shared hit | shared read | dirtied | written | temp read | temp written | workers (luncur/rencana) | catatan"
     )
     for k in kunci:
+        # urutan kronologis: run0 (warm-up pertama), wup1..wupN (warm-up lanjutan), run1..runM (terukur)
+        def urut(p):
+            m = re.search(r"_(run|wup)(\d+)\.json$", p)
+            jenis, no = m.group(1), int(m.group(2))
+            return (
+                (0, 0)
+                if (jenis == "run" and no == 0)
+                else ((1, no) if jenis == "wup" else (2, no))
+            )
+
         berkas = sorted(
-            glob.glob(os.path.join(folder, f"{k}_run*.json")),
-            key=lambda p: int(re.search(r"_run(\d+)", p).group(1)),
+            glob.glob(os.path.join(folder, f"{k}_run[0-9]*.json"))
+            + glob.glob(os.path.join(folder, f"{k}_wup[0-9]*.json")),
+            key=urut,
         )
         for p in berkas:
             e = muat(p)

@@ -8,6 +8,7 @@ Pelaksana TIDAK membuat atau menghapus indeks dan TIDAK mengubah SQL. Level inde
 diubah manual dengan skrip B.2 sampai B.4 (Lampiran B), lalu diverifikasi di sini.
 
 Status: kerangka 20a. Pemeriksaan throttling (20b) masih berupa kait (technical_flags).
+Warm-up diulang sampai stabil (Subbab 3.6.4; nilai awal, belum final).
 """
 
 import argparse
@@ -45,6 +46,10 @@ SETTINGS_LOGGED = (
 )
 WARMUP_LONG_S = 600  # warm-up > 10 menit: n = 3 (Subbab 3.6.4)
 MAX_ATTEMPTS = 3
+# Warm-up diulang sampai stabil (nilai awal, divalidasi pilot):
+RHO_STABLE = 0.20  # rho tiga eksekusi terakhir <= ambang ini berarti stabil
+WARMUP_MAX = 10  # batas jumlah eksekusi warm-up (termasuk run0)
+WARMUP_BUDGET_S = 1800  # batas total waktu dinding warm-up (detik)
 
 
 # ---------- kode kondisi dan urutan ----------
@@ -430,6 +435,20 @@ def prepare_block(a):
         wait_ready(a)
 
 
+def window_rho(ms, w=3):
+    """rho = (maks - min) / median pada w eksekusi terakhir; None bila belum cukup."""
+    if len(ms) < w:
+        return None
+    t = ms[-w:]
+    med = statistics.median(t)
+    return (max(t) - min(t)) / med if med else None
+
+
+def warmup_stable(ms):
+    r = window_rho(ms)
+    return r is not None and r <= RHO_STABLE
+
+
 def run_condition(a, cond, tau_ms, out, log):
     k = "K%02d" % cond["K"]
     kind = "original" if cond["form"] == "O" else "rewritten"
@@ -518,11 +537,12 @@ def run_condition(a, cond, tau_ms, out, log):
         "status": None,
     }
 
-    # langkah 2: warm-up
+    # langkah 2: warm-up, diulang sampai stabil (Subbab 3.6.4)
     warm = attempt_run("run0", TIMED_OPTS, False, k + "_run0.json")
     if warm is None:
         summary["status"] = "gagal_teknis"
         return summary
+    stationary = None  # None = tidak dinilai (warm-up pertama > WARMUP_LONG_S)
     if warm["status"] == "timeout":
         summary["status"] = "tersensor"
         summary["bound_ms_geq"] = tau_ms
@@ -531,6 +551,32 @@ def run_condition(a, cond, tau_ms, out, log):
         # n = 3 hanya di eksperimen utama; pilot dan uji asap selalu 5 (Subbab 3.6.6)
         n = 3 if (a.phase == "main" and warm["wall_s"] > WARMUP_LONG_S) else 5
         summary["n_planned"] = n
+        warm_ms = [extract(warm["plan"])["execution_ms"]]
+        warm_wall = warm["wall_s"]
+        if warm["wall_s"] <= WARMUP_LONG_S:
+            stationary = True
+            while not warmup_stable(warm_ms):
+                if len(warm_ms) >= WARMUP_MAX or warm_wall >= WARMUP_BUDGET_S:
+                    stationary = False
+                    break
+                j = len(warm_ms)
+                wres = attempt_run(
+                    "wup%d" % j, TIMED_OPTS, False, "%s_wup%d.json" % (k, j)
+                )
+                if wres is None:
+                    summary["status"] = "gagal_teknis"
+                    summary["warmup_ms"] = warm_ms
+                    return summary
+                if wres["status"] == "timeout":
+                    summary["status"] = "tersensor"
+                    summary["bound_ms_geq"] = tau_ms
+                    n = 0
+                    break
+                warm_ms.append(extract(wres["plan"])["execution_ms"])
+                warm_wall += wres["wall_s"]
+        summary["warmup_ms"] = warm_ms
+        summary["warmup_n"] = len(warm_ms)
+        summary["stationary"] = stationary
 
     # langkah 3: eksekusi terukur
     last_ok = None
@@ -547,10 +593,10 @@ def run_condition(a, cond, tau_ms, out, log):
         last_ok = res
     else:
         if n:
-            summary["status"] = "selesai"
+            summary["status"] = "tidak_stasioner" if stationary is False else "selesai"
 
     # langkah 4: eksekusi plan (setelah semua eksekusi terukur)
-    if summary["status"] == "selesai":
+    if summary["status"] in ("selesai", "tidak_stasioner"):
         pres = attempt_run("plan", PLAN_OPTS, True, k + "_plan.json")
         if pres is not None and pres["status"] == "ok":
             summary["plan_structure_match"] = same_structure(
@@ -571,7 +617,7 @@ def run_condition(a, cond, tau_ms, out, log):
 
     # ringkasan (Subbab 3.7.2): hanya untuk kondisi selesai
     t = summary["times_ms"]
-    if summary["status"] == "selesai" and t:
+    if summary["status"] in ("selesai", "tidak_stasioner") and t:
         med = statistics.median(t)
         summary.update(
             n=len(t),
@@ -615,13 +661,14 @@ def cmd_run_block(a):
             clog.write(json.dumps(s, ensure_ascii=False) + "\n")
             clog.flush()
             print(
-                "K%02d %s-%s -> %s %s"
+                "K%02d %s-%s -> %s %s (warm-up %s)"
                 % (
                     cond["K"],
                     cond["query"],
                     cond["form"],
                     s["status"],
                     s.get("median_ms", ""),
+                    s.get("warmup_n", "-"),
                 )
             )
     # manifest SHA-256 seluruh berkas keluaran blok ini

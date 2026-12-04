@@ -187,15 +187,45 @@ Penyimpangan protokol: tidak ada.
 
 ## 2026-12-03 23:34:38 | pilot SF10 blok I2 (lingkungan baru) | SELESAI; tanpa kegagalan teknis; K33 tidak stabil
 Versi runner: commit 2050454 (SHA-256 3F5CDD90...FCE2, diperiksa 23:22:36)
-Lingkungan: skema daya High performance; PERFBOOSTMODE AC = 0x00000000; Defender RealTimeProtectionEnabled False (diperiksa 23:22:36); HWiNFO ke logs\g3_lingkungan2\hwinfo_SF10_I2.csv; kolom suhu tercatat; ringkasan gagal membaca karena ° tertulis sebagai U+FFFD pada log ini; skrip diperbaiki (SHA-256 …), ringkasan diulang
+Lingkungan: skema daya High performance; PERFBOOSTMODE AC = 0x00000000; Defender RealTimeProtectionEnabled False (diperiksa 23:22:36); HWiNFO ke logs\g3_lingkungan2\hwinfo_SF10_I2.csv; kolom suhu tercatat; ringkasan gagal membaca karena ° tertulis sebagai U+FFFD pada log ini; skrip diperbaiki (SHA-256 87F926019216473C4795BDA1A70B634669BCB6F2E560D80E6D50C2CD66737F4B), ringkasan diulang
 Indeks: I2 (17 indeks), dibuat pada entri 23:22:36; urutan K09, K24, K12, K21, K33, K36
 Perintah: python script\runner.py run-block --phase pilot --db tpch_sf10 --sf SF10 --level I2 --out logs\g3_lingkungan2 --user postgres --hwinfo-csv logs\g3_lingkungan2\hwinfo_SF10_I2.csv --restart-cmd "net stop $svc && net start $svc"
 Hasil (median ms; rho): K09 Q2-O 4529,344; 0,092. K24 Q17-R 34482,166; 0,038. K12 Q2-R 3090,211; 0,056. K21 Q17-O 1005,910; 0,068. K33 Q20-O 10301,376; 2,527 (deret terukur 34297,364; 13222,165; 10301,376; 9666,159; 8263,785: menurun monoton). K36 Q20-R 37748,612; 0,038. Seluruh kondisi selesai, tidak ada yang tersensor.
 HWiNFO (jendela runs.jsonl ±1 s; 850 baris; beban>5%: 848): Core Clocks saat beban 2491,4-2496,3 MHz; throttling Yes 0; power-limit exceeded 0.
-Catatan: delta_SF10 sementara = 2,55 (K33), jauh di atas 0,20, sehingga aturan 19b berlaku. Deret K33 menunjukkan keadaan cache yang belum hangat setelah satu warm-up; K09 dan K21 stabil setelah satu warm-up (shared read 0 sejak eksekusi terukur pertama); K33 shared read tetap ≈ 300.000 halaman pada semua eksekusi sementara waktunya turun 66,2 s (warm-up) → 8,3 s; K33 mengikuti K24 yang memindai lineitem penuh.
+Catatan: delta_SF10 sementara = 2,55 (K33), jauh di atas 0,20, sehingga aturan 19b berlaku. Deret K33 menunjukkan keadaan cache yang belum hangat setelah satu warm-up; K09 dan K21 stabil setelah satu warm-up (shared read 0 sejak eksekusi terukur pertama); K33 shared read tetap ≈ 300.000 halaman pada semua eksekusi sementara waktunya turun 66,2 s (warm-up) → 8,3 s; K33 berjalan setelah K21 dalam urutan blok (K09, K24, K12, K21, K33, K36) ⟦semula: "mengikuti K24 yang memindai lineitem penuh"; salah: K24 adalah kondisi kedua⟧.
 Penyimpangan protokol: tidak ada.
 
 ## 2026-12-04 00:20 | koreksi ringkasan HWiNFO SF10 I2 dan tinjauan kondisi lain | SELESAI
 Penyebab suhu=0: pada hwinfo_SF10_I2.csv simbol ° tertulis sebagai U+FFFD; skrip mencari "[°C]" persis. Perbaikan: pola \[[^\]]{0,3}C\] pada hwinfo_summarize.py (SHA-256 87F926019216473C4795BDA1A70B634669BCB6F2E560D80E6D50C2CD66737F4B). Ringkasan diulang: suhu=8, puncak 54,0 C, throttling Yes 0.
 Tinjauan run_summarize K24/K12/K36: K12 stabil setelah satu warm-up; K24 dan K36 turun ±4% sepanjang lima eksekusi (rho 0,038), shared read > 0 tetapi waktu terikat pemindaian berurutan; hanya K33 tidak stasioner. Tanpa K33, delta_SF10 sementara ≈ 0,10.
 Penyimpangan protokol: tidak ada (skrip ringkasan bukan bagian runner).
+
+## 2026-12-04 21:14:26 | diagnostik K33 sendirian (SF10, I2), tanpa restart | SELESAI; bukan data pilot
+Versi runner: commit 2050454 (SHA-256 3F5CDD90...FCE2)
+Tujuan: menentukan berapa eksekusi K33 (Q20-O) sampai stasioner. Tidak masuk penentuan delta_SF10.
+Lingkungan: Firefox dan aplikasi lain ditutup selama blok (konfirmasi pengguna). Pemeriksaan memori 21:23:27 dilakukan sesudah blok dan sesudah Firefox dibuka kembali: Available MBytes 2154; Memory Compression 1019 MB; Firefox 4 proses (694, 431, 400, 165 MB); angka ini bukan keadaan selama blok. LastBootUpTime 2026-11-24 23:17:53 (tidak ada reboot sejak pilot SF10 I2 23:34:38; sejak blok itu selesai 23:48:54 berlalu ±21 jam).
+Perintah: python script\runner.py run-block --phase pilot --db tpch_sf10 --sf SF10 --level I2 --out logs\g3_diag_K33 --only K33 --user postgres --hwinfo-csv logs\g3_diag_K33\hwinfo_diag_K33.csv
+Pengaturan server (runs.jsonl): shared_buffers 262144 blok (2 GB); work_mem 65536 kB; random_page_cost 4; jit off; autovacuum off; track_io_timing off; max_parallel_workers_per_gather 2.
+Hasil (ms): warm-up 120223,070; terukur 68948,249; 30761,148; 39062,180; 18440,971; 20430,700 (median 30761,148; rho 1,642). Shared read 294516-361141 halaman; shared hit 1,84-1,90 juta.
+HWiNFO (jendela 21:14:25.296-21:19:56.214; 328 baris; beban>5%: 283): Core Clocks saat beban 2491,4-2496,3 MHz; throttling Yes 0; suhu inti puncak 52,0 C; power-limit exceeded 0.
+Perbandingan dengan blok pilot 23:34:38 (kondisi, indeks, dan pengaturan sama): warm-up 66246,382; terukur 34297,364; 13222,165; 10301,376; 9666,159; 8263,785. Waktu eksekusi kelima berbeda 2,5x.
+Kesimpulan sementara: enam eksekusi tidak cukup untuk stasioner; deret tidak monoton; penyebab belum ditetapkan. Keadaan awal cache tidak dikendalikan dan tidak dicatat.
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-04 21:27:49 | diagnostik K33 sendirian, ulang (SF10, I2), tanpa restart | SELESAI; bukan data pilot
+Waktu mulai: 21:27:49 ambil dari baris pertama logs\g3_diag_K33_b\pilot_SF10_I2_runs.jsonl (kolom start).
+Versi runner: commit 2050454 (SHA-256 3F5CDD90...FCE2)
+Tujuan: mengulang diagnostik 21:14:26 dalam lingkungan yang sama (Firefox dan aplikasi lain ditutup), langsung setelahnya, untuk melihat apakah deretnya berulang. Diagnostik ini tidak dirancang sebagai uji kontensi memori.
+Perintah: python script\runner.py run-block --phase pilot --db tpch_sf10 --sf SF10 --level I2 --out logs\g3_diag_K33_b --only K33 --user postgres --hwinfo-csv logs\g3_diag_K33_b\hwinfo_diag_K33_b.csv
+Hasil (ms): warm-up 96077,500; terukur 19491,518; 9963,698; 9667,770; 9384,049; 8920,571 (median 9667,770; rho 1,093). Shared read 291805-312796 halaman.
+Memori: tidak dicatat sebelum blok. Sesudah blok: Available MBytes 3351 (21:30:48) dan 3864 (21:31:02); Memory Compression 921 MB; proses terbesar: postgres 184, explorer 135, powershell 86 MB.
+HWiNFO (jendela 21:27:48.883-21:30:46.333; 176 baris; beban>5%: 142): Core Clocks saat beban 2492,1-2496,3 MHz; throttling Yes 0; suhu inti puncak 54,0 C; power-limit exceeded 0.
+Catatan: deret mendatar mulai eksekusi ketiga (run2-run5 turun ±10%); run1 19491 ms, dua kali nilai stabil, sehingga satu warm-up tidak cukup. Pekerjaan PostgreSQL sama pada diag ini dan diag 21:14:26 (shared read dan shared hit setara), tetapi eksekusi kelima berbeda 2,3x (20431 vs 8921 ms) dalam lingkungan yang dinyatakan sama. Penyebab selisih tidak ditetapkan. Hipotesis (belum diuji): keadaan cache awal bergantung riwayat (diag ini langsung mengikuti diag sebelumnya; blok pilot 23:34:38 didahului pembuatan indeks I2 23:24-23:30). Kontensi memori akibat peramban tidak terbukti (peramban mati pada kedua diagnostik).
+Penyimpangan protokol: tidak ada.
+
+## 2026-12-04 ⚠HH:MM | perubahan runner: warm-up diulang sampai stabil | PENYIMPANGAN PROTOKOL TERENCANA (sebelum G3)
+Commit: ⚠ (git log --date=iso -1 -- script\runner.py); SHA-256 script\runner.py: ⚠ (Get-FileHash; nilai yang diharapkan dari berkas yang diuji: 42C6A8E60EAB2959D936254A6AAF14AA22F9C4F7D53A6DAB7ACE22C80C95C7DE); versi sebelumnya commit 2050454 (3F5CDD90...FCE2). script\run_summarize.py ikut berubah (menyertakan K##_wup#.json), SHA-256 ⚠.
+Perubahan: setelah run0, warm-up diulang (K##_wup1.json, wup2, ...) sampai rho tiga eksekusi terakhir <= RHO_STABLE 0,20; batas WARMUP_MAX 10 eksekusi (termasuk run0) dan WARMUP_BUDGET_S 1800 detik; bila batas tercapai tanpa stabil, status "tidak_stasioner" (eksekusi terukur dan plan tetap dijalankan; tidak ikut delta); warm-up pertama > 600 detik tidak diulang. conditions.jsonl menambah warmup_ms, warmup_n, stationary. Nilai ambang, batas, dan anggaran waktu adalah nilai awal, divalidasi pilot.
+Alasan: K33 (Q20-O, SF10, I2) tidak stasioner setelah satu warm-up: blok 23:34:38 rho 2,527; diag 21:14:26 rho 1,642; diag ulang rho 1,093. Dengan satu warm-up delta_SF10 >= 1,1 tidak dapat dipakai (aturan 19b). Uji logika dengan psql tiruan (lima skenario) lulus; belum diuji dengan PostgreSQL dan HWiNFO.
+Dampak: pilot SF1 (lingkungan baru, runner 2050454, satu warm-up) dan blok pilot SF10 I2 23:34:38 dijalankan dengan prosedur lama dan diarsipkan sebagai pilot versi pertama; pilot diulang di bawah runner baru sebelum G3. Aturan "tetap 1 warm-up untuk SF1" pada entri ~23:15 digantikan.
+Penyimpangan protokol: perubahan versi runner ini (dicatat di sini).
