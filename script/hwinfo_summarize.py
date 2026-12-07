@@ -1,9 +1,9 @@
 """Ringkasan log HWiNFO untuk RUN_LOG (tidak mengubah berkas masukan).
 
 Pemakaian:
-  python script\\hwinfo_ringkas.py logs\\g3_lingkungan2\\hwinfo_SF1_I1.csv --runs logs\\g3_lingkungan2\\pilot_SF1_I1_runs.jsonl
-  python script\\hwinfo_ringkas.py <csv> --dari 22:06:08 --sampai 22:28:08     (jendela manual)
-  python script\\hwinfo_ringkas.py <csv>                                      (seluruh berkas)
+  python script\\hwinfo_summarize.py logs\\g3_lingkungan2\\hwinfo_SF1_I1.csv --runs logs\\g3_lingkungan2\\pilot_SF1_I1_runs.jsonl
+  python script\\hwinfo_summarize.py <csv> --dari 22:06:08 --sampai 22:28:08     (jendela manual)
+  python script\\hwinfo_summarize.py <csv>                                      (seluruh berkas)
 
 Catatan: header HWiNFO dapat ganda ("CPU Package [°C]"), sehingga kolom dibaca dengan csv.reader
 berdasarkan indeks. Kolom Time tidak diberi nol di depan ("20:4:41.665").

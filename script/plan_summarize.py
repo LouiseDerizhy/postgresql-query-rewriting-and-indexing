@@ -1,7 +1,7 @@
 """Ringkas plan EXPLAIN (FORMAT JSON) menjadi pohon teks: node, relasi, indeks, baris, loop, pekerja.
 
 Pemakaian:
-  python script\\plan_ringkas.py <berkas_plan.json> [<berkas_lain.json> ...]
+  python script\\plan_summarize.py <berkas_plan.json> [<berkas_lain.json> ...]
 
 Hanya membaca; tidak mengubah berkas. Berkas boleh memuat teks di luar JSON (header psql);
 skrip mengambil dari "[" pertama sampai "]" terakhir.

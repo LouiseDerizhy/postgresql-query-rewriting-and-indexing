@@ -1,7 +1,7 @@
 """Hitung rho per kondisi pilot, kelayakan delta_s, delta_s, dan tabel median per level.
 
 Pemakaian:
-  python script\\hitung_delta.py logs\\g3_lingkungan2\\pilot_SF1_I0_conditions.jsonl logs\\g3_lingkungan2\\pilot_SF1_I1_conditions.jsonl logs\\g3_lingkungan2\\pilot_SF1_I2_conditions.jsonl
+  python script\\delta_count.py logs\\g3_lingkungan2\\pilot_SF1_I0_conditions.jsonl logs\\g3_lingkungan2\\pilot_SF1_I1_conditions.jsonl logs\\g3_lingkungan2\\pilot_SF1_I2_conditions.jsonl
 
 Aturan (Subbab 3.7.4): kondisi layak = status selesai dan n = 5; delta_s = rho tertinggi di antara kondisi layak,
 dibulatkan ke atas ke kelipatan 0,05; delta_s dihitung hanya bila >= 3 kondisi layak, >= 2 query, bentuk O dan R
