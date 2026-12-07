@@ -392,7 +392,7 @@ def scalar(a, sql):
 EXPECTED_SETTINGS = {
     "autovacuum": "off",
     "jit": "off",
-    "shared_buffers": "262144",
+    "shared_buffers": "131072",
     "work_mem": "65536",
     "max_parallel_workers_per_gather": "2",
     "random_page_cost": "4",
