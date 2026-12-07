@@ -7,8 +7,9 @@ Dua subperintah:
 Pelaksana TIDAK membuat atau menghapus indeks dan TIDAK mengubah SQL. Level indeks
 diubah manual dengan skrip B.2 sampai B.4 (Lampiran B), lalu diverifikasi di sini.
 
-Status: kerangka 20a. Pemeriksaan throttling (20b) masih berupa kait (technical_flags).
-Warm-up diulang sampai stabil (Subbab 3.6.4; nilai awal, belum final).
+Pemeriksaan teknis (technical_flags, Subbab 3.6.4 butir 2): sampel Thermal Throttling = Yes pada log
+HWiNFO di jendela eksekusi menandai percobaan gagal teknis (maks. 3 percobaan); baris log dengan jumlah
+kolom berbeda dari header dibuang. Warm-up diulang sampai stabil (Subbab 3.6.4; nilai awal, divalidasi pilot).
 """
 
 import argparse
