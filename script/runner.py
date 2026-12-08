@@ -9,7 +9,7 @@ diubah manual dengan skrip B.2 sampai B.4 (Lampiran B), lalu diverifikasi di sin
 
 Pemeriksaan teknis (technical_flags, Subbab 3.6.4 butir 2): sampel Thermal Throttling = Yes pada log
 HWiNFO di jendela eksekusi menandai percobaan gagal teknis (maks. 3 percobaan); baris log dengan jumlah
-kolom berbeda dari header dibuang. Warm-up diulang sampai stabil (Subbab 3.6.4; nilai awal, divalidasi pilot).
+kolom lebih sedikit dari header dibuang. Warm-up diulang sampai stabil (Subbab 3.6.4; nilai awal, divalidasi pilot).
 """
 
 import argparse
@@ -302,7 +302,10 @@ def hw_rows_between(path, t0, t1):
             lines = lines[1:]  # baris pertama mungkin terpotong
         rows = []
         for r in csv.reader(lines):
-            if len(r) != len(header):
+            # HWiNFO menambah sensor baru di ujung baris data tanpa memperbarui header;
+            # baris lebih pendek dari header dibuang, kolom tambahan di ujung diabaikan
+            # (indeks kolom thermal tidak bergeser).
+            if len(r) < len(header):
                 continue
             try:
                 ts = hw_parse_time(r[0], r[1])
