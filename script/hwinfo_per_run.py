@@ -60,7 +60,7 @@ def main():
     tcol = next(i for i, h in enumerate(head) if h.strip() == "Time")
     samp = []
     for r in data:
-        if len(r) != len(head):
+        if len(r) < len(head):
             continue
         try:
             samp.append((detik(r[tcol]), r))
