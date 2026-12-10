@@ -1,0 +1,18 @@
+\set ON_ERROR_STOP on
+\set VERBOSITY verbose
+SET statement_timeout = 600000;
+SET track_io_timing = on;
+\echo @@SETTINGS
+SELECT name || '=' || setting FROM pg_settings WHERE name IN ('statement_timeout','track_io_timing','jit','work_mem','shared_buffers','max_parallel_workers_per_gather','random_page_cost','autovacuum','server_version') ORDER BY name;
+\echo @@JSON
+EXPLAIN (ANALYZE, BUFFERS, SETTINGS, FORMAT JSON) SELECT SUM(l_extendedprice) / 7.0 AS avg_yearly
+FROM lineitem, part
+WHERE p_partkey = l_partkey
+  AND p_brand = 'Brand#23'
+  AND p_container = 'MED BOX'
+  AND l_quantity < (
+      SELECT 0.2 * AVG(l_quantity)
+      FROM lineitem
+      WHERE l_partkey = p_partkey
+  );
+\echo @@END
