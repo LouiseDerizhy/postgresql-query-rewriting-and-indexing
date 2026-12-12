@@ -406,3 +406,11 @@ Penyimpangan protokol: blok ini sendiri tidak ada; pengulangan blok dicatat. Per
 Menjalankan usulan pada entri USULAN di atas tanpa perubahan aturan: --out logs\g3_pilot2b (direktori baru, kosong); urutan I0, I1, I2 (reset_index.sql lebih dulu, jumlah indeks 8; lalu create_indexes_I1.sql, 13; lalu create_indexes_I2.sql, 17 ⚠ dari 9 DROP pada reset dari I2); satu pemeriksaan pra-blok per blok (logs\precheck\pilot2b_SF1_<level>.txt) dengan Defender real-time mati, OneDrive ditutup, tanpa reboot, runner dan server tidak berubah. delta_SF1 = hasil delta_count.py atas tiga berkas conditions SF1 v2 (menggantikan 0,40 ke arah mana pun). Kondisi tersensor, tidak_stasioner, atau gagal teknis dilaporkan apa adanya dan tidak diulang. Blok SF1 I2 pada logs\g3_pilot2 (22:22:21) tetap sebagai verifikasi 1 GB dan tidak dicampur ke delta_count.
 Hasil: ⚠ belum ada.
 Penyimpangan protokol: tidak ada.
+
+## 2026-12-12 21:02 | G3 | perbaikan hook commands.log; sinkron CLAUDE.md dan PROTOKOL.md dengan naskah | SELESAI
+Versi: runner.py 9D60426F0390A4F0A6F7E98AB608D8C5A5350B400CBB4624A8D0759716D20A17; HEAD 7834993
+Perubahan: hook PostToolUse sebelumnya tidak pernah berjalan (perintah "python script\\log_command.py" dijalankan lewat bash; backslash hilang → "scriptlog_command.py" tidak ditemukan; matcher hanya Bash, PowerShell tidak dicocokkan). Diperbaiki: matcher Bash|PowerShell, path script/log_command.py, field "alat". CLAUDE.md dan PROTOKOL.md disinkronkan dengan notes/tesis.md (SHA-256 72F2797113B37F425EE070F71BC280A149A5E780E57D80121DA0C6D5517C85AB); berkas terdampak: .claude/settings.json, script/log_command.py, CLAUDE.md, protocol/PROTOKOL.md; commit: 7834993
+Perintah: uji hook "echo hook-test-2" (Bash) dan "Write-Output hook-test-3" (PowerShell); tercatat di logs/commands.log 2026-12-12T20:58:57+07:00 dan 20:58:58+07:00
+Hasil: logs/commands.log terbentuk dan memuat kedua perintah uji. Perintah Claude Code sebelum 2026-12-12 20:58 TIDAK memiliki bukti di commands.log ⚠; entri RUN_LOG lama yang mengutip commands.log belum diverifikasi ⚠
+Penyimpangan protokol: tidak ada (bukan perubahan runner, indeks, R, server, atau nilai protokol); celah bukti dicatat sebagai keterbatasan log
+Langkah berikutnya: perbaiki butir terbuka §15 PROTOKOL.md (4, 6, 8–11) di naskah sebelum penguncian G3
