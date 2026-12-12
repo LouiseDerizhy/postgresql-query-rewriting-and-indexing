@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Hook PostToolUse (matcher: Bash) untuk Claude Code.
+"""Hook PostToolUse (matcher: Bash|PowerShell) untuk Claude Code.
 
-Menambahkan satu baris JSON per perintah Bash ke logs/commands.log.
+Menambahkan satu baris JSON per perintah Bash atau PowerShell ke logs/commands.log.
 Hanya mencatat perintah yang dijalankan Claude Code, bukan yang diketik pengguna sendiri.
 Menyimpan stdin apa adanya (perintah, waktu) dan tidak mengarang apa pun.
 """
@@ -26,6 +26,7 @@ log.parent.mkdir(parents=True, exist_ok=True)
 rec = {
     "waktu": datetime.now().astimezone().isoformat(timespec="seconds"),
     "sesi": data.get("session_id"),
+    "alat": data.get("tool_name"),
     "perintah": cmd,
 }
 with open(log, "a", encoding="utf-8") as f:

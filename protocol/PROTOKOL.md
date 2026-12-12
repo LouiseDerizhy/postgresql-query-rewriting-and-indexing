@@ -2,6 +2,8 @@
 Fungsi: mencegah penyimpangan. Ini RINGKASAN, bukan pengganti naskah. Bila naskah dan berkas ini berbeda,
 berhenti dan tanyakan pengguna; jangan memilih sendiri. Tanda ⚠ = belum final atau perlu dicek.
 Setiap butir menyebut Subbab sumbernya di draf; cek ke sana sebelum bertindak.
+Sinkron terakhir dengan naskah: 2026-12-12; notes/tesis.md SHA-256 72F2797113B37F425EE070F71BC280A149A5E780E57D80121DA0C6D5517C85AB
+(mtime 2026-12-12 20:54:29). notes/ di-.gitignore: hash ini satu-satunya penanda versi naskah yang dicek.
 
 ## 1. Desain (3.2)
 - Faktorial penuh terblok: F (O, R) × L (I0, I1, I2) × S (SF1, SF10) × Q (Q2, Q17, Q20 sebagai BLOK) = 36 kondisi.
@@ -14,8 +16,8 @@ Setiap butir menyebut Subbab sumbernya di draf; cek ke sana sebelum bertindak.
 
 ## 2. Yang dikunci
 - G2 (tag 8e9e8f1): himpunan indeks (Tabel 3.14), teks R (Tabel 3.15), parameter query. Perubahan sesudahnya = penyimpangan protokol.
-- G3 (belum lulus kecuali RUN_LOG memuat penguncian): konfigurasi server (Tabel 3.11), nilai protokol (n, τ, urutan), δ_SF1, δ_SF10,
-  seed dan berkas urutan eksekusi. Perubahan sesudahnya = penyimpangan protokol.
+- G3 (belum lulus kecuali RUN_LOG memuat penguncian): konfigurasi server (Tabel 3.11), versi DBMS, nilai protokol (n, τ, urutan;
+  ambang warm-up 0,20, maks 10 eksekusi, 1800 s), δ_SF1, δ_SF10, seed dan berkas urutan eksekusi. Perubahan sesudahnya = penyimpangan protokol (3.6.4, 3.6.7).
 - PERUBAHAN TIDAK BOLEH DIDASARKAN PADA HASIL PENGUKURAN (3.6.7).
 
 ## 3. Indeks (3.5.3). Semua B-tree.
@@ -38,7 +40,8 @@ Setiap butir menyebut Subbab sumbernya di draf; cek ke sana sebelum bertindak.
 ## 6. Konfigurasi server (3.4.3, Tabel 3.11)
 - Satu konfigurasi untuk 36 kondisi, tanpa tuning per kondisi. Planner dibiarkan bawaan kecuali memori, jit off, autovacuum off.
 - work_mem 64 MB; maintenance_work_mem 1 GB; effective_cache_size 4 GB; jit off; autovacuum off; statement_timeout 60 mnt pada sesi pengukuran, server 0; track_io_timing off kecuali satu eksekusi plan.
-- ⚠ shared_buffers: draf Tabel 3.11 masih "2 GB"; keputusan pilot v2 = 1 GB (USULAN, pre-registered S rule). Draf WAJIB diperbarui; jelaskan di 3.8 (dipilih setelah melihat satu kondisi, di bawah panduan 25% RAM, B1-B4 eksploratif, reboot tidak terverifikasi).
+- shared_buffers 1 GB: naskah Tabel 3.11 sudah 1 GB; rencana pilot v2 dengan 1 GB disetujui pengguna (RUN_LOG 2026-12-09).
+  ⚠ Penjelasan di 3.8 BELUM ada di naskah (dipilih setelah melihat satu kondisi, di bawah panduan 25% RAM, B1-B4 eksploratif, reboot tidak terverifikasi).
 - Nilai efektif dicatat dengan SHOW ALL dan EXPLAIN (SETTINGS). Runner memeriksa EXPECTED_SETTINGS pada fase pilot/main.
 
 ## 7. Kontrol lingkungan (3.4.5, Tabel 3.13) — pelanggaran = gagal teknis
@@ -51,8 +54,11 @@ Setiap butir menyebut Subbab sumbernya di draf; cek ke sana sebelum bertindak.
 ## 8. Protokol per kondisi (3.6.4, Tabel 3.18)
 - Warm-up → n eksekusi terukur → satu eksekusi plan → pencatatan lingkungan 1 detik → pemeriksaan → simpan mentah + SHA-256.
 - Waktu utama: EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, FORMAT JSON). Plan: EXPLAIN (ANALYZE, BUFFERS, SETTINGS, FORMAT JSON) timing menyala + track_io_timing, SETELAH semua eksekusi terukur.
-- n = 5 bila warm-up ≤ 10 mnt; n = 3 bila > 10 mnt tetapi < τ; warm-up mencapai τ = TERSENSOR (T ≥ τ, satu-satunya observasi). Tersensor tidak punya median atau ρ.
-- ⚠ Draf 3.6.4/3.6.6 masih menulis "1 warm-up"; runner sekarang mengulang warm-up sampai stabil (ρ 3 terakhir ≤ 0,20, maks 10, anggaran 1800 s). Draf harus disesuaikan.
+- Warm-up diulang sampai stabil: ρ tiga warm-up terakhir ≤ 0,20 (jadi minimal 3). Berhenti pada 10 eksekusi atau 1800 s waktu dinding → status TIDAK STASIONER.
+  Warm-up PERTAMA > 10 mnt tidak diulang dan kestabilannya tidak dinilai. Nilai warm-up tidak masuk median.
+- n ditentukan durasi warm-up PERTAMA: n = 5 bila ≤ 10 mnt; n = 3 bila > 10 mnt tetapi < τ (hanya eksperimen utama); warm-up mencapai τ = TERSENSOR (T ≥ τ, satu-satunya observasi). Tersensor tidak punya median atau ρ.
+- Tidak stasioner (3.7.2): tetap diringkas (median, ρ), diberi penanda "warm-up tidak stabil", TIDAK dipakai untuk δ, tidak diulang.
+- Status akhir kondisi G4: selesai, tidak stasioner, atau tersensor (Tabel 3.17).
 - Gagal teknis: galat DBMS selain timeout; thermal throttling pada interval eksekusi (±1 s) di log HWiNFO; pelanggaran kontrol lingkungan. Maks 3 percobaan; SEMUA percobaan disimpan.
   Power limit exceeded hanya informasi. Nilai ekstrem tanpa gangguan teknis TIDAK dibuang.
 - Timeout kedua setelah warm-up selesai = tersensor; eksekusi lanjutan dihentikan.
@@ -86,7 +92,7 @@ Setiap butir menyebut Subbab sumbernya di draf; cek ke sana sebelum bertindak.
 - Indikator turunan R_rw, R_ix, R_base, C_int, C_sf dari median; rasio dan log₂; sumbu log. Rasio TIDAK dirata-ratakan lintas query, level, atau skala.
 - Klasifikasi 4 kelas terhadap θ: lebih cepat (r > θ), lebih lambat (r < 1/θ), dalam ambang variasi pilot (TIDAK ditafsirkan sebagai ketiadaan efek), tak dapat ditentukan (tersensor).
 - θ: R_rw/R_ix/R_base = 1+δ_s; C_int = (1+δ_s)²; C_sf atas R = (1+δ_SF1)(1+δ_SF10); C_sf atas C_int = kuadratnya.
-- Empat penanda: kurang tegas; variasi melebihi pita pilot (ρ > δ_s); pergeseran kondisi; variasi kurang terjamin (n = 3).
+- Lima penanda: kurang tegas; variasi melebihi pita pilot (ρ > δ_s); pergeseran kondisi; variasi kurang terjamin (n = 3); warm-up tidak stabil (kondisi penyusun tidak stasioner).
 - Tersensor: batas T ≥ τ, bukan angka. Pembilang tersensor → r ≥ τ/T_b; penyebut tersensor → r ≤ T_a/τ; keduanya tersensor → tak dilaporkan. Kelas hanya bila batas melewati θ.
 - Plan, planning time, buffer = PENJELAS, bukan uji; asosiasi, bukan bukti kausal. Bandingkan plan eksekusi waktu vs eksekusi plan; tandai bila beda.
 
@@ -97,10 +103,16 @@ Setiap butir menyebut Subbab sumbernya di draf; cek ke sana sebelum bertindak.
 - Eksperimen utama (G4) tidak boleh jalan sebelum G1; secara praktik tidak sebelum G3 lulus (3.6.2).
 
 ## 15. Ketidakselarasan draf dan praktik yang terdeteksi (harus diselesaikan, jangan diam-diam diabaikan)
-1. Tabel 3.11 shared_buffers 2 GB vs keputusan 1 GB.
-2. 3.6.4 / 3.6.6 "satu warm-up" vs runner (warm-up berulang sampai stabil).
-3. Tabel 3.13 "satu eksekusi warm-up" dan "aturan restart" perlu disamakan dengan runner (restart oleh runner via --restart-cmd).
-4. 3.6.6 menyebut pilot SF10 hanya I2 dan I1; pilot SF1 18 kondisi — samakan dengan pilot v2 (SF1 penuh di logs\g3_pilot2b).
-5. Draf menyebut RM4 (biaya indeks) pada 3.2.1; deskripsi proyek hanya RM1–RM3. ⚠ Cek Bab I mana yang berlaku.
-6. Draf 3.7.4 pada SF1 mensyaratkan 18 kondisi; bila SF1 v2 hanya sebagian layak, tulis apa adanya.
-7. Draf 3.6.6 menyebut δ dari pilot yang memenuhi kriteria; δ_SF1 dari v1 (0,40) diganti oleh v2 dengan aturan netral (RUN_LOG 2026-12-10), tulis di Lampiran E.
+Status per cek naskah 2026-12-12 (✔ = sudah selesai di naskah; butir tidak dihapus agar jejaknya tetap ada).
+1. ✔ Tabel 3.11 shared_buffers sekarang 1 GB. Sisa: penjelasan di 3.8 belum ada (lihat butir 8); kolom "Dasar" kurang satu kurung tutup.
+2. ✔ 3.6.4, 3.6.6, 3.3.2, 3.2.2, dan Tabel 3.18 sudah memakai warm-up berulang. Sisa: Tabel 3.24 baris "Kondisi cache" masih "satu warm-up" (butir 9).
+3. ✔ Tabel 3.13 "Kondisi cache" sudah warm-up berulang dan restart per blok. Sisa kecil: Tabel 3.13 merujuk restart ke 3.6.5, padahal restart hanya ada di Tabel 3.18 langkah 1.
+4. Sebagian. ✔ SF1 18 kondisi dan pengulangan SF1 sebagai v2 sudah ditulis di 3.6.6. ⚠ Naskah belum menyebut pilot SF10 I2/I1 juga dijalankan di bawah v2 (shared_buffers 1 GB, runner dc7d254; RUN_LOG 2026-12-09), dan belum memuat δ_SF10.
+5. ✔ RM4 sudah ada di Bab I (1.2, Tujuan 4) dan Tabel 3.3.
+6. ⚠ Masih terbuka: 3.7.4 menulis "Pada SF1, persyaratan tersebut dipenuhi melalui cakupan seluruh 18 kondisi" (mendahului hasil); tulis kondisional / apa adanya.
+7. ✔ 3.6.6 sudah menjelaskan δ_SF1 v2 menggantikan v1 ke arah mana pun, v1 diarsipkan di Lampiran E. δ_SF1 di naskah masih ⚠ (menunggu delta_count.py).
+8. ⚠ 3.8 belum menjelaskan pemilihan shared_buffers 1 GB (dipilih setelah melihat satu kondisi SF10, di bawah panduan 25% RAM, B1-B4 eksploratif, reboot tidak terverifikasi).
+9. ⚠ Tabel 3.24 baris "Kondisi cache": "Restart layanan per blok dan satu warm-up (Subbab 3.6.4)" → warm-up berulang.
+10. ⚠ 3.6.6 (paragraf δ > 0,20) memakai "statistik _buffer_"; istilah baku "_buffer statistics_".
+11. Kecil: 3.9.2 menulis w "3 sampai 10" (bisa 1 bila warm-up pertama > 10 mnt); penanda ke-5 di 3.7.4 kehilangan tanda kutip pembuka;
+    Lampiran F belum menyebut protocol/, logs/, script/.

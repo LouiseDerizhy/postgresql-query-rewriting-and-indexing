@@ -8,7 +8,10 @@ Mesin: Intel Core i5-10300H, RAM 8 GB, SSD, Windows 10 Home SL 22H2. Layanan: po
 Ringkasan aturan eksperimen ada di @protocol/PROTOKOL.md (diturunkan dari Bab III draf notes/tesis.md).
 Baca sebelum menyentuh runner, indeks, bentuk R, pilot, δ, atau log. Bila PROTOKOL.md, draf, dan RUN_LOG
 berbeda, berhenti dan tanyakan pengguna; jangan memilih sendiri. Bagian 15 PROTOKOL.md memuat
-ketidakselarasan yang sudah diketahui.
+ketidakselarasan yang sudah diketahui. notes/ di-.gitignore (naskah tanpa riwayat git); SHA-256 naskah
+pada sinkronisasi terakhir tercatat di kepala PROTOKOL.md. Bila pengguna meminta "cek naskah terbaru":
+bandingkan hash, baca ulang Bab I, Bab III, dan lampiran terkait, lalu laporkan ketidaksesuaian dengan
+CLAUDE.md, PROTOKOL.md, .claude/settings.json, dan script/log_command.py.
 
 # Gerbang
 G0 lingkungan dan data siap; G1 ekuivalensi SQL lulus; G2 desain indeks dikunci;
@@ -24,8 +27,10 @@ Pilot memvalidasi prosedur, bukan memilih kondisi.
   menulis ulang entri lama. Koreksi dengan penanda di tempat: ⟦koreksi ... tanggal⟧. Satu pengecualian:
   entri yang belum pernah di-commit boleh disingkat atas permintaan eksplisit pengguna, dengan sisa
   satu-dua baris yang menyebut pembatalan dan alasannya.
-- logs/commands.log: otomatis oleh hook (lihat bawah). Bukti perintah yang dijalankan Claude Code saja.
-  Perintah yang diketik pengguna di PowerShell sendiri TIDAK tercatat di sini.
+- logs/commands.log: otomatis oleh hook PostToolUse (.claude/settings.json, matcher Bash|PowerShell,
+  script/log_command.py). Bukti perintah yang dijalankan Claude Code saja. Perintah yang diketik pengguna
+  di PowerShell sendiri TIDAK tercatat di sini. Hook baru berfungsi sejak 2026-12-12 (sebelumnya path rusak
+  dan PowerShell tidak dicocokkan): perintah sebelum tanggal itu TIDAK punya bukti di commands.log.
 - logs/<blok>/: keluaran runner (runs.jsonl, conditions.jsonl, raw/, MANIFEST_SHA256.csv, hwinfo*.csv)
   dan logs/precheck/*.txt. Ini bukti utama angka. Jangan diedit; jangan dijalankan ulang ke --out
   yang sudah berisi (runner menolak menimpa raw).
@@ -59,13 +64,21 @@ Langkah berikutnya: <satu langkah konkret>
 
 # Prosedur eksperimen (jangan diubah tanpa alasan kuat)
 - Tidak boleh mengubah runner, indeks, bentuk R, atau server selama blok pilot/utama berjalan.
-- Sebelum tiap blok: Defender real-time MATI (cek Get-MpComputerStatus), OneDrive ditutup, tanpa reboot,
-  Precheck disimpan ke logs\precheck\<nama>.txt, hash runner.py dicek, jumlah indeks diverifikasi
-  (I0 = 8, I1 = 13, I2 = 17; Tabel 3.14). Jeda sekitar 5 menit setelah create_indexes (praktik, bukan aturan terkunci).
+- Tiap sesi (Tabel 3.13), dicatat di RUN_LOG: Defender real-time MATI (Get-MpComputerStatus); skema daya
+  High performance dengan Turbo Boost OFF (cek `powercfg /qh`: PERFBOOSTMODE 0); adaptor AC terpasang;
+  OneDrive DAN aplikasi lain ditutup; satu sesi, tanpa koneksi lain; pembaruan Windows ditunda selama G4.
+- Sebelum tiap blok: tanpa reboot di luar rencana; log HWiNFO 1 detik berjalan; Precheck disimpan ke
+  logs\precheck\<nama>.txt; hash runner.py dicek; jumlah indeks diverifikasi (I0 = 8, I1 = 13, I2 = 17;
+  Tabel 3.14); VACUUM (ANALYZE) setelah pergantian level; restart layanan di awal blok skala/level
+  (Tabel 3.18 langkah 1). Jeda sekitar 5 menit setelah create_indexes (praktik, bukan aturan terkunci).
 - Restart PostgreSQL hanya lewat layanan: `net stop $svc && net start $svc` (juga lewat --restart-cmd runner).
   JANGAN pakai pg_ctl: pernah menjalankan server di luar layanan.
 - Level indeks berpindah dengan sql\indexes\reset_index.sql lalu create_indexes_I1.sql / _I2.sql.
-- Kondisi tersensor, tidak_stasioner, atau gagal teknis dilaporkan apa adanya, tidak diulang dan tidak dipilih.
+- Kondisi tersensor dan tidak_stasioner dilaporkan apa adanya, tidak diulang dan tidak dipilih.
+- Eksekusi gagal teknis (3.6.4: galat DBMS selain timeout; throttling pada interval ±1 s di log HWiNFO;
+  pelanggaran Tabel 3.13) dicatat, tidak dihitung, dan DIULANG, maks 3 percobaan; SEMUA percobaan disimpan.
+  Pengulangan ini bukan penyimpangan (3.6.7). Kondisi yang tetap gagal setelah 3 percobaan dilaporkan apa adanya.
+  Nilai ekstrem tanpa gangguan teknis BUKAN gagal teknis dan tidak diulang.
 - Perubahan runner: catat hash lama dan baru, alasan, dan commit.
 - delta: kondisi layak = status selesai dan n = 5; dihitung hanya bila >=3 kondisi layak, >=2 query,
   bentuk O dan R, >=2 level. delta = rho tertinggi dibulatkan ke atas kelipatan 0,05; theta = 1 + delta.
