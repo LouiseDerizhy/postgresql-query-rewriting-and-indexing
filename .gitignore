@@ -2,7 +2,6 @@
 dataset/
 tools/*
 !tools/README.md
-notes/
 *.tbl
 __pycache__/
 *.pyc

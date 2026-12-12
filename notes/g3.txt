@@ -1,0 +1,31 @@
+psql -U postgres -c "ALTER SYSTEM SET shared_buffers = '1GB';"
+
+cd C:\Coding\thesis
+$svc = "postgresql-x64-18"
+$env:PGPASSWORD = "postgresql"
+
+psql -w -U postgres -d tpch_sf10 -t -c "SELECT count(*) FROM pg_indexes WHERE schemaname='public';"
+Precheck "pilot2_SF10_I1"
+
+hwinfo_SF10_I1
+hwinfo_SF10_I2
+python script\runner.py run-block --phase pilot --db tpch_sf10 --sf SF10 --level I1 --out logs\g3_pilot2 --user postgres --hwinfo-csv logs\g3_pilot2\hwinfo_SF10_I1.csv --restart-cmd "net stop $svc && net start $svc"
+
+Get-Content logs\g3_pilot2\pilot_SF10_I1_conditions.jsonl | ForEach-Object { $_ | ConvertFrom-Json } | Select K,query,form,status,warmup_n,stationary,times_ms | Format-Table -Wrap
+python script\hwinfo_gaps.py logs\g3_pilot2\hwinfo_SF10_I1.csv
+python script\hwinfo_per_run.py logs\g3_pilot2\hwinfo_SF10_I1.csv --runs logs\g3_pilot2\pilot_SF10_I1_runs.jsonl
+
+function Precheck($name) {
+  & {
+    "== $name pra-blok =="; Get-Date
+    "LastBootUpTime:"; (Get-CimInstance Win32_OperatingSystem).LastBootUpTime
+    "Memori tersedia (MB):"; [int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)
+    Get-MpComputerStatus | Select RealTimeProtectionEnabled,AntivirusEnabled | Format-List
+    powercfg /qh SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740d00 be337238-0d82-4146-a960-4f3749d470c7
+    Get-Service $svc | Select Name,Status | Format-List
+    psql -w -U postgres -c "SHOW shared_buffers;" -c "SHOW work_mem;" -c "SHOW jit;" -c "SHOW autovacuum;" -c "SELECT pg_postmaster_start_time();"
+    Get-FileHash script\runner.py -Algorithm SHA256
+    git log -1 --format="%h %ad %s" --date=iso
+    Get-Process | Sort WS -Descending | Select -First 8 Name,@{n='WS_MB';e={[int]($_.WS/1MB)}}
+  } 2>&1 | Tee-Object -FilePath "logs\precheck\$name.txt"
+}

@@ -1,0 +1,28 @@
+@'
+import csv, json
+out = 'logs/g3_lingkungan2'
+hw  = out + '/hwinfo_SF1_I0.csv'
+for l in open(out + '/pilot_SF1_I0_conditions.jsonl', encoding='utf-8'):
+    d = json.loads(l)
+    print({k: d.get(k) for k in ('K','status','n','median_ms','min_ms','max_ms','rho','times_ms')})
+r = csv.reader(open(hw, encoding='utf-8-sig', errors='replace'))
+h = next(r)
+ix = lambda k: [i for i, n in enumerate(h) if k in n][0]
+c, m, t, u = ix('Core Clocks (avg)'), ix('Core Max'), ix('Core Thermal Throttling (avg)'), ix('Total CPU Usage')
+rows = [x for x in r if len(x) > t and ':' in x[1]]
+busy = [x for x in rows if float(x[u]) > 20]
+print('baris', len(rows), '| baris beban>20%:', len(busy))
+print('Core Clocks saat beban: min', min(float(x[c]) for x in busy), 'maks', max(float(x[c]) for x in busy))
+print('suhu inti puncak:', max(float(x[m]) for x in rows))
+print('sampel throttling Yes:', sum(x[t] == 'Yes' for x in rows))
+'@ | python -
+
+
+
+$svc = "postgresql-x64-18"
+$env:PGPASSWORD = "postgresql"
+
+pg_ctl -D "C:\Program Files\PostgreSQL\18\data" restart
+
+(Get-FileHash script\plan_summarize.py -Algorithm SHA256).Hash
+(Get-FileHash script\runner.py -Algorithm SHA256).Hash
