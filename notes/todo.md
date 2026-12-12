@@ -1,95 +1,46 @@
-# Todo penelitian (diperbarui 1 Des 2026, mengacu draf 29 Nov)
+# Todo penelitian (diperbarui 13 Des 2026 00:35; baris ◐/⚠ disinkronkan ulang dengan RUN_LOG, commit c2a0a7a, tag G3, dan naskah hash 72F27971…C85AB; jam sinkron ⚠ tidak dicatat)
 
-Legenda: ✓ selesai, ◐ sebagian, ✗ belum.
-Aturan penomoran: judul dan tabel berurutan per bab atau lampiran, bukan per subbab. Rujuk tabel dengan nomor tabel, bukan nomor lampiran.
-Tanda ⚠ = keputusan atau usulan yang harus masuk naskah sebelum dikunci.
+Legenda: ✓ selesai, ◐ sebagian, ✗ belum. Tanda ⚠ = belum terbukti atau perlu keputusan.
+Aturan penomoran: judul dan tabel berurutan per bab atau lampiran. Rujuk tabel dengan nomor tabel.
 
-| No | Langkah | Deskripsi | Keluaran / bukti | Status |
-|---|---|---|---|---|
-| | **G0: LINGKUNGAN DAN DATA SIAP** | | | |
-| 1 | Pembangkitan dan pemuatan data | dbgen untuk SF1 dan SF10, muat data, PK dulu, FK sesudah muat, `VACUUM (ANALYZE)`. | A.4–A.6, A.8 | ✓ |
-| 2 | Verifikasi constraint dan jumlah baris | 8 PK, 10 FK, jumlah baris sesuai Tabel 2.3. | Laporan A.5 | ✓ |
-| 3 | Terapkan konfigurasi Tabel 3.11 | `ALTER SYSTEM`, restart, `pg_settings` berhash. | Tabel A.6 | ✓ |
-| 4 | Verifikasi UTF8 dan kolasi | Kueri `pg_database`. Hasil: sf01/sf1/sf10 = English_Indonesia.1252, mini = C. | Tabel A.7 | ✓ |
-| 5 | Verifikasi I0 = 8 indeks | B.5 di SF1, SF10, SF0.1. | Tabel B.2 | ✓ |
-| 6 | *Hash* berkas data dan uji determinisme | `.tbl` SF0.1, SF1, SF1_regen, SF10. | Tabel A.11 | ✓ (delapan berkas SF1 dan SF1_regen identik; naskah tinggal kalimat kesimpulan, lihat daftar cacat) |
-| 7 | Verifikasi SF0.1 | Jumlah baris, constraint (8 PK, 10 FK). | Lampiran A.10, Tabel A.8–A.9 | ✓ |
-| 8 | Versi alat dan ruang disk | X ≈ 52 GiB, ruang kosong 98,2 GiB. | `environment.txt`, Tabel A.10 | ✓ |
-| 9 | Nyatakan G0 lulus | Tag Git `G0`, commit 4a8e28e. | Tabel A.12–A.13 | ✓ (naskah Tabel A.12 masih perlu dirapikan, lihat daftar cacat) |
-| | **G1: EKUIVALENSI SQL** | | | |
-| 10 | Bekukan 6 berkas SQL | O dan R tabel turunan, ekspresi tanggal Q20 sama, hash dihitung. | `sql\queries\`, `SQL_SHA256.csv` | ✓ |
-| 11 | Lapis 1: DB mini | 6 uji PASS; hasil O cocok dengan nilai harapan manual. | `logs\g1\mini` | ✓ |
-| 12 | Lapis 2 di SF0.1 | 9 uji PASS (3 *query* × 3 set parameter). | `logs\g1\sf01` | ✓ |
-| 13 | Lapis 2 di SF1 | Q2 pada I0 (100 baris); Q17 dan Q20 (1 dan 186 baris) pada `tpch_sf1_eq`. Semua PASS. | `logs\g1\sf1` | ✓ |
-| 14 | Lapis 3 | Dicocokkan dengan keluaran contoh klausa 2.4.2.5, 2.4.17.5, 2.4.20.5. Cocok. Keterbatasan: Appendix C spesifikasi hanya *machine-readable*. | Tabel C.5 | ✓ (sudah di naskah) |
-| 15 | SF10 | *Fallback* Subbab 3.6.3 (data mini, SF0.1, SF1). Opsional: cek di I1. | Catatan keterbatasan | ◐ |
-| 16 | Nyatakan G1 lulus | `tpch_sf1_eq` dihapus; tag `G1` pada commit f3f1535 (26 Nov 2026 01:03 WIB). Naskah: Tabel C.4 (18 baris), C.5 (lapis 3), C.6 (hash SQL), C.7 (identitas penguncian), Lampiran C.4 (`validate.py`), Subbab 3.6.3 sudah ✓. Bila R berubah, seluruh G1 diulang. | Tabel C.4–C.7, tag G1 | ✓ |
-| | **G2: DESAIN INDEKS DIKUNCI** | | | |
-| 17 | Uji skrip indeks di SF1 | `script\index_test.py` pada `tpch_sf1`: I0 (8) → I1 (13) → I2 (17) → reset (8), selisih daftar nol baris, `VACUUM (ANALYZE)` sesudahnya. Nama PK sebenarnya `pk_*`. Naskah: Tabel B.2, B.3 (Lampiran B.7). | Tabel B.2, B.3 terisi | ✓ |
-| 18 | Konfirmasi jumlah indeks I2 | **17 final** (I0 = 8, I1 = 13, I2 = 17). Konsisten di Subbab 3.5.3, Tabel 3.14, Tabel 3.17, Tabel B.1, B.2. Subbab 2.5.1 tidak menyebut angka. | Keputusan tercatat | ✓ |
-| 19 | Bekukan desain | Tag `G2` pada commit 8e9e8f1 (28 Nov 2026 02:31 WIB); `sql\indexes\INDEX_SHA256.csv`; naskah Lampiran B.8 (Tabel B.4). Teks R tidak berubah sejak G1 (diff kosong). Hash Tabel B.4 sudah dicocokkan; `index_test.py` dan path skrip `.sql` (`sql\indexes\`) sudah diperbaiki sebelum pembekuan; tag G0, G1, G2 sudah di-push. | B.8, tag G2 | ✓ |
-| | **PRA-G3: KEPUTUSAN YANG HARUS MASUK NASKAH SEBELUM PILOT (diputuskan 1 Des 2026)** | | | |
-| 19a | Kirim pertanyaan ke dosen | (1) Apakah pilot dan G4 boleh dimulai sebelum proposal disetujui? (2) Apakah masukan peninjau soal SF1 vs SF10 dan pilot vs eksperimen utama menuntut perubahan desain? Perubahan matriks, n, atau τ harus datang sebelum tag G3. Pilot SF1 boleh jalan sambil menunggu; tag G3 jangan dipasang sebelum ada jawaban. Sekalian tanyakan tenggat proposal/seminar/sidang untuk mengisi jadwal. | Pesan terkirim, balasan dicatat | ✗ |
-| 19b | Aturan bila variasi pilot lebar ⚠ | Subbab 3.6.6: bila δ pada suatu skala > 0,20, telusuri sumber variasi (log termal dan lingkungan); tindakan hanya (i) perbaiki penyebab teknis lalu ulang seluruh kondisi pilot yang terdampak, atau (ii) tetapkan δ apa adanya; kondisi tidak dibuang berdasarkan ρ; n tidak ditambah; δ lebar dilaporkan sebagai keterbatasan. Hapus klausa "penambahan pengulangan ... diputuskan sebelum G3" di paragraf *Kecukupan data* Subbab 3.3. | Teks Subbab 3.6.6 dan 3.3 | ✗ |
-| 19c | Cakupan pilot SF10 ⚠ | Subbab 3.6.6: sekurang-kurangnya 12 kondisi (6 I2 + 6 I1), karena kriteria kelayakan mensyaratkan ≥ 2 level; I0 hanya bila kriteria belum terpenuhi. Transisi: B.2 lalu B.3 (uji I2); B.4 lalu B.2 (uji I1); B.4 (I0 bila perlu); tiap transisi diikuti B.5 dan `VACUUM (ANALYZE)`. Ganti semua kalimat "cakupan awal enam kondisi". Tabel 3.17 baris G3: rujuk "(Subbab 3.6.6)" pada kriteria δ. | Teks Subbab 3.6.6, Tabel 3.17 | ✗ |
-| 19d | Format keluaran `FORMAT JSON` ⚠ | Opsi untuk *warm-up* dan semua eksekusi terukur: `EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, FORMAT JSON)`. Ubah Tabel 3.12 (baris *Execution time*), Tabel 3.18 langkah 2 (opsi) dan langkah 3 ("opsi yang sama seperti langkah 2 (termasuk FORMAT JSON) ... dari keluaran JSON"). Cari "TIMING OFF" di seluruh naskah, lampiran, dan skrip; samakan semuanya. | Tabel 3.12, 3.18, skrip | ✗ |
-| 19e | Kriteria *throttling* ⚠ | Subbab 3.6.4 butir 2: gagal teknis bila pada interval eksekusi (cap waktu mulai-selesai dari skrip) log HWiNFO memuat ≥ 1 sampel dengan *thermal throttling* aktif pada inti atau paket CPU. *Power limit exceeded* hanya dicatat, tidak menggagalkan. Frekuensi dan suhu = informasi pendukung. Cek nama kolom aktual di CSV HWiNFO. | Teks Subbab 3.6.4 | ✗ |
-| 19f | *Seed* urutan ⚠ | Tetapkan *seed* utama (angka bebas) dan commit beserta tanggal sebelum run pertama. Urutan per blok dibangkitkan dengan *seed* turunan (seed utama, skala, level); berkas urutan pilot dan G4 dibangkitkan sebelum eksekusi dan di-*hash* ke manifest; cek ulang I0 memakai urutan blok I0 awal. Ubah Subbab 3.6.5 dan kolom *Yang dikunci* Tabel 3.17 baris G3 menjadi "Tabel 3.18, δ<sub>s</sub>, konfigurasi server, *seed* dan berkas urutan eksekusi". | Teks Subbab 3.6.5, Tabel 3.17, commit seed | ✗ |
-| | **G3: PILOT DAN PENGUNCIAN PROTOKOL** | | | |
-| 20a | Skrip pelaksana dan parser JSON | Restart per blok (Windows: shell admin, uji dulu), verifikasi level (B.5), `VACUUM (ANALYZE)`, 1 *warm-up*, n eksekusi (Tabel 3.18 langkah 1–7), satu eksekusi *plan* JSON, perbandingan struktur *plan* terukur vs *plan*, ulangan teknis maks. 3, penamaan `K##_run_n`. `statement_timeout` sebagai parameter (pilot 10 menit, G4 60 menit); catat hasil `SHOW statement_timeout` di setiap run. | Skrip di repositori | ✗ |
-| 20b | Pencatat suhu/frekuensi dan cap waktu | HWiNFO CSV interval 1 detik; skrip menulis cap waktu mulai-selesai tiap tahap (zona waktu sama dengan HWiNFO); deteksi *thermal throttling* sesuai 19e. | Skrip dan log lingkungan | ✗ |
-| 20c | Manifest *hash* | SHA-256 semua berkas mentah, berkas urutan, SQL, konfigurasi; commit ke repositori. | Manifest | ✗ |
-| 20d | Uji asap di SF0.1 | Jalankan seluruh pelaksana end-to-end di `tpch_sf01` (bukan kondisi eksperimen, data tidak dipakai); catat di log repositori sebagai uji skrip. **Wajib lulus sebelum no. 22.** | Log uji asap | ✗ |
-| 20e | Keputusan Lampiran D | Draf 29 Nov hanya memuat Lampiran A–C dan skrip disimpan di repositori. Pilih: Lampiran D benar-benar dibuat, atau no. 20 dan 39 diubah menjadi "skrip di repositori". Tidak memblokir G3, tetapi akan jadi temuan audit. ⚠ | Keputusan tercatat | ✗ |
-| 21 | Siapkan lingkungan pengukuran | Adaptor AC, daya performa tinggi, Windows Update ditunda, aplikasi lain ditutup, `autovacuum` off, ruang disk dicek; HWiNFO merekam; pengecualian antivirus dicatat sebagai perlakuan (konfigurasi sama di G4); sleep/hibernasi nonaktif; laptop di permukaan datar berventilasi baik. | Checklist lingkungan | ✗ |
-| 22 | Pilot SF1 | 18 kondisi, *timeout* 10 menit, 1 *warm-up* + 5 eksekusi. Uji juga bahwa kolom *throttling* (19e) terbaca. | `logs\g3` | ✗ |
-| 23 | Pilot SF10 bertahap | Minimal 12 kondisi (6 I2 + 6 I1); I0 bila kriteria belum terpenuhi (lihat 19c). Pembuatan indeks SF10 diuji pertama kali di sini; catat waktunya, bukan sebagai data. | `logs\g3` | ✗ |
-| 24 | Hitung δ per skala | ρ tertinggi, dibulatkan ke atas ke kelipatan 0,05; terapkan aturan 19b bila δ > 0,20. | δ<sub>SF1</sub>, δ<sub>SF10</sub> | ✗ |
-| 25 | Evaluasi enam kriteria pilot | Termasuk estimasi waktu G4 dan disk. Isi Subbab 3.9.2. | Keputusan n dan τ | ✗ |
-| 26 | Kunci protokol | Konfigurasi, n, τ, urutan, δ, *seed* dan berkas urutan. Kembalikan DB ke I0 (`VACUUM (ANALYZE)`). Tag `G3` **hanya setelah** dosen menjawab (19a). | Tabel 3.18 final | ✗ |
-| | **G4: EKSPERIMEN UTAMA** | | | |
-| 27 | SF1, blok I0 | 6 kondisi, urutan acak *seed* tetap. | `logs\g4\raw` | ✗ |
-| 28 | SF1, blok I1 | Buat I1, catat waktu dan ukuran, `VACUUM (ANALYZE)`. | Data mentah | ✗ |
-| 29 | SF1, blok I2 | Buat I2, catat waktu dan ukuran. | Data mentah | ✗ |
-| 30 | SF1, reset dan cek ulang I0 | B.4, ulang enam kondisi I0 kecuali yang tersensor. | Penanda "pergeseran kondisi" | ✗ |
-| 31 | SF10 | Ulangi 27–30. Q17 dan Q20 O–I0 hampir pasti tersensor; *plan* tanpa ANALYZE. | Data mentah SF10 | ✗ |
-| 32 | Pemantauan dan penyimpangan | Gagal teknis diulang maks. 3 kali; penyimpangan dicatat. | Log penyimpangan | ✗ |
-| 33 | Tutup G4 | 36 kondisi berstatus akhir, hash, tag `G4`. | Tag G4 | ✗ |
-| | **G5: ANALISIS** | | | |
-| 34 | Ringkasan per kondisi | n, median T, min, max, ρ, median *planning time*, status. | Tabel K01–K36 | ✗ |
-| 35 | Indikator turunan dan klasifikasi | R<sub>rw</sub>, R<sub>ix</sub>, R<sub>base</sub>, C<sub>int</sub>, C<sub>sf</sub>; log₂, θ, 4 kelas, aturan data tersensor. | Tabel 3.20 | ✗ |
-| 36 | Analisis *plan* dan *buffer* | Fitur Tabel 2.7 pada semua pasangan Tabel 3.6. | Tabel perbandingan *plan* | ✗ |
-| 37 | Manfaat dan biaya indeks | Ukuran, selisih terhadap I0, waktu pembuatan, tanpa skor gabungan. | Tabel 3.22 | ✗ |
-| 38 | Regenerasi tabel | Semua tabel dari data mentah dengan skrip. | Skrip analisis | ✗ |
-| | **PASCA-EKSPERIMEN** | | | |
-| 39 | Tulis Bab IV dan V | Hasil dan pembahasan per blok *query*, tidak dirata-ratakan lintas *query*. Lengkapi lampiran sesuai keputusan 20e. | Naskah | ✗ |
-| 40 | Finalisasi dan diseminasi | Jadwal Subbab 3.9, finalisasi repositori, sidang, revisi. | Naskah akhir | ✗ |
+Baris 1-19 (G0, G1, G2): TIDAK BERUBAH, semua ✓ (tag G0 4a8e28e, G1 f3f1535, G2 8e9e8f1; sudah di-push).
+Baris 15 (SF10 lapis 2) tetap ◐.
 
-## Cacat naskah yang masih perlu dibereskan (per draf 29 Nov)
+| No | Langkah | Status baru | Catatan |
+|---|---|---|---|
+| | **PRA-G3** | | |
+| 19a | Pertanyaan ke dosen | ✓ ⚠ | Keterangan pengguna 13 Des 00:28: proposal disetujui dengan syarat revisi (tenggat proposal 26 Nov 2026 sudah lewat), tidak ada masukan desain, G4 boleh lanjut. Bukti tertulis belum ada di repo ⚠; syarat revisi belum dirinci ⚠. Tenggat pengumpulan tugas akhir: 12 Jan (⚠ tulis tahun 2027; pengguna menulis 2026). Sidang: Februari, tanggal belum diketahui. Isi Tabel 3.26. |
+| 19b | Aturan δ > 0,20 | ✓ dipakai | Dipakai pada δ_SF1 0,35 dan δ_SF10 0,25 (apa adanya, penyebab tidak teridentifikasi). ⚠ Teks 3.6.6 di naskah (cek 13 Des) masih menulis δ<sub>SF1</sub> = ⚠ (menunggu delta_count.py); δ_SF1 0,35 dan δ_SF10 0,25 belum masuk naskah. Klausa di 3.3 belum diperiksa. |
+| 19c | Cakupan pilot SF10 | ✓ dijalankan | 12 kondisi (6 I2 + 6 I1), logs\g3_pilot2; 12 kondisi layak (RUN_LOG). ⚠ Naskah belum menyebut pilot SF10 I2/I1 dijalankan di bawah v2 (PROTOKOL §15 butir 4). |
+| 19d | FORMAT JSON | ◐ | Berjalan di runner (semua blok pilot). Naskah (cek 13 Des): Tabel 3.12 baris Execution time memuat EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, FORMAT JSON); Tabel 3.18 langkah 2-4 konsisten (plan: SETTINGS, FORMAT JSON, timing menyala). Terlihat sesuai; ⚠ nomor tabel 3.12 dan baris lain belum diperiksa satu per satu. |
+| 19e | Kriteria throttling | ◐ | Dicek di semua blok pilot SF1 v2b (0 sel "Yes" pada 10 kolom throttling/PROCHOT, jendela eksekusi ±1 s; RUN_LOG). SF10: hwinfo_summarize SF10_I1 throttling 0 dan power-limit 0 (hasil manual pengguna 23:39:57); SF10 I2 ⚠ tidak ditulis di RUN_LOG. Naskah 3.6.4 butir 2 sudah memuat kriteria ±1 s dan power limit hanya informasi, sesuai PROTOKOL §8. |
+| 19f | Seed dan berkas urutan | ✓ di repo | `protocol\order\*.csv` (6 berkas + ORDER_SHA256.csv), masuk G3_SHA256.csv. Naskah 3.6.5 sudah menyebut seed tetap dan berkas di-hash ke manifest. ⚠ Nilai seed utama dan Tabel 3.17 belum diperiksa. |
+| | **G3** | | |
+| 20a | Runner dan parser | ✓ | runner.py dc7d254, SHA-256 9D60426F...20A17. |
+| 20b | Pencatat HWiNFO | ✓ | hwinfo_*.py; cap waktu per run. |
+| 20c | Manifest hash | ✓ | protocol\G3_SHA256.csv dibuat ulang (18 berkas, Hash,Path relatif), SHA-256 C798E6688182407BB0D2153FD7FF46DAC28EDBE5447B50DBCAE74ECF6A079FFA. INDEX_SHA256.csv (sql\indexes) D1BD0C040490F00C6D94C473866F3D2E1342D783228C4D691DCB46A9541F0F79; SQL_SHA256.csv (sql\queries) E35050A243FC5A81D90C1FF91B191065F7DD9DF9910DC5B6E43C4383952F3ABA. Daftar lengkap di entri RUN_LOG penguncian G3. Hash ini belum ada di naskah. |
+| 20d | Uji asap SF0.1 | ✓ ⚠ (keterbatasan dicatat) | Terverifikasi dari berkas (jsonl dan RUN_LOG entri 2026-12-01 dan koreksi 2026-12-03): logs\smoke (14 catatan, K01 dan K04, 22:23), logs\smoke2 (21 catatan, K01/K04/K13, 22:47), logs\smoke3 (16 catatan, 23:13-23:15); seluruh status ok kecuali timeout K13 yang disengaja. Uji 1 smoke3 (restart layanan + HWiNFO 1 detik, K01 dan K04) LULUS pada tpch_sf01 (lineitem 600572 baris = SF0.1; kolom "sf" di jsonl hanya label "SF1"). Uji 2 smoke3 (jalur tersensor K13, --timeout-min 1, plan tanpa ANALYZE tersimpan, pg_stat_activity bersih) LULUS, tetapi pada tpch_sf1 (SF1), bukan SF0.1. Keterbatasan ⚠: (a) runner saat smoke3 adalah salinan kerja yang belum di-commit, SHA-256 tidak dicatat, kesamaan dengan 2050454 tidak dapat diverifikasi; (b) runner terkunci G3 (dc7d254, 9D60426F…) tidak diuji dengan fase smoke, tetapi dijalankan penuh pada pilot v2/v2b (restart oleh runner, HWiNFO, tersensor K13/K25 di SF1 I0); (c) naskah tidak menyebut uji asap (hanya SF0.1 untuk G1), jadi tidak ada ketidaksesuaian dengan naskah; bila ingin dilaporkan, cukup satu kalimat di Subbab 3.6/Lampiran D. Uji ulang smoke pada dc7d254 opsional dan TIDAK perlu untuk G3 (G3 sudah terkunci); tidak dilakukan. |
+| 20e | Keputusan Lampiran D | ✗ | Usul: D ringkas (daftar skrip + hash + Tabel Identitas G3), kode tetap di repo. Lihat jawaban. |
+| 21 | Lingkungan pengukuran | ✓ | Precheck per blok. ⚠ Dua restart layanan di luar runner (antara 10 Des 23:22:29 dan 11 Des 00:05:17; 12 Des 22:27:13), penyebab tidak diketahui; tercatat sebagai penyimpangan prosedur di RUN_LOG (entri penguncian G3, butir 6). Disk bebas 80,6 GiB. |
+| 22 | Pilot SF1 | ✓ | v2b: 18 kondisi, 16 layak, K13 dan K25 tersensor (τ 10 mnt). Pilot v1 diarsipkan. |
+| 23 | Pilot SF10 | ✓ | v2: 12 kondisi. |
+| 24 | δ per skala | ✓ | δ_SF1 = 0,35 (K05 ρ 0,3096); δ_SF10 = 0,25 (K23 ρ 0,2260). Telusur K23 selesai, penyebab tidak teridentifikasi. |
+| 25 | Evaluasi kriteria + 3.9.2 | ◐ (kriteria terpenuhi; estimasi dihitung di sini, teks 3.9.2 dan RUN_LOG belum) | KRITERIA G3 (naskah, Tabel gerbang): (1) kriteria pilot: SF1 16 kondisi layak, 3 query, O dan R, 3 level; SF10 12 kondisi layak, 3 query, O dan R, level I1 dan I2 (RUN_LOG, delta_count.py) ✓; (2) δ_SF1 0,35 dan δ_SF10 0,25 ditetapkan (aturan 19b) ✓; (3) skrip, data mentah, log HWiNFO, manifest ✓ (manifest pilot 45/101/158 dan 120/60/179 cocok; G3_SHA256.csv); (4) ruang disk: bebas 80,6 GiB ≥ ≈52 GiB ✓, selisih dari 98,2 GiB (G0) belum dijelaskan ⚠; (5) estimasi waktu: lihat berikut. ESTIMASI G4 (dihitung dari jumlah wall_s runs.jsonl pilot, termasuk warm-up dan plan; n = 5 seperti pilot): SF1 I0 selesai-saja 84 s, I1 97 s, I2 73 s; SF10 I1 4971 s (K32 Q20-O 3363 s dominan), I2 1076 s. SF10 I0 TIDAK dipilot: ekstrapolasi ⚠ dari rasio SF10/SF1 per query-bentuk (satu-dua pasangan data, kasar) ≈ 1346 s untuk 4 kondisi tidak tersensor. Kondisi tersensor: K13 dan K25 (SF1 I0) tersensor di τ 10 mnt pada pilot; di G4 τ = 60 mnt, diasumsikan tetap tersensor (naskah 3.6.3: percobaan awal O Q17/Q20 di I0 SF1 dihentikan ±3 jam) = 60 mnt masing-masing; SF10 I0 Q17-O dan Q20-O diasumsikan sama ⚠ (tidak dipilot). Cek ulang I0 hanya kondisi tidak tersensor (≈ 84 s SF1; ≈ 1346 s SF10 ⚠). Hasil: ≈ 7540 s SF1 + ≈ 15940 s SF10 ≈ 23480 s ≈ 6,5 jam waktu pengukuran, 4 jam di antaranya dari 4 kondisi tersensor; sesuai angka "≈ 7 jam" (angka itu sebelumnya tidak ada buktinya di repo). Belum termasuk: pembuatan indeks (tidak diukur untuk SF10 di sini), VACUUM (ANALYZE), restart layanan, jeda ±5 mnt tiap pergantian level (±3 per skala), dan persiapan sesi ⚠ jadi total ≈ 8-9 jam (angka ini taksiran, bukan terhitung). SKENARIO BATAS ATAS ⚠: bila 4 kondisi tersensor itu ternyata selesai tepat di bawah τ, warm-up pertama > 10 mnt maka n = 3, kira-kira (warm-up 1 + 3 + plan) × 60 mnt = ±5 jam per kondisi: +16 jam, ≈ 23 jam; bila kondisi itu ikut dicek ulang I0, +±20 jam lagi (≈ 43 jam). Angka "≈ 25 jam" kemungkinan skenario pertama; rumus batas atas yang dikunci belum ada. TEKS 3.9.2 (naskah, hash 72F27971…): hanya rumus kualitatif; batas atas masih "⚠"; "w 3 sampai 10" keliru bila warm-up pertama > 10 mnt (w = 1; PROTOKOL §15 butir 11); belum memuat angka. ⚠ RUN_LOG entri penguncian G3 mencatat estimasi "belum dihitung": perlu entri catatan baru (append-only) yang memuat hasil di atas bila disetujui. |
+| 26 | Kunci protokol | ✓ ⚠ | DB I0 (8/8). Commit penguncian c2a0a7a (2026-12-13 00:01:49 +0700, "G3: penguncian pilot dan protokol"); tag beranotasi G3 dibuat pada c2a0a7a ("G3: pilot lulus, protokol dikunci"); tag dibuat 2026-12-13 00:15:56 +0700 (git for-each-ref dan logs/commands.log); objek tag 797d2e70eec3992346319aee9aa60301df91e7b2. SHA-256 pg_settings_G3.csv 999D1FA58BCBCA3CD16AE75BCF06E963EA92A867B415CC0150B33DCAEF6CFB4C. δ_SF1 0,35, δ_SF10 0,25, τ G4 60 mnt, shared_buffers 1 GB. Tag G3 SUDAH ada di remote (git ls-remote 2026-12-13 ±01:23); push dilakukan pengguna di luar sesi Claude Code, jam push ⚠ tidak tercatat. Hash dan jam tag tercatat di RUN_LOG entri "tag G3 dan identitas penguncian" (2026-12-13). |
+| 26a | Naskah pasca-pilot (14 perbaikan) | ✗ | Daftar 14 butir terkirim; belum dikonfirmasi diterapkan. |
+| 26b | Lampiran E (E.1-E.4) | ✗ | Lihat jawaban: perlu. |
+| 26c | Lampiran D + Tabel Identitas G3 | ✗ | Bahan tersedia: Tabel Identitas G3 sudah dicetak di percakapan Claude Code (tidak disimpan ke berkas) dan semua hash di entri RUN_LOG penguncian G3. Lampiran D belum ditulis. |
+| 26d | PROTOKOL.md bagian 15 + cermin Project | ✗ | Belum dikerjakan. ⚠ PROTOKOL.md dan CLAUDE.md masih menulis "notes/ di-.gitignore", padahal notes sudah dilacak git (commit 2b2bf95); PROTOKOL.md juga masih menulis "G3 belum lulus", dan hash naskah di kepalanya perlu disinkronkan setelah naskah berubah. |
+| | **G4** | | |
+| 27-33 | Seperti sebelumnya | ✗ | Tiap blok: Precheck baru, `--timeout-min 60` eksplisit, restart hanya oleh runner. Urutan SF1 I0→I1→I2→recheck, lalu SF10. Recheck hanya kondisi tidak tersensor. |
+| | **G5 dan pasca** | | |
+| 34-40 | Tidak berubah | ✗ | |
 
-**Sudah beres:** Tabel A.6; baris `autovacuum` dan `statement_timeout` Tabel 3.11; Lampiran A.10; rujukan ruang disk (Tabel A.10); judul Lampiran A.12; isi Tabel A.11 beserta kalimat kesimpulan determinisme, format hash seragam (dua bagian 32 karakter), dan rujukan berkas hash; baris 6 Tabel A.12 (catatan "cek SF1 dan SF10" hilang); waktu Tabel A.13 (cocok dengan `git log -1 --format=%ci G0`); Subbab 3.6.3; Subbab 3.6.5; Tabel 3.14; kalimat Lampiran B.1; Lampiran C.4 (`validate.py`); judul kolom Tabel C.4 dan C.5 (`****` hilang); Tabel B.1 (nama `pk_*`); Tabel B.2, Lampiran B.7 (Tabel B.3), Lampiran B.8 (Tabel B.4); kalimat G2 di Tabel 3.17; waktu Tabel B.4 (02:31 WIB).
-
-**A. G0 dan G1 (sisa, kecil)**
-4. **Set parameter tambahan G1 (set 2 dan 3):** kalimat di bawah Tabel C.5 sudah menyebutnya "parameter tambahan khusus G1", tetapi nilainya masih hanya ada di kode Lampiran C.4. Tambahkan tabel terpisah di Lampiran C.1 (ditandai "khusus G1, bukan untuk pengukuran") dan sebut di baris A1 Tabel 3.2 (sekarang hanya satu set).
-5. **Format:** Tabel C.7 (SHA-256 `SQL_SHA256.csv`) masih memuat `<br><br>` di dalam sel hash; ganti dengan format dua bagian 32 karakter seperti Tabel B.4. Sel SQL Q20 di Tabel C.2/C.3 juga memuat `<br><br>` dan `&nbsp;`; periksa tampilannya di dokumen akhir (mungkin hanya artefak ekspor).
-
-**B. G2 dan seterusnya**
-6. ~~Lampiran B.7, B.8, Tabel B.2~~ selesai (G2, 28 Nov). Tag G0/G1/G2 sudah di-push; hash Tabel B.4 sudah dicocokkan.
-7. **Subbab 2.6.3** menyebut penelusuran di empat basis data, tetapi Tabel 2.10 hanya memuat mesin web umum (menunggu penelusuran literatur).
-8. **Tabel 3.26 / Subbab 3.9** belum punya kolom waktu dan belum mencakup diseminasi. Butuh tenggat dari dosen (lihat 19a).
-9. **Literatur:** verifikasi sumber baru [32]-[37]; lengkapi penelusuran (Scopus, ACM DL, SINTA/Garuda).
-10. **Dosen:** dipindah ke 19a (pra-G3).
-
-**C. Terakhir (setelah isi naskah stabil)**
-11. **Daftar Tabel dan Daftar Lampiran** belum diperbarui: Tabel A.4 tertulis "SF2" (seharusnya SF10); daftar tabel Lampiran A berhenti di A.6 dan berikutnya dari B.1; entri Lampiran C masih lama. Abaikan dulu sampai akhir.
-
-## Langkah berikutnya
-
-G0, G1, dan G2 selesai. Urutan kerja menuju G3:
-1. Malam ini: **19a** (kirim pertanyaan ke dosen) dan **19f** (tetapkan dan commit *seed*).
-2. Masukkan **19b–19e** ke naskah (sekali jalan, lokasi sudah tercantum pada tiap baris).
-3. **20a–20d**: bangun pelaksana dan pencatat, uji asap di SF0.1.
-4. **21** lalu **22** (pilot SF1), **23** (pilot SF10), **24–25**.
-5. **26**: tag G3 setelah dosen menjawab.
-
-Paralel: butir 4 dan 5 (penyuntingan naskah kecil).
+## Urutan berikutnya
+1. Salin Tabel Identitas G3 dan hash dari entri RUN_LOG penguncian G3 ke naskah (Lampiran D/E); hitung estimasi waktu 3.9.2 dari runs.jsonl dan catat di RUN_LOG.
+2. Simpan bukti persetujuan proposal di repo; konfirmasi syarat revisi tidak menyentuh matriks, n, atau tau.
+3. G4: SF1 I0 (Precheck 'g4_SF1_I0', run-block --phase main ... --timeout-min 60). Jangan tunda demi naskah.
+4. Sambil blok berjalan: 14 perbaikan naskah, Lampiran E dan D (butuh delta_count lengkap).
+5. Tenggat 12 Jan 2027: sisa 30 hari; G4 ±8-9 jam (batas atas ±25 jam), lalu G5 dan Bab IV-V.
+6. Tag G3 sudah di-push (remote, objek 797d2e70…). Commit log lokal e1472bf ("log: tag G3, estimasi G4") belum di-push.
+7. Perbarui CLAUDE.md dan PROTOKOL.md (status G3 lulus, tag G3; "notes/ di-.gitignore" sudah tidak benar: notes/ dilacak git kecuali notes/g3.txt dan notes/temp_note.txt, yang dihapus dari remote dan kini di-.gitignore). Password PostgreSQL masih ada di riwayat git (2b2bf95, dan versi berkas sebelum dihapus); pertimbangkan menggantinya.

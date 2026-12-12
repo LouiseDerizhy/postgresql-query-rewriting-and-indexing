@@ -6,3 +6,5 @@ tools/*
 __pycache__/
 *.pyc
 pgpass.conf
+notes/g3.txt
+notes/temp_note.txt
