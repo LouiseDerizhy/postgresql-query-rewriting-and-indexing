@@ -79,6 +79,8 @@ Langkah berikutnya: <satu langkah konkret>
   pelanggaran Tabel 3.13) dicatat, tidak dihitung, dan DIULANG, maks 3 percobaan; SEMUA percobaan disimpan.
   Pengulangan ini bukan penyimpangan (3.6.7). Kondisi yang tetap gagal setelah 3 percobaan dilaporkan apa adanya.
   Nilai ekstrem tanpa gangguan teknis BUKAN gagal teknis dan tidak diulang.
+  PENGECUALIAN (keputusan pengguna 2026-12-12, RUN_LOG): pilot SF1 v2 (logs\g3_pilot2b) mengikuti rencana
+  RUN_LOG 2026-12-10 23:19: tersensor, tidak_stasioner, atau gagal teknis dilaporkan apa adanya, tidak diulang.
 - Perubahan runner: catat hash lama dan baru, alasan, dan commit.
 - delta: kondisi layak = status selesai dan n = 5; dihitung hanya bila >=3 kondisi layak, >=2 query,
   bentuk O dan R, >=2 level. delta = rho tertinggi dibulatkan ke atas kelipatan 0,05; theta = 1 + delta.
