@@ -472,3 +472,49 @@ Telusur 19b (dari hwinfo_per_run.py dan hwinfo_gaps.py; runs.jsonl dan hwinfo_su
 Dampak (pengamatan, bukan keputusan): theta_SF1 = 1,35 (SF10: 1,25). Selisih antarlevel Q2 pada tabel di atas (mis. 0,8336; 0,8564; 0,8810) berada di dalam kisaran 1/1,35 sampai 1,35; klasifikasi resmi menunggu aturan Subbab 3.7. Delta ditentukan oleh lonjakan tunggal pada eksekusi pendek, bukan oleh query panjang (rho 0,003-0,148).
 Sisa G3 (belum): (1) telusur 19b K23 pada SF10 (run_summarize belum dilaporkan); (2) verifikasi manifest SHA-256 g3_pilot2 dan g3_pilot2b ⟦SELESAI 2026-12-12: g3_pilot2b I0/I1/I2 45, 101, 158 berkas; g3_pilot2 SF10_I1, SF10_I2, SF1_I2 120, 60, 179 berkas; semua cocok, 0 beda, 0 hilang⟧; (3) ruang disk bebas (Get-PSDrive C) dan estimasi waktu G4 (Subbab 3.9.2); (4) kembalikan tpch_sf1 (17 indeks) dan tpch_sf10 (13 indeks) ke I0 dengan reset_index.sql, jumlah 8, dan catat; (5) entri penguncian G3 (hash runner dan skrip, urutan, nilai protokol, delta_SF1 0,35, delta_SF10 0,25, konfigurasi server) dan tag Git; (6) selisih aturan (b) rencana pilot v2 dan keputusan 2026-12-10 23:19 tentang pengulangan gagal teknis ⚠ belum diputuskan (tidak terpakai pada pilot v2b: tidak ada kegagalan teknis); (7) pembaruan naskah (Lampiran E, Subbab 3.4.3/3.6.6/3.8, Tabel 3.24).
 Penyimpangan protokol: tidak ada.
+
+## 2026-12-13 00:01 ⟦jam = Get-Date saat entri ditulis⟧ | G3 | penguncian G3 | SELESAI; tag Git G3 menunggu persetujuan pengguna
+Versi: runner.py SHA-256 9D60426F0390A4F0A6F7E98AB608D8C5A5350B400CBB4624A8D0759716D20A17 (Get-FileHash, cocok dengan dc7d254); HEAD de987c5.
+Perubahan: protocol\pg_settings_G3.csv (SHOW ALL, ditimpa) dan protocol\G3_SHA256.csv (manifest penguncian, ditimpa); berkas terdampak: kedua berkas itu dan RUN_LOG.md; commit: commit yang memuat entri ini (lihat git log).
+Hasil manual pengguna (dijalankan di PowerShell pengguna; tidak tercatat di commands.log; jam dari prompt pengguna 2026-12-12):
+(a) 23:37:18-23:37:22 telusur 19b K23 (SF10 I1) dengan run_summarize.py dan hwinfo_per_run.py: buffer, temp, worker 4/4, HashAgg Batches 9, dan Peak Memory 131153 identik antar-eksekusi; shared read turun ±864 per eksekusi; run3 (56128,941 ms, cocok dengan runs.jsonl) mengikuti deret itu; HWiNFO run3 tidak berbeda dari run2/run4; K35 dan K20 stabil. Kesimpulan: penyebab teknis TIDAK teridentifikasi; delta_SF10 = 0,25 ditetapkan apa adanya (3.6.6), kondisi tidak dikeluarkan, eksekusi tidak ditambah.
+(b) 23:39:57 hwinfo_summarize.py SF10_I1: 5907 baris, 5755 dalam jendela; beban > 20% 817 baris; Core Clocks 2491,4-2496,3 MHz; suhu 56,0; throttling 0; power-limit 0.
+(c) 23:37:34 konstanta runner: WARMUP_LONG_S 600, RHO_STABLE 0,20, WARMUP_MAX 10, WARMUP_BUDGET_S 1800; n = 3 hanya pada fase main bila warm-up pertama > 600 s; timeout bawaan smoke 2, pilot 10, main 60 menit (G4 tetap wajib --timeout-min 60 eksplisit).
+(d) 23:39:00 disk C Free 86577332224 B (80,6 GiB) ≥ perkiraan kebutuhan ≈52 GiB (G0); logs 0,04 GiB. Durasi blok dari runs.jsonl (dicek silang Claude Code): SF1 I0 22 mnt 41 dtk, I1 3 mnt 29 dtk, I2 3 mnt 7 dtk; SF10 I1 96 mnt 47 dtk, I2 19 mnt 51 dtk. Estimasi waktu G4 menurut 3.9.2 ⚠ belum dihitung.
+(e) 23:39:08 jumlah indeks tpch_sf1 = 8 dan tpch_sf10 = 8 (I0). Perintah reset_index.sql dan jamnya ⚠ tidak tercatat di commands.log.
+(f) 23:39:51 pembuatan manifest pertama gagal sebagian; G3_SHA256.csv versi itu (SHA-256 F1D17B701D76255D9DDC4D8A3BC2D0F8C4D671186AA5AA4C0ECE18EB25A877CC) TIDAK SAH dan ditimpa di bawah; pg_settings_G3.csv versi itu juga ditimpa.
+Perintah Claude Code (tercatat di logs/commands.log): psql -U postgres -d tpch_sf1 -w --csv -c "SHOW ALL" > protocol\pg_settings_G3.csv. Percobaan pertama gagal (psql: fe_sendauth: no password supplied) dan meninggalkan berkas 0 byte; diulang ±23:59:24 setelah $env:PGPASSWORD diisi dari catatan pengguna (nilai tidak ditulis di perintah), sukses, exit 0, 400 baris berheader name,setting,description. Manifest dibuat ±23:59:42 dengan Get-FileHash -Algorithm SHA256 -ErrorAction Stop, kolom Hash,Path relatif, UTF-8 tanpa BOM.
+Nilai terkunci:
+- delta_SF1 = 0,35 (theta 1,35; rho tertinggi 0,3096 K05; 16 kondisi layak; pilot v2b logs\g3_pilot2b). delta_SF10 = 0,25 (theta 1,25; rho tertinggi 0,2260 K23; 12 kondisi layak; logs\g3_pilot2 SF10 I2/I1). Aturan 19b berlaku pada keduanya; penyebab tidak teridentifikasi; delta lebar = keterbatasan. Pilot v1 diarsipkan (Lampiran E), tidak dipakai.
+- n = 5; n = 3 hanya fase main bila warm-up pertama > 10 menit; tau G4 = 60 menit; ambang warm-up rho <= 0,20 pada tiga warm-up terakhir, minimal 3, maksimal 10 eksekusi atau 1800 s; urutan blok = protocol\order\*.csv (ORDER_SHA256.csv).
+- Konfigurasi server = protocol\pg_settings_G3.csv: server_version 18.6; shared_buffers 1GB; work_mem 64MB; maintenance_work_mem 1GB; effective_cache_size 4GB; jit off; autovacuum off; statement_timeout 0 (server); track_io_timing off; max_parallel_workers_per_gather 2; random_page_cost 4; io_method worker.
+Keputusan (pengguna, 2026-12-12/13): pilot v2b mengikuti aturan entri 2026-12-10 23:19 (tidak diulang); G4 mengikuti 3.6.4 (gagal teknis diulang maks 3 percobaan, semua disimpan). Ini menutup butir (6) "Sisa G3" entri delta_SF1. Tiap blok G4: Precheck ke berkas baru (nama tidak dipakai ulang); --timeout-min 60 eksplisit; restart layanan hanya oleh runner; restart di luar runner dicatat dan blok yang terkena dinilai melanggar kontrol lingkungan (gagal teknis). Cek ulang I0 hanya untuk kondisi tidak tersensor.
+Hash (SHA-256, Get-FileHash):
+runner.py 9D60426F0390A4F0A6F7E98AB608D8C5A5350B400CBB4624A8D0759716D20A17
+delta_count.py BE768739788EE93FD583D0F2DAB81EFB6F33219B68FC51ED51E71C510756154E
+hwinfo_gaps.py C5083C8898C9C6F76D492B52C728ED8D4B521D7E0DEF56A18AD77F7F3C29F2D0
+hwinfo_per_run.py AB47E1ACE609CE0DCF18FF860E372111CAD17DAA86430C2901F606E510EAC3CD
+hwinfo_summarize.py BC497076F8C2A8A990B205D3887F00F499BEA0EA8279E2D6EA4DEEA1DFDDC997
+run_summarize.py 3472EF7A0B22F54971A801392C6B05F5FDAF0B2A1D5FB43EDC265EA971C262B9
+plan_summarize.py FDC5260BD755B7EFE0E02911E823365621295FA1D3BD989BEC95FE3197219299
+INDEX_SHA256.csv D1BD0C040490F00C6D94C473866F3D2E1342D783228C4D691DCB46A9541F0F79
+SQL_SHA256.csv E35050A243FC5A81D90C1FF91B191065F7DD9DF9910DC5B6E43C4383952F3ABA
+PROTOKOL.md C19286B892030B1E236973D1B7D2FDBF54FB71280B39EC17CF25F19193336D45
+order_SF1_I0 AC2B16DFE6DFAD8A6CB52B8AE042F2E759FAD88BD38A423370D32254C8067390; order_SF1_I1 343DDED7878F38346AB4C7409CFB28F1DF9722557B3A7BC7BC58F1101D40D8FA; order_SF1_I2 1D24A0CF884A0AB23693B153F28D80102675AD1E38C1F6ACAD887B9F4572718E
+order_SF10_I0 4FDB199CA3112A471223232587FCEAD63813AC76B53DF2ACD85BF22D82E4746C; order_SF10_I1 6B357DD8F5443795D90BD2550C768EF054EA45FF22414128B9D54C9E462C3B1A; order_SF10_I2 8CB882A470C4F88F6309DB83462FB6132B86C6399A46D16E024AE7502D731616
+ORDER_SHA256.csv ADCC2EBB34B6DAC486DB4447DC4DE957185B4FBAFB49E866F457FC3DC7A29396
+pg_settings_G3.csv 999D1FA58BCBCA3CD16AE75BCF06E963EA92A867B415CC0150B33DCAEF6CFB4C
+G3_SHA256.csv C798E6688182407BB0D2153FD7FF46DAC28EDBE5447B50DBCAE74ECF6A079FFA
+Penyimpangan dan catatan yang dibawa ke G4 (sudah tercatat di entri sebelumnya; dirangkum, tidak diubah):
+(1) Rantai versi runner selama G3: 2050454 (3F5CDD90…) → 3d0bb4f (42C6A8E6…) → c6686b6 (8E7BCCB2…) → 8803c07 (1ACDB9A2…) → dc7d254 (9D60426F…, versi terkunci).
+(2) shared_buffers 2 GB → 1 GB (rencana pilot v2, RUN_LOG 2026-12-09); penjelasan di 3.8 naskah ⚠ belum ada.
+(3) Pilot v1 diarsipkan; delta_SF1 v1 0,40 digantikan 0,35 (v2b).
+(4) Percobaan pertama pilot v2 SF1 I2 (2026-12-10 20:44:34) dibatalkan; sebagian berkasnya hilang.
+(5) Precheck pilot2b_SF1_I0 (versi 2026-12-10 23:22:29) dan pilot2b_SF1_I1 (22:07:48) tertimpa oleh precheck bernama sama.
+(6) Restart layanan di luar runner: antara 2026-12-10 23:22:29 dan 2026-12-11 00:05:17, dan 2026-12-12 22:27:13; penyebab ⚠ tidak diketahui.
+(7) K13 dan K25 (SF1 I0) tersensor pada tau pilot 10 menit; dilaporkan apa adanya.
+(8) Ruang disk bebas 98,2 GiB (G0) → 80,6 GiB; penyebab selisih ⚠ belum diverifikasi.
+(9) ⚠ yang masih terbuka dari entri 2026-12-12 21:12 (jam tulis entri lama, pemicu sensor GPU, jumlah indeks sesudah reset SF10 2026-12-09, status Defender 20:44:34, rho percobaan pertama SF1 I2, kesamaan salinan kerja runner R1/R2 dengan 8803c07, reboot/restart B1-B4, isi hwinfo_gaps.py).
+(10) Naskah belum diperbarui (Lampiran E, 3.4.3/3.6.6/3.8, Tabel 3.24, butir terbuka §15 PROTOKOL.md); estimasi waktu G4 ⚠ belum dihitung.
+Penyimpangan protokol: tidak ada pada nilai terkunci.
+Langkah berikutnya: G4 SF1 I0: sesi baru dengan kontrol Tabel 3.13, Precheck "g4_SF1_I0" ke berkas baru, lalu python script\runner.py run-block --phase main --db tpch_sf1 --sf SF1 --level I0 --out <folder G4 baru> --user postgres --hwinfo-csv <berkas baru> --restart-cmd "net stop $svc && net start $svc" --timeout-min 60.
