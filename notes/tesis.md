@@ -1129,18 +1129,19 @@ Variabel kontrol lingkungan dan cara pengendaliannya disajikan pada Tabel 3.13.
 
 Tabel 3.13 Variabel Kontrol dan Cara Pengendaliannya
 
-| **Variabel**             | **Nilai dan cara kontrol**                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Versi DBMS               | PostgreSQL 18.6, tidak diperbarui selama eksperimen                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Data dan parameter query | Hash berkas data dan satu set parameter validasi (Subbab 3.3)                                                                                                                                                                                                                                                                                                                                                                                               |
-| Statistik tabel          | VACUUM (ANALYZE) setelah pemuatan dan setiap pergantian level indeks (Subbab 3.6)                                                                                                                                                                                                                                                                                                                                                                           |
-| Konfigurasi server       | Tabel 3.11, dikunci pada G3                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Kondisi cache            | Warm cache dengan warm-up berulang sampai stabil (Subbab 3.6.4); layanan di-restart pada awal setiap blok skala dan level (Subbab 3.6.5)                                                                                                                                                                                                                                                                                                                    |
-| Konkurensi               | Satu sesi; tidak ada koneksi lain                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Daya dan OS              | Adaptor AC terpasang selama seluruh sesi; skema daya _High performance_ dengan _Turbo Boost_ dinonaktifkan pada sumber AC (PERFBOOSTMODE 0), kondisi prosesor maksimum 100%, kebijakan pendinginan sistem aktif; nilai skema diperiksa dengan powercfg /qh pada awal setiap sesi dan dicatat pada RUN_LOG; frekuensi inti tetap ≈ 2,5 GHz, diverifikasi pada log HWiNFO setiap blok; mode tidur dan hibernasi nonaktif; pembaruan Windows ditunda selama G4 |
-| Proses latar             | Aplikasi lain ditutup; perlindungan waktu nyata Microsoft Defender dinonaktifkan selama sesi pengukuran dan statusnya diperiksa dengan Get-MpComputerStatus pada awal setiap sesi serta dicatat pada RUN_LOG; mesin antivirus tetap aktif sehingga pemindaian terjadwal tidak dapat dikesampingkan; beban CPU tak dikenal yang teramati pada log HWiNFO dicatat sebagai pengamatan                                                                          |
-| Termal                   | Laptop pada permukaan datar dengan ventilasi baik; suhu dan frekuensi CPU dipantau; eksekusi dengan indikasi _throttling_ diulang (kriteria pada Subbab 3.6.4); frekuensi tetap tanpa _turbo_ adalah kontrol utama termal                                                                                                                                                                                                                                   |
-| Ruang disk               | Ruang kosong minimum ditetapkan sebelum G0, karena SF10 melebihi memori dan menambah ukuran indeks                                                                                                                                                                                                                                                                                                                                                          |
+| **Variabel**                       | **Nilai dan cara kontrol**                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Versi DBMS                         | PostgreSQL 18.6, tidak diperbarui selama eksperimen                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Data dan parameter query           | Hash berkas data dan satu set parameter validasi (Subbab 3.3)                                                                                                                                                                                                                                                                                                                                                                                               |
+| Statistik tabel                    | VACUUM (ANALYZE) setelah pemuatan dan setiap pergantian level indeks (Subbab 3.6)                                                                                                                                                                                                                                                                                                                                                                           |
+| Konfigurasi server                 | Tabel 3.11, dikunci pada G3                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Kondisi cache                      | Warm cache dengan warm-up berulang sampai stabil (Subbab 3.6.4); layanan di-restart pada awal setiap blok skala dan level (Subbab 3.6.5)                                                                                                                                                                                                                                                                                                                    |
+| Konkurensi                         | Satu sesi; tidak ada koneksi lain                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Daya dan OS                        | Adaptor AC terpasang selama seluruh sesi; skema daya _High performance_ dengan _Turbo Boost_ dinonaktifkan pada sumber AC (PERFBOOSTMODE 0), kondisi prosesor maksimum 100%, kebijakan pendinginan sistem aktif; nilai skema diperiksa dengan powercfg /qh pada awal setiap sesi dan dicatat pada RUN_LOG; frekuensi inti tetap ≈ 2,5 GHz, diverifikasi pada log HWiNFO setiap blok; mode tidur dan hibernasi nonaktif; pembaruan Windows ditunda selama G4 |
+| Proses latar                       | Aplikasi lain ditutup; perlindungan waktu nyata Microsoft Defender dinonaktifkan selama sesi pengukuran dan statusnya diperiksa dengan Get-MpComputerStatus pada awal setiap sesi serta dicatat pada RUN_LOG; mesin antivirus tetap aktif sehingga pemindaian terjadwal tidak dapat dikesampingkan; beban CPU tak dikenal yang teramati pada log HWiNFO dicatat sebagai pengamatan                                                                          |
+| Pemeriksaan pra-blok dan _restart_ | _Precheck_ (waktu, _boot_ terakhir, memori, Defender, PERFBOOSTMODE, layanan, parameter server, _hash runner_, _commit_, proses terbesar) dijalankan dan disimpan per blok; layanan di-_restart_ hanya oleh _runner_; _restart_ di luar _runner_ dicatat dan blok yang terkena dinilai melanggar kontrol lingkungan (Subbab 3.6.4 kriteria 3).                                                                                                              |
+| Termal                             | Laptop pada permukaan datar dengan ventilasi baik; suhu dan frekuensi CPU dipantau; eksekusi dengan indikasi _throttling_ diulang (kriteria pada Subbab 3.6.4); frekuensi tetap tanpa _turbo_ adalah kontrol utama termal                                                                                                                                                                                                                                   |
+| Ruang disk                         | Ruang kosong minimum ditetapkan sebelum G0, karena SF10 melebihi memori dan menambah ukuran indeks                                                                                                                                                                                                                                                                                                                                                          |
 
 _Turbo Boost_ dinonaktifkan karena pada pilot beban paralel pada frekuensi turbo (≈ 4,2 GHz) menaikkan suhu inti hingga 97 °C dan memicu _thermal throttling_ pada eksekusi Q17 bentuk R; pembatasan kondisi prosesor maksimum 99% tidak mengubah frekuensi. Konsekuensinya, waktu absolut lebih lambat dibanding konfigurasi normal (Subbab 3.8.3).
 
@@ -1293,7 +1294,7 @@ Tabel 3.18 Protokol per Kondisi
 
 Kriteria gagal teknis:
 
-1. Galat DBMS selain pembatalan oleh statement_timeout_._
+1. Galat DBMS selain pembatalan oleh statement_timeout.
 2. Eksekusi gagal teknis bila pada interval waktu eksekusi (cap waktu mulai dan selesai dari skrip), yang diperluas satu detik di kedua sisi, log HWiNFO memuat sekurang-kurangnya satu sampel dengan indikator _thermal throttling_ aktif pada inti atau paket CPU. Indikator _power limit exceeded_ dicatat sebagai informasi lingkungan, tetapi tidak menyebabkan eksekusi gagal. Frekuensi dan suhu dicatat sebagai informasi pendukung.
 3. Pelanggaran kontrol lingkungan pada Tabel 3.13 (adaptor AC terlepas, pembaruan atau pemindaian berjalan, atau proses lain aktif).
 
@@ -1328,7 +1329,7 @@ Kriteria lulus pilot adalah sebagai berikut:
 3. _Execution plan_ berformat JSON dapat dibaca untuk seluruh kondisi yang tidak tersensor, sedangkan mekanisme penanganan timeout telah diuji.
 4. Pencatatan temperatur dan frekuensi CPU berjalan selama pengujian.
 5. Estimasi waktu eksperimen utama dan kebutuhan ruang penyimpanan dinilai memadai.
-6. Pita variasi δ<sub>SF</sub>1 dan δ<sub>SF10</sub> dapat ditetapkan berdasarkan kondisi pilot yang memenuhi kriteria kelayakan, dengan jumlah minimal tiga kondisi untuk setiap skala.
+6. Pita variasi δ<sub>SF1</sub> dan δ<sub>SF10</sub> dapat ditetapkan berdasarkan kondisi pilot yang memenuhi kriteria kelayakan, dengan jumlah minimal tiga kondisi untuk setiap skala.
 
 Apabila seluruh 18 kondisi pada SF10 telah diuji tetapi jumlah atau cakupan kondisi yang memenuhi kriteria kelayakan masih belum terpenuhi, G3 belum dinyatakan lulus dan δ<sub>SF10</sub> tidak ditetapkan. Prosedur pilot harus ditinjau kembali sebelum eksperimen utama dilaksanakan. Nilai δ<sub>SF10</sub> tidak digantikan dengan nilai δ<sub>SF1</sub> maupun ambang tetap tanpa dasar pengukuran pada SF10.
 
@@ -1338,7 +1339,7 @@ Bila δ pada suatu skala melebihi 0,20, sumber variasi ditelusuri melalui log te
 
 Setelah pilot selesai dan G3 dinyatakan lulus, basis data dikembalikan ke kondisi I0 melalui prosedur penghapusan indeks eksperimen. _Hash_ seluruh berkas SQL, konfigurasi parameter _query_, dan konfigurasi server dicatat dalam _manifest_ repositori. Penguncian protokol ditandai dengan Git tag G3 sebelum eksperimen utama dimulai.
 
-Pilot blok I0 pada SF1 dijalankan dua kali. Pelaksanaan pertama (_Turbo Boost_ aktif) menghasilkan kegagalan teknis berulang pada K16 akibat _thermal throttling_. Setelah kontrol lingkungan pada Tabel 3.13 diterapkan, blok diulang dari awal, dan hanya pelaksanaan kedua yang dipakai untuk menetapkan δ. Pelaksanaan pertama diarsipkan dan dilaporkan pada Lampiran E. Pilot SF1 kemudian diulang seluruhnya (pilot v2) karena dua perubahan prosedur sebelum G3: shared_buffers diturunkan dari 2 GB menjadi 1 GB (Subbab 3.4.3) dan _warm-up_ diulang sampai stabil (Subbab 3.6.4). δ<sub>SF1</sub> ditetapkan dari pilot v2 dengan aturan yang sama (nilai ρ tertinggi, dibulatkan ke atas kelipatan 0,05) dan menggantikan nilai pilot v1, ke arah mana pun. Pilot v1 diarsipkan dan dilaporkan pada Lampiran E; kedua pilot tidak dicampur. δ<sub>SF1</sub> = ⚠ (menunggu delta_count.py atas log pilot v2).
+Pilot blok I0 pada SF1 dijalankan dua kali. Pelaksanaan pertama (_Turbo Boost_ aktif) menghasilkan kegagalan teknis berulang pada K16 akibat _thermal throttling_. Setelah kontrol lingkungan pada Tabel 3.13 diterapkan, blok diulang dari awal, dan hanya pelaksanaan kedua yang dipakai untuk menetapkan δ. Pelaksanaan pertama diarsipkan dan dilaporkan pada Lampiran E. Pilot SF1 kemudian diulang seluruhnya (pilot v2) karena dua perubahan prosedur sebelum G3: shared_buffers diturunkan dari 2 GB menjadi 1 GB (Subbab 3.4.3) dan _warm-up_ diulang sampai stabil (Subbab 3.6.4). δ<sub>SF1</sub> ditetapkan dari pilot v2 dengan aturan yang sama (nilai ρ tertinggi, dibulatkan ke atas kelipatan 0,05) dan menggantikan nilai pilot v1, ke arah mana pun. Pilot v1 diarsipkan dan dilaporkan pada Lampiran E; kedua pilot tidak dicampur. δ<sub>SF1</sub> = 0,35 (ρ tertinggi 0,3096 pada K05, Q2-R, I1; 16 dari 18 kondisi layak, K13 dan K25 tersensor pada τ = 10 menit) dan δ<sub>SF10</sub> = 0,25 (ρ tertinggi 0,2260 pada K23, Q17-R, I1; 12 kondisi layak). Keduanya melebihi 0,20; sumber variasi tidak teridentifikasi sehingga δ ditetapkan apa adanya dan dilaporkan sebagai keterbatasan (Subbab 3.8.5). Rincian pada Lampiran E.
 
 # 3.6.7 Penyimpangan Protokol
 
@@ -1408,9 +1409,9 @@ Untuk C<sub>int</sub> dan C<sub>sf</sub>, kelas 1 dan 2 dibaca sebagai efek rela
 2. "Variasi melebihi pita pilot" bila ρ kondisi penyusun lebih besar daripada δ<sub>s</sub>.
 3. "Pergeseran kondisi" bila pemeriksaan pergeseran di bawah gagal.
 4. "Variasi kurang terjamin" bila salah satu kondisi penyusun memiliki n = 3.
-5. _Warm-up_ tidak stabil" bila salah satu kondisi penyusun berstatus tidak stasioner.
+5. _"Warm-up_ tidak stabil" bila salah satu kondisi penyusun berstatus tidak stasioner.
 
-Pemeriksaan pergeseran memakai cek ulang I0 pada akhir G4: untuk 12 kondisi I0 (K01, K04, K07, K10, K13, K16, K19, K22, K25, K28, K31, K34) dihitung T<sub>ulang</sub> / T<sub>awal</sub>. Bila rasio berada di luar \[1/(1 + δ<sub>s</sub>), 1 + δ<sub>s</sub>\], hasil pada skala tersebut diberi catatan, penyebabnya ditelusuri melalui log termal dan lingkungan (Subbab 3.4.5), dan pengulangan diputuskan menurut Subbab 3.6. Kerangka tabel hasil rasio dan klasifikasi disajikan pada Tabel 3.20 dan aturan klasifikasi perubahan _execution time_ diringkas pada Gambar 3.8.
+Pemeriksaan pergeseran memakai cek ulang I0 pada akhir G4: untuk 12 kondisi I0 (K01, K04, K07, K10, K13, K16, K19, K22, K25, K28, K31, K34) yang tidak tersensor pada eksekusi pertama dihitung T<sub>ulang</sub> / T<sub>awal</sub>. Bila rasio berada di luar \[1/(1 + δ<sub>s</sub>), 1 + δ<sub>s</sub>\], hasil pada skala tersebut diberi catatan, penyebabnya ditelusuri melalui log termal dan lingkungan (Subbab 3.4.5), dan pengulangan diputuskan menurut Subbab 3.6. Kerangka tabel hasil rasio dan klasifikasi disajikan pada Tabel 3.20 dan aturan klasifikasi perubahan _execution time_ diringkas pada Gambar 3.8.
 
 Gambar 3.8 Aturan Klasifikasi Perubahan Execution Time
 
@@ -1492,7 +1493,7 @@ Tabel 3.24 Ancaman Validitas Internal dan Bias
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Urutan tidak diacak penuh; eksekusi diblokir menurut skala dan level (Subbab 3.2.2)                                                                         | Pergeseran lingkungan bercampur dengan level indeks                                                                                              | Pengacakan terbatas di dalam blok dengan seed tetap \[34\]; cek ulang I0 dan penanda "pergeseran kondisi" (Subbab 3.7.4)                                                                                                                                                                                                                         |
 | Efek bawaan antarlevel: indeks dibuat kumulatif pada basis data yang sama                                                                                   | Keadaan fisik setelah B3 mungkin berbeda dari I0 awal                                                                                            | Cek ulang I0 sebagai uji ulang; VACUUM (ANALYZE) setiap pergantian level                                                                                                                                                                                                                                                                         |
-| Kondisi cache: warm cache, cache sistem operasi tidak dikosongkan, SF10 melebihi memori                                                                     | Hasil SF10 dipengaruhi tekanan memori                                                                                                            | Restart layanan per blok dan satu warm-up (Subbab 3.6.4); C<sub>sf</sub> tidak dibaca sebagai pengaruh volume murni (A6)                                                                                                                                                                                                                         |
+| Kondisi cache: warm cache, cache sistem operasi tidak dikosongkan, SF10 melebihi memori                                                                     | Hasil SF10 dipengaruhi tekanan memori                                                                                                            | _Restart_ layanan per blok dan _warm-up_ berulang sampai stabil (Subbab 3.6.4); C<sub>sf</sub> tidak dibaca sebagai pengaruh volume murni (A6)                                                                                                                                                                                                   |
 | Thermal throttling dan proses latar Windows                                                                                                                 | Bias dan variasi waktu                                                                                                                           | Kontrol pada Tabel 3.13, termasuk _Turbo Boost_ dinonaktifkan agar frekuensi inti tetap (≈ 2,5 GHz) dan suhu tetap di bawah ambang _throttling_; kriteria gagal teknis, log termal, dan ulangan maksimal tiga kali                                                                                                                               |
 | Statistik planner dan autovacuum                                                                                                                            | Plan berubah antar-eksekusi                                                                                                                      | VACUUM (ANALYZE) manual dan autovacuum mati; struktur plan eksekusi waktu dibandingkan dengan eksekusi plan. VACUUM (ANALYZE) mengambil sampel acak, sehingga estimasi baris dan biaya berubah antar-blok walau struktur plan sama. Penanganan: struktur plan dibandingkan per kondisi (Tabel 3.18 langkah 6) dan perbedaan struktur dilaporkan. |
 | Cakupan pilot SF10 lebih terbatas daripada seluruh 18 kondisi, serta menggunakan _timeout_ 10 menit sementara eksperimen utama menggunakan 60 menit         | δ<sub>SF10</sub> mungkin belum sepenuhnya menggambarkan variasi pada seluruh kondisi eksperimen, khususnya _query_ lambat                        | Perluasan pilot SF10 secara bertahap pada I2, I1, dan I0 dengan kriteria kelayakan yang ditetapkan sebelumnya; pelaporan kondisi yang memiliki ρ lebih besar daripada δ<sub>SF10</sub> sebagai "variasi melebihi pita pilot"                                                                                                                     |
@@ -1500,6 +1501,7 @@ Tabel 3.24 Ancaman Validitas Internal dan Bias
 | Bias konfirmasi pada klasifikasi dan penjelasan                                                                                                             | Penafsiran selektif                                                                                                                              | Aturan klasifikasi ditetapkan sebelum data (Subbab 3.7.4); seluruh pasangan dianalisis, termasuk yang dalam variasi; hasil negatif sah                                                                                                                                                                                                           |
 | Kesetaraan SF10 bersandar pada SF1 bila O tersensor (Subbab 3.6.3)                                                                                          | R belum terbukti setara pada SF10                                                                                                                | Asumsi bahwa kesetaraan semantik tidak bergantung skala dicatat; kesetaraan diperiksa pada kondisi SF10 yang selesai                                                                                                                                                                                                                             |
 | Eksekusi berulang pada satu kondisi adalah pengukuran berulang, bukan replikasi sejati \[34\], dan variasi eksperimen utama bisa berbeda dari variasi pilot | Pita θ = 1 + δ<sub>s</sub> bisa terlalu sempit atau terlalu lebar, sehingga perbedaan kecil terbaca sebagai efek atau efek nyata tidak terlihat. | Pengacakan terbatas di dalam blok (Subbab 3.6.5); cek ulang I0; penanda "variasi melebihi pita pilot" (Subbab 3.7.4); pita diperlakukan sebagai ambang operasional, bukan uji signifikansi                                                                                                                                                       |
+| shared_buffers dipilih setelah melihat satu kondisi (K33, SF10)                                                                                             | Pengaturan mungkin menguntungkan stabilitas pada kondisi itu                                                                                     | Aturan keputusan ditetapkan sebelum eksekusi tetapi baru ter-_commit_ sesudahnya; dua blok per pengaturan; _reboot_ per blok tidak terverifikasi; dilaporkan sebagai kalibrasi eksploratif, bukan bukti kausal; pilot diulang di bawah 1 GB                                                                                                      |
 
 # 3.8.3 Validitas Eksternal
 
@@ -1519,13 +1521,13 @@ Tabel 3.25 Ancaman Validitas Eksternal
 
 # 3.8.4 Reliabilitas dan Reproduktibilitas
 
-Reliabilitas pengukuran dijaga melalui pengulangan terukur per kondisi (n = 5 atau 3), median dan rentang sebagai ringkasan (Subbab 3.7.2), dan cek ulang I0 sebagai uji ulang terhadap 12 kondisi I0. Keterbatasannya: eksekusi dalam satu sesi tidak independen dan jumlah pengulangan kecil, sehingga tidak ada klaim statistik inferensial (Subbab 3.7.1).
+Reliabilitas pengukuran dijaga melalui pengulangan terukur per kondisi (n = 5 atau 3), median dan rentang sebagai ringkasan (Subbab 3.7.2), dan cek ulang I0 sebagai uji ulang terhadap kondisi I0 yang tidak tersensor (paling banyak 12). Keterbatasannya: eksekusi dalam satu sesi tidak independen dan jumlah pengulangan kecil, sehingga tidak ada klaim statistik inferensial (Subbab 3.7.1).
 
 Reproduktibilitas dijaga melalui: versi tetap (PostgreSQL 18.6, dbgen 3.0.1); _hash_ berkas data dan _seed_; DDL dan SQL pada Lampiran A, B, dan C; konfigurasi pada Tabel 3.11 beserta keluaran SHOW ALL; spesifikasi lingkungan pada Tabel 3.9 dan 3.10; skrip, data mentah, dan log penyimpangan pada repositori dengan _tag_ Git pada G3 dan G4 (Subbab 3.4.6 dan 3.6.8); dan tabel hasil yang dibangkitkan ulang dari data mentah. Rancangan ini menjawab dua kelemahan yang dilaporkan literatur, yaitu konfigurasi yang tidak terdokumentasi serta hasil yang tidak diperiksa kebenarannya \[35\], dan pelaporan yang tidak cukup rinci untuk replikasi \[36\]. Yang direplikasi adalah prosedur dan struktur hasil (rasio dan kelas), bukan waktu absolut, karena waktu absolut bergantung pada perangkat keras.
 
 # 3.8.5 Keterbatasan
 
-Selain ancaman di atas, tiga keterbatasan menentukan cara hasil dibaca. Pertama, analisis _plan_ dan _buffer_ menunjukkan asosiasi pada kondisi yang diuji, bukan bukti kausal. Kedua, biaya penulisan R dan biaya pemeliharaan indeks pada beban tulis tidak diukur, sehingga RM4 dijawab hanya untuk biaya ruang dan waktu pembuatan indeks. Ketiga, seluruh kesimpulan berlaku pada konfigurasi yang diuji dan tidak melampaui variasi sistem pengukuran pada konfigurasi tersebut.
+Selain ancaman di atas, empat keterbatasan menentukan cara hasil dibaca. Pertama, analisis _plan_ dan _buffer_ menunjukkan asosiasi pada kondisi yang diuji, bukan bukti kausal. Kedua, biaya penulisan R dan biaya pemeliharaan indeks pada beban tulis tidak diukur, sehingga RM4 dijawab hanya untuk biaya ruang dan waktu pembuatan indeks. Ketiga, seluruh kesimpulan berlaku pada konfigurasi yang diuji dan tidak melampaui variasi sistem pengukuran pada konfigurasi tersebut. Keempat, δ<sub>SF1</sub> = 0,35 dan δ<sub>SF10</sub> = 0,25 ditentukan oleh satu atau tiga lonjakan tunggal pada eksekusi pendek yang penyebabnya tidak teridentifikasi, sehingga θ longgar untuk kondisi dengan ρ jauh lebih kecil dan klasifikasi 'dalam ambang variasi pilot' dapat lebih sering terjadi.
 
 # 3.9 Tahapan Penelitian
 
@@ -1550,7 +1552,9 @@ Tabel 3.26 Tahapan Penelitian
 
 # 3.9.2 Estimasi Waktu Eksperimen Utama
 
-Waktu G4 diperkirakan dari hasil pilot. Untuk satu kondisi tidak tersensor, waktu pengukuran adalah (w + n) kali median _execution time_ ditambah satu eksekusi _plan_, dengan w jumlah eksekusi _warm-up_ (3 sampai 10) dan n = 5 atau 3 menurut Subbab 3.6.4. Kondisi tersensor memerlukan paling lama τ untuk _warm-up_ ditambah pengambilan _plan_ tanpa ANALYZE. Waktu pembuatan indeks, VACUUM (ANALYZE), dan _restart_ layanan ditambahkan pada setiap pergantian level (Subbab 3.6.5). Pemeriksaan ulang I0 menambah 12 kondisi. Batas atas teoretis per kondisi dihitung ulang dari batas _warm-up_ pada Subbab 3.6.4 ⚠.
+Waktu G4 diperkirakan dari hasil pilot. Untuk satu kondisi tidak tersensor, waktu pengukuran adalah (w + n) kali median _execution time_ ditambah satu eksekusi _plan_, dengan w jumlah eksekusi _warm-up_ (3 sampai 10) dan n = 5 atau 3 menurut Subbab 3.6.4. Kondisi tersensor memerlukan paling lama τ untuk _warm-up_ ditambah pengambilan _plan_ tanpa ANALYZE. Waktu pembuatan indeks, VACUUM (ANALYZE), dan _restart_ layanan ditambahkan pada setiap pergantian level (Subbab 3.6.5). Pemeriksaan ulang I0 menambah paling banyak 12 kondisi; kondisi yang tersensor pada eksekusi pertama tidak dicek ulang (Subbab 3.6.5).
+
+Estimasi dari durasi blok pilot v2 (start eksekusi pertama sampai akhir terakhir): SF1 I1 3 menit 29 detik, SF1 I2 3 menit 7 detik, SF10 I2 19 menit 51 detik, SF10 I1 96 menit 47 detik; SF1 I0 22 menit 41 detik dengan dua kondisi tersensor pada τ = 10 menit. Pada G4 (τ = 60 menit) tiap kondisi tersensor memerlukan paling lama 60 menit, sehingga blok I0 pada tiap skala memerlukan ±2 jam bila dua kondisi O tersensor. Bila suatu kondisi O pada I0 selesai antara 10 dan 60 menit, kondisi itu memerlukan satu warm-up, tiga eksekusi terukur, dan satu eksekusi plan, hingga ±5 jam. Total pengukuran diperkirakan ±7 jam (di luar persiapan blok) bila kondisi O pada I0 tersensor, dan dapat mencapai ±25 jam bila tidak ⚠ nilai SF10 I0 adalah ekstrapolasi.
 
 # DAFTAR PUSTAKA
 
@@ -1634,9 +1638,8 @@ Waktu G4 diperkirakan dari hasil pilot. Untuk satu kondisi tidak tersensor, wakt
 
 &nbsp;
 
-Lampiran A
-
-**Persiapan Dataset, DDL, dan Konfigurasi Database**
+Lampiran A  
+Persiapan Dataset, DDL, dan Konfigurasi Database
 
 **Lampiran A.1 Informasi dan Versi Perangkat**
 
@@ -1947,7 +1950,7 @@ Tabel A.6 Konfigurasi PostgreSQL pada G0
 
 | **Parameter**                                                                                      | **Nilai**                                                                                                                                                      |
 | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| shared_buffers                                                                                     | 1GB                                                                                                                                                            |
+| shared_buffers                                                                                     | 1GB (semula 2 GB pada G0; diubah sebelum G3, Subbab 3.4.3)                                                                                                     |
 | work_mem                                                                                           | 64MB                                                                                                                                                           |
 | maintenance_work_mem                                                                               | 1GB                                                                                                                                                            |
 | effective_cache_size                                                                               | 4GB                                                                                                                                                            |
@@ -2086,9 +2089,8 @@ Tabel A.13 Identitas Penguncian G0
 | Commit (7 karakter pertama) | 4a8e28e                                                          |
 | SHA-256 MANIFEST_sha256.csv | 3D2DFC5996DCDAAC07CC20EEC79F608CE8A009C6932D0F892A5E53D5C6156803 |
 
-Lampiran B
-
-**Rancangan dan Implementasi Indeks I0, I1, dan I2**
+Lampiran B  
+Rancangan dan Implementasi Indeks I0, I1, dan I2
 
 **Lampiran B.1 Inventaris Indeks I0, I1, dan I2**
 
@@ -2260,9 +2262,8 @@ Tabel B.4 Identitas Penguncian G2
 | Himpunan indeks                  | I0 = 8, I1 = 13, I2 = 17                                          |
 | Basis data pada saat penguncian  | tpch_sf1 pada I0                                                  |
 
-Lampiran C
-
-**SQL Original, SQL Rewriting, dan Validasi Ekuivalensi**
+Lampiran C  
+SQL Original, SQL Rewriting, dan Validasi Ekuivalensi
 
 **Lampiran C.1 Parameter Validasi TPC-H**
 
@@ -2646,17 +2647,130 @@ Tabel C.7 Identitas Penguncian G1
 | Basis data sementara tpch_sf1_eq | Dihapus                                                                  |
 | Yang dikunci                     | R sementara (Tabel 3.17); berubah hanya melalui pengulangan seluruh G1   |
 
-Lampiran D
+Lampiran D  
+Skrip Protokol dan Identitas Penguncian G3
 
-**Protokol Eksperimen dan Bukti Eksekusi Skrip**
+Tabel D.1 Skrip, _Manifest_, dan _Hash_
 
-Lampiran E
+| **Berkas**                        | **Fungsi**                                                                                                                         | **SHA-256**                                                      |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| script\\runner.py                 | Pelaksana blok (restart layanan, verifikasi level, VACUUM (ANALYZE), warm-up berulang, eksekusi terukur, plan, pemeriksaan HWiNFO) | 9D60426F0390A4F0A6F7E98AB608D8C5A5350B400CBB4624A8D0759716D20A17 |
+| script\\delta_count.py            | Menghitung ρ per kondisi dan δ per skala                                                                                           | BE768739788EE93FD583D0F2DAB81EFB6F33219B68FC51ED51E71C510756154E |
+| script\\hwinfo_gaps.py            | Memeriksa kontinuitas log HWiNFO                                                                                                   | C5083C8898C9C6F76D492B52C728ED8D4B521D7E0DEF56A18AD77F7F3C29F2D0 |
+| script\\hwinfo_per_run.py         | Ringkasan HWiNFO per eksekusi                                                                                                      | AB47E1ACE609CE0DCF18FF860E372111CAD17DAA86430C2901F606E510EAC3CD |
+| script\\hwinfo_summarize.py       | Ringkasan HWiNFO per jendela waktu, termasuk throttling                                                                            | BC497076F8C2A8A990B205D3887F00F499BEA0EA8279E2D6EA4DEEA1DFDDC997 |
+| script\\run_summarize.py          | Ringkasan buffer statistics dari berkas mentah                                                                                     | 3472EF7A0B22F54971A801392C6B05F5FDAF0B2A1D5FB43EDC265EA971C262B9 |
+| script\\plan_summarize.py         | Ringkasan struktur plan                                                                                                            | FDC5260BD755B7EFE0E02911E823365621295FA1D3BD989BEC95FE3197219299 |
+| sql\\indexes\\INDEX_SHA256.csv    | Manifest berkas DDL indeks (G2)                                                                                                    | D1BD0C040490F00C6D94C473866F3D2E1342D783228C4D691DCB46A9541F0F79 |
+| sql\\queries\\SQL_SHA256.csv      | Manifest berkas SQL O dan R (G1)                                                                                                   | E35050A243FC5A81D90C1FF91B191065F7DD9DF9910DC5B6E43C4383952F3ABA |
+| protocol\\order\\ORDER_SHA256.csv | Manifest enam berkas urutan eksekusi                                                                                               | ADCC2EBB34B6DAC486DB4447DC4DE957185B4FBAFB49E866F457FC3DC7A29396 |
+| protocol\\PROTOKOL.md             | Ringkasan protokol kerja                                                                                                           | C19286B892030B1E236973D1B7D2FDBF54FB71280B39EC17CF25F19193336D45 |
 
-**Bukti Pilot, Perhitungan, Klasifikasi, dan Pengendalian Validitas**
+Tabel D.2 Konstanta Protokol yang Dikunci Pada G3
 
-Lampiran F
+| **Butir**                      | **Nilai**                                                                                                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Eksekusi terukur               | n = 5; n = 3 hanya pada fase main bila warm-up pertama > 600 detik                                                                                                 |
+| Warm-up                        | diulang sampai ρ tiga eksekusi terakhir ≤ 0,20; paling banyak 10 eksekusi (termasuk eksekusi pertama) atau 1800 detik; bila tidak tercapai, status tidak_stasioner |
+| Timeout<br><br>(--timeout-min) | smoke 2, pilot 10, main 60 menit (G4: nilai 60 diberikan eksplisit)                                                                                                |
+| Urutan eksekusi                | protocol\\order\\order_SF{1,10}\_I{0,1,2}.csv (6 berkas)                                                                                                           |
+| shared_buffers                 | 131072 blok (1 GB)                                                                                                                                                 |
+| Konfigurasi server lain        | protocol\\pg_settings_G3.csv (SHOW ALL); mis. work_mem 64 MB, jit off, autovacuum off, max_parallel_workers_per_gather 2                                           |
+| δ<sub>SF1</sub>                | 0,35 (θ = 1,35)                                                                                                                                                    |
+| δ<sub>SF10</sub>               | 0,25 (θ = 1,25)                                                                                                                                                    |
 
-**Repositori Penelitian**
+Tabel D.3 Identitas Penguncian G3
+
+| **Butir**                  | **Nilai**                                                         |
+| -------------------------- | ----------------------------------------------------------------- |
+| Tag Git                    | G3 (beranotasi: "G3: pilot lulus, protokol dikunci")              |
+| Tanggal dan jam tag        | 2026-12-13 00:15:56 WIB                                           |
+| Commit penguncian          | c2a0a7a (2026-12-13 00:01:49 WIB)                                 |
+| Objek tag                  | 797d2e70eec3992346319aee9aa60301df91e7b2                          |
+| SHA-256 G3_SHA256.csv      | C798E6688182407BB0D2153FD7FF46DA C28EDBE5447B50DBCAE74ECF6A079FFA |
+| SHA-256 pg_settings_G3.csv | 999D1FA58BCBCA3CD16AE75BCF06E963 EA92A867B415CC0150B33DCAEF6CFB4C |
+| SHA-256 runner.py          | 9D60426F0390A4F0A6F7E98AB608D8C5 A5350B400CBB4624A8D0759716D20A17 |
+| Versi runner               | commit dc7d254                                                    |
+| Basis data saat penguncian | tpch_sf1 dan tpch_sf10 pada I0 (8 indeks)                         |
+
+Lampiran E  
+Hasil Pilot G3
+
+Pilot memvalidasi prosedur dan menentukan δ per skala (Subbab 3.6.6). Angka di lampiran ini bukan hasil eksperimen utama dan tidak dipakai untuk memilih kondisi. Data mentah, log HWiNFO, dan manifest berada di logs\\g3_pilot2 (SF10 I1, SF10 I2, SF1 I2 yang tidak dipakai) dan logs\\g3_pilot2b (SF1 I0, I1, I2).
+
+Tabel E.1 Pilot Versi Pertama (v1) dan Versi yang Terpakai (v2 untuk SF10, v2 untuk SF1)
+
+| **Butir**          | **Pilot v1 (diarsipkan)**                                                                                     | **Pilot v2 / v2b (dipakai)**                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Runner             | commit 2050454; satu warm-up                                                                                  | commit dc7d254; warm-up berulang sampai stabil                                                                    |
+| shared_buffers     | 2 GB                                                                                                          | 1 GB                                                                                                              |
+| Kondisi layak SF1  | 16 dari 18 (K13 dan K25 tersensor)                                                                            | 16 dari 18 (K13 dan K25 tersensor)                                                                                |
+| ρ tertinggi SF1    | 0,3624 (K06, Q2-R, I2)                                                                                        | 0,3096 (K05, Q2-R, I1)                                                                                            |
+| δ<sub>SF1</sub>    | 0,40                                                                                                          | 0,35                                                                                                              |
+| SF10               | K33 (Q20-O, I2) tidak stasioner, ρ 2,527 setelah satu warm-up; δ<sub>SF10</sub> tidak dapat ditetapkan        | 12 kondisi layak (6 I2 dan 6 I1); ρ tertinggi 0,2260 (K23, Q17-R, I1); δ<sub>SF10</sub> = 0,25                    |
+| Alasan penggantian | K33 tidak stasioner dengan satu warm-up; perubahan prosedur dicatat sebagai penyimpangan terencana sebelum G3 | Aturan ditetapkan sebelum eksekusi: δ<sub>SF1</sub> dihitung dari data v2b dan menggantikan 0,40 ke arah mana pun |
+
+δ<sub>SF1</sub> dan δ<sub>SF10</sub> melebihi 0,20. Penyebab teknis lonjakan tidak teridentifikasi (log HWiNFO berinterval 1 detik tidak memadai untuk eksekusi 0,1–0,6 detik; profil _buffer_, memori, _temp_, dan _worker_ tidak berbeda pada eksekusi yang melonjak). Sesuai Subbab 3.6.6, δ ditetapkan apa adanya, tidak ada kondisi dikeluarkan, dan tidak ada eksekusi ditambah. Pada SF1, tiga kondisi (K05, K04, K27) di atas 0,20 dan tiga belas lainnya ≤ 0,148; pada SF10, sebelas kondisi ≤ 0,081 dan δ ditentukan oleh satu kondisi (K23). Tanpa blok I2, ρ tertinggi SF1 tetap K05.
+
+Tabel E.2 Kondisi Pilot SF1 (v2b, 18 Kondisi)
+
+| **Kondisi** | **Query-bentuk** | **Level** | **Median (ms)** | **Warm-up (n)** | **ρ**  | **Status**             |
+| ----------- | ---------------- | --------- | --------------- | --------------- | ------ | ---------------------- |
+| K01         | Q2-O             | I0        | 361,219         | 4               | 0,0100 | selesai                |
+| K02         | Q2-O             | I1        | 301,100         | 3               | 0,0237 | selesai                |
+| K03         | Q2-O             | I2        | 281,093         | 3               | 0,0076 | selesai                |
+| K04         | Q2-R             | I0        | 368,867         | 4               | 0,2735 | selesai                |
+| K05         | Q2-R             | I1        | 324,985         | 4               | 0,3096 | selesai                |
+| K06         | Q2-R             | I2        | 278,305         | 5               | 0,0464 | selesai                |
+| K13         | Q17-O            | I0        | tersensor       | \-              | \-     | tersensor (τ 10 menit) |
+| K14         | Q17-O            | I1        | 1776,080        | 3               | 0,0709 | selesai                |
+| K15         | Q17-O            | I2        | 86,831          | 3               | 0,0024 | selesai                |
+| K16         | Q17-R            | I0        | 5246,669        | 3               | 0,0239 | selesai                |
+| K17         | Q17-R            | I1        | 4458,754        | 3               | 0,0730 | selesai                |
+| K18         | Q17-R            | I2        | 4105,904        | 3               | 0,0385 | selesai                |
+| K25         | Q20-O            | I0        | tersensor       | \-              | \-     | tersensor (τ 10 menit) |
+| K26         | Q20-O            | I1        | 845,035         | 4               | 0,0031 | selesai                |
+| K27         | Q20-O            | I2        | 92,804          | 4               | 0,2607 | selesai                |
+| K28         | Q20-R            | I0        | 2282,586        | 4               | 0,0706 | selesai                |
+| K29         | Q20-R            | I1        | 2052,915        | 3               | 0,1484 | selesai                |
+| K30         | Q20-R            | I2        | 1936,944        | 3               | 0,0601 | selesai                |
+
+Tabel E.3 Kondisi Pilot SF10 (v2, 12 Kondisi)
+
+| **Kondisi** | **Query-bentuk** | **Level** | **Median (ms)** | **Warm-up (n)** | **ρ**  | **Status** |
+| ----------- | ---------------- | --------- | --------------- | --------------- | ------ | ---------- |
+| K08         | Q2-O             | I1        | 10980,844       | 4               | 0,0323 | selesai    |
+| K09         | Q2-O             | I2        | 10801,944       | 4               | 0,0305 | selesai    |
+| K11         | Q2-R             | I1        | 14487,053       | 4               | 0,0205 | selesai    |
+| K12         | Q2-R             | I2        | 10267,984       | 4               | 0,0308 | selesai    |
+| K20         | Q17-O            | I1        | 28111,764       | 4               | 0,0127 | selesai    |
+| K21         | Q17-O            | I2        | 1004,331        | 4               | 0,0072 | selesai    |
+| K23         | Q17-R            | I1        | 47283,360       | 5               | 0,2260 | selesai    |
+| K24         | Q17-R            | I2        | 32750,086       | 3               | 0,0805 | selesai    |
+| K32         | Q20-O            | I1        | 374261,740      | 3               | 0,0808 | selesai    |
+| K33         | Q20-O            | I2        | 10825,387       | 4               | 0,0807 | selesai    |
+| K35         | Q20-R            | I1        | 35211,116       | 4               | 0,0111 | selesai    |
+| K36         | Q20-R            | I2        | 30385,709       | 3               | 0,0289 | selesai    |
+
+Pada K23 (Q17-R, I1), lima eksekusi terukur 45442,110; 47283,360; 56128,941; 47801,676; 46422,194 ms; hanya run3 yang melonjak. Telusur (profil _buffer_ dan _temp_ identik antar-eksekusi, HWiNFO tanpa _throttling_ dan tanpa _power-limit_) tidak mengidentifikasi penyebab. SF10 I0 tidak dipilot karena kriteria kelayakan terpenuhi tanpa blok itu.
+
+Tabel E.4 Peristiwa yang Tidak Tercatat atau Menyimpang Sebelum G3
+
+| **No** | **Peristiwa**                                                                                                                                                                                                              | **Bukti**                                                        | **Dampak pada data**                                                                                                         |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 1      | Pilot v1 diarsipkan; δ<sub>SF1</sub> 0,40 digantikan 0,35                                                                                                                                                                  | RUN_LOG                                                          | Tidak dicampur dengan v2/v2b                                                                                                 |
+| 2      | Percobaan pertama SF1 I2 (2026-12-10 20:44:34) dibatalkan: Defender aktif; sebagian berkas hilang                                                                                                                          | RUN_LOG; riwayat git                                             | Tidak dipakai; ρ percobaan itu tidak punya berkas.                                                                           |
+| 3      | Beberapa blok dimulai lalu dibatalkan dan diulang oleh peneliti                                                                                                                                                            | Keterangan peneliti; jumlah dan jam tidak tercatat               | Tidak ada data dari blok itu yang dipakai                                                                                    |
+| 4      | Restart layanan di luar runner pada 2026-12-10/11: log PostgreSQL mencatat restart bersih pukul 23:32:00, 23:59:51, dan 00:05:14 serta pembatalan statement timeout pukul 23:42:30 dan 23:54:03 tanpa blok pada runs.jsonl | Log PostgreSQL                                                   | Tidak ada data dari jendela itu yang dipakai; penyebab dan isi eksekusi.                                                     |
+| 5      | Restart layanan di luar runner pada 2026-12-12 pukul 22:27:13 (berhenti bersih), antara blok I1 dan I2 SF1                                                                                                                 | Log PostgreSQL; precheck                                         | Keadaan cache awal blok I2 dapat berbeda (memori tersedia 5170 MB vs 3555 MB); δ<sub>SF1</sub> tidak bergantung pada blok I2 |
+| 6      | Precheck pilot2b_SF1_I0 (2026-12-10 23:22:29) dan pilot2b_SF1_I1 (22:07:48) tertimpa oleh precheck bernama sama                                                                                                            | Riwayat git (5b5e7df) untuk versi pertama; versi kedua tidak ada | Tidak berdampak pada data; bukti pra-blok tidak lengkap                                                                      |
+| 7      | K13 dan K25 (SF1 I0) tersensor pada τ pilot 10 menit                                                                                                                                                                       | conditions.jsonl                                                 | Dilaporkan sebagai batas; τ G4 = 60 menit                                                                                    |
+| 8      | Ruang disk bebas turun dari 98,2 GiB (G0) menjadi 80,6 GiB; penyebab tidak diketahui                                                                                                                                       | Pemeriksaan disk                                                 | Di atas kebutuhan ≈ 52 GiB (Tabel A.10)                                                                                      |
+| 9      | Pengaturan shared_buffers diubah dari 2 GB ke 1 GB setelah diagnostik K33 (empat blok eksploratif B1-B4, dua blok ulang gagal teknis)                                                                                      | RUN_LOG                                                          | Pengaturan dipilih setelah melihat satu kondisi; dilaporkan sebagai ancaman validitas (Subbab 3.8)                           |
+| 10     | Dua sensor GPU menambah kolom log HWiNFO di tengah log; pemicu tidak diketahui                                                                                                                                             | hwinfo_gaps.py                                                   | Runner diperbaiki (dc7d254); tidak ada kegagalan teknis                                                                      |
+
+Lampiran F  
+Repositori Penelitian
 
 Repositori penelitian: PostgreSQL Query Rewriting and Indexing
 
