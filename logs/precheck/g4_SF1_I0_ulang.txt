@@ -1,0 +1,110 @@
+﻿== g4_SF1_I0_ulang pra-blok ==
+
+Tuesday, December 15, 2026 7:56:04 PM
+LastBootUpTime:
+Thursday, December 10, 2026 8:31:14 PM
+Memori tersedia (MB):
+4748
+
+
+
+
+RealTimeProtectionEnabled : False
+AntivirusEnabled          : True
+
+
+
+Power Scheme GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (High performance)
+  Subgroup GUID: 54533251-82be-4824-96c1-47b60b740d00  (Processor power management)
+    GUID Alias: SUB_PROCESSOR
+    Power Setting GUID: be337238-0d82-4146-a960-4f3749d470c7  (Processor performance boost mode)
+      GUID Alias: PERFBOOSTMODE
+      Possible Setting Index: 000
+      Possible Setting Friendly Name: Disabled
+      Possible Setting Index: 001
+      Possible Setting Friendly Name: Enabled
+      Possible Setting Index: 002
+      Possible Setting Friendly Name: Aggressive
+      Possible Setting Index: 003
+      Possible Setting Friendly Name: Efficient Enabled
+      Possible Setting Index: 004
+      Possible Setting Friendly Name: Efficient Aggressive
+      Possible Setting Index: 005
+      Possible Setting Friendly Name: Aggressive At Guaranteed
+      Possible Setting Index: 006
+      Possible Setting Friendly Name: Efficient Aggressive At Guaranteed
+    Current AC Power Setting Index: 0x00000000
+    Current DC Power Setting Index: 0x00000002
+
+
+
+Name   : postgresql-x64-18
+Status : Running
+
+
+
+ shared_buffers 
+----------------
+ 1GB
+(1 row)
+
+ work_mem 
+----------
+ 64MB
+(1 row)
+
+ jit 
+-----
+ off
+(1 row)
+
+ autovacuum 
+------------
+ off
+(1 row)
+
+   pg_postmaster_start_time    
+-------------------------------
+ 2026-12-15 19:32:30.947379+07
+(1 row)
+
+ jumlah_indeks 
+---------------
+             8
+(1 row)
+
+
+
+Hash : 9D60426F0390A4F0A6F7E98AB608D8C5A5350B400CBB4624A8D0759716D20A17
+
+
+
+8cf6b49 2026-12-15 19:45:25 +0700 log: rapikan format tabel hasil SF1 I1 dan I2 (tanpa perubahan isi) dan commands.log
+
+
+Name  : explorer
+WS_MB : 133
+
+Name  : powershell
+WS_MB : 96
+
+Name  : dwm
+WS_MB : 75
+
+Name  : postgres
+WS_MB : 65
+
+Name  : Registry
+WS_MB : 62
+
+Name  : postgres
+WS_MB : 54
+
+Name  : Memory Compression
+WS_MB : 54
+
+Name  : HWiNFO64
+WS_MB : 50
+
+
+
