@@ -584,13 +584,16 @@ Precheck (logs\precheck\g4_SF1_I1.txt, 2026-12-15 6:37:53 PM): RealTimeProtectio
 Jeda: indeks selesai 18:30:37 dan index_cost 18:31:01 (jam dari pengguna; mtime create_I1.txt 18:30 dan index_cost_I1.txt 18:31 konsisten); precheck 18:37:53 (berkas); restart runner 18:39:39 (pg_postmaster_start_time yang ditempel pengguna; tidak tersimpan di berkas ⚠); eksekusi pertama 18:39:41.604 (runs.jsonl). Jeda indeks selesai sampai eksekusi pertama sekitar 9 menit, termasuk Precheck dan satu percobaan runner yang gagal (lihat Kejadian). VACUUM (ANALYZE) setelah pembuatan indeks: ⚠ tidak ada bukti berkas pada entri ini.
 Perintah (dari pengguna; dijalankan di PowerShell administrator; tidak ada di logs/commands.log karena diketik pengguna): python script\runner.py run-block --phase main --db tpch_sf1 --sf SF1 --level I1 --out logs\g4_SF1_I1 --user postgres --hwinfo-csv logs\g4_SF1_I1\hwinfo_SF1_I1.csv --restart-cmd "net stop $svc && net start $svc" --timeout-min 60
 Hasil (main_SF1_I1_conditions.jsonl; urutan eksekusi menurut runs.jsonl; ms):
+
 | K | query-bentuk | status | median | rho | n | warm-up n | stationary | plan_structure_match |
+|---|---|---|---:|---:|---:|---:|---|---|
 | K29 | Q20-R | selesai | 1955,08 | 0,1541 | 5 | 4 | true | true |
 | K05 | Q2-R | selesai | 324,801 | 0,2762 | 5 | 4 | true | true |
 | K26 | Q20-O | selesai | 848,092 | 0,0201 | 5 | 4 | true | true |
 | K02 | Q2-O | selesai | 296,606 | 0,0271 | 5 | 4 | true | true |
 | K14 | Q17-O | selesai | 1792,18 | 0,0192 | 5 | 3 | true | true |
 | K17 | Q17-R | selesai | 4465,366 | 0,0818 | 5 | 3 | true | true |
+
 Blok: mulai 2026-12-15T18:39:41.604, selesai 2026-12-15T18:43:22.519 (catatan terakhir runs.jsonl), durasi 220,9 s (± 3 menit 41 detik). Seluruh 58 catatan runs.jsonl berstatus ok dengan attempt 1. Manifest main_SF1_I1_MANIFEST_SHA256.csv memuat 60 berkas; seluruhnya cocok saat dihitung ulang dengan SHA-256 (0 selisih, 0 hilang; diverifikasi oleh Claude Code pada saat entri ini ditulis).
 Pengamatan (tanpa penyebab): rho K05 0,2762 dan K29 0,1541, keduanya di bawah delta_SF1 0,35. K05 (Q2-R, I1) juga rho tertinggi pada pilot SF1 v2b (0,3096; entri 2026-12-12/13).
 Kejadian (bukan penyimpangan protokol): percobaan pertama runner dijalankan di PowerShell non-administrator lalu dihentikan pengguna; belum ada data pada percobaan itu (logs\g4_SF1_I1 hanya berisi satu rangkaian run0..plan per kondisi dan restart runner terdeteksi 18:39:39). Jam percobaan itu ⚠ tidak tercatat; keluaran terminal percobaan itu ⚠ tidak disimpan. Runner lalu dijalankan ulang di PowerShell administrator ke folder yang sama.
@@ -610,13 +613,16 @@ Precheck (logs\precheck\g4_SF1_I2.txt, 2026-12-15 7:32:09 PM): RealTimeProtectio
 Jeda: berkas create_I2.txt dan index_cost_I2.txt bertanda waktu 19:26 (mtime); precheck 19:32:09 (berkas); eksekusi pertama 19:32:33,372 (runs.jsonl). Restart layanan awal blok: ⚠ tidak ada bukti berkas pada entri ini (precheck mendahului restart runner). VACUUM (ANALYZE) setelah pembuatan indeks: ⚠ tidak ada bukti berkas pada entri ini.
 Perintah: ⚠ tidak ada di logs/commands.log (diketik pengguna) dan tidak diberikan pada permintaan entri ini. Yang terbukti dari runs.jsonl: phase main, db tpch_sf1, sf SF1, level I2, tau_ms 3600000, keluaran di logs\g4_SF1_I2.
 Hasil (main_SF1_I2_conditions.jsonl; urutan eksekusi menurut runs.jsonl; ms):
+
 | K | query-bentuk | status | median | rho | n | warm-up n | stationary | plan_structure_match |
+|---|---|---|---:|---:|---:|---:|---|---|
 | K15 | Q17-O | selesai | 86,455 | 0,0066 | 5 | 3 | true | true |
 | K30 | Q20-R | selesai | 1934,972 | 0,0079 | 5 | 3 | true | true |
 | K06 | Q2-R | selesai | 280,419 | 0,0061 | 5 | 4 | true | true |
 | K03 | Q2-O | selesai | 287,815 | 0,0102 | 5 | 3 | true | true |
 | K27 | Q20-O | selesai | 92,361 | 0,0251 | 5 | 4 | true | true |
 | K18 | Q17-R | selesai | 4088,82 | 0,0122 | 5 | 3 | true | true |
+
 Blok: mulai 2026-12-15T19:32:33.372, selesai 2026-12-15T19:35:36.446 (catatan terakhir runs.jsonl), durasi 183,1 s (± 3 menit 3 detik). Seluruh 56 catatan runs.jsonl berstatus ok dengan attempt 1. Manifest main_SF1_I2_MANIFEST_SHA256.csv memuat 58 berkas; seluruhnya cocok saat dihitung ulang dengan SHA-256 (0 selisih, 0 hilang; diverifikasi oleh Claude Code pada saat entri ini ditulis).
 Penyimpangan protokol: tidak ada.
 Langkah berikutnya: reset ke I0 dengan sql\indexes\reset_index.sql (jumlah indeks 8), lalu cek ulang SF1 I0 (K04, K13, K01, K16, K28 saja; K25 tersensor tidak dicek ulang; runner --only; folder logs\g4_SF1_I0_ulang; Precheck g4_SF1_I0_ulang).
