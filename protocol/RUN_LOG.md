@@ -600,3 +600,23 @@ Langkah berikutnya: SF1 I2 (create_indexes_I2.sql dengan \timing, jumlah indeks 
 ## 2026-12-15 ⚠HH:MM | G4 | verifikasi tambahan SF1 I0 | selesai
 Pengguna menjalankan SELECT pg_postmaster_start_time() pada tpch_sf1 setelah blok SF1 I0 dan sebelum blok SF1 I1; hasil 2026-12-14 21:13:38.789552+07 (nilai yang sama tercantum pada logs\precheck\g4_SF1_I1.txt). Runs.jsonl SF1 I0 mulai 21:13:41.214, jadi restart yang tercatat adalah restart runner pada awal blok dan tidak ada restart layanan di luar runner sampai pengecekan itu.
 Keterbatasan: hanya menunjukkan restart terakhir, bukan restart sebelumnya yang sudah tertimpa; ⚠ jam pengecekan tidak dicatat.
+
+## 2026-12-15 19:32:33 | G4 | SF1 I2 blok utama | selesai
+Versi: runner.py SHA-256 9D60426F0390A4F0A6F7E98AB608D8C5A5350B400CBB4624A8D0759716D20A17 (sha256sum pada script\runner.py; sama dengan hash terkunci G3 dan precheck); HEAD git 66497c0 (2026-12-15 18:51:28 +0700).
+Persiapan (logs\g4_SF1_I2\create_I2.txt, index_cost_I2.txt; keduanya di-decode sebagai UTF-16): create_indexes_I2.sql dengan \timing pada tpch_sf1, pengukuran tunggal tanpa pengulangan. Empat CREATE INDEX, waktu (ms) menurut urutan keluaran: 8389,773; 585,532; 214,704; 866,358; jumlah 10056,367 ms (± 10,06 s). Keluaran tidak memuat nama indeks; pemetaan menurut urutan pernyataan di sql\indexes\create_indexes_I2.sql ⚠ (urutan skrip, bukan label di keluaran): ix2_lineitem_ps_cover 8389,773; ix2_part_brand_container 585,532; ix2_part_size 214,704; ix2_partsupp_cover 866,358.
+Ukuran indeks (index_cost_I2.txt, 17 baris; byte): pk_customer 3391488; ix1_lineitem_partkey 45080576; ix1_lineitem_suppkey 42622976; ix2_lineitem_ps_cover 288260096; pk_lineitem 134815744; ix1_nation_regionkey 16384; pk_nation 16384; pk_orders 33718272; ix2_part_brand_container 9969664; ix2_part_size 15949824; pk_part 4513792; ix1_partsupp_suppkey 5505024; ix2_partsupp_cover 32448512; pk_partsupp 17989632; pk_region 16384; ix1_supplier_nationkey 90112; pk_supplier 245760. Total 634650624 B; total I1 (index_cost_I1.txt, 13 indeks) 288022528 B; selisih +346628096 B, seluruhnya dari empat indeks baru (288260096 + 9969664 + 15949824 + 32448512); ukuran 13 indeks lama identik dengan I1.
+Jumlah indeks 17: precheck logs\precheck\g4_SF1_I2.txt (jumlah_indeks 17) dan 17 baris pada index_cost_I2.txt.
+Precheck (logs\precheck\g4_SF1_I2.txt, 2026-12-15 7:32:09 PM): RealTimeProtectionEnabled False; High performance, PERFBOOSTMODE AC 0x00000000; postgresql-x64-18 Running; shared_buffers 1GB, work_mem 64MB, jit off, autovacuum off; LastBootUpTime 2026-12-10 20:31:14; memori tersedia 4566 MB; pg_postmaster_start_time pada precheck 2026-12-15 18:39:39.189379+07 (restart runner blok SF1 I1, sebelum restart blok ini); hash runner pada precheck 9D60426F...0A17.
+Jeda: berkas create_I2.txt dan index_cost_I2.txt bertanda waktu 19:26 (mtime); precheck 19:32:09 (berkas); eksekusi pertama 19:32:33,372 (runs.jsonl). Restart layanan awal blok: ⚠ tidak ada bukti berkas pada entri ini (precheck mendahului restart runner). VACUUM (ANALYZE) setelah pembuatan indeks: ⚠ tidak ada bukti berkas pada entri ini.
+Perintah: ⚠ tidak ada di logs/commands.log (diketik pengguna) dan tidak diberikan pada permintaan entri ini. Yang terbukti dari runs.jsonl: phase main, db tpch_sf1, sf SF1, level I2, tau_ms 3600000, keluaran di logs\g4_SF1_I2.
+Hasil (main_SF1_I2_conditions.jsonl; urutan eksekusi menurut runs.jsonl; ms):
+| K | query-bentuk | status | median | rho | n | warm-up n | stationary | plan_structure_match |
+| K15 | Q17-O | selesai | 86,455 | 0,0066 | 5 | 3 | true | true |
+| K30 | Q20-R | selesai | 1934,972 | 0,0079 | 5 | 3 | true | true |
+| K06 | Q2-R | selesai | 280,419 | 0,0061 | 5 | 4 | true | true |
+| K03 | Q2-O | selesai | 287,815 | 0,0102 | 5 | 3 | true | true |
+| K27 | Q20-O | selesai | 92,361 | 0,0251 | 5 | 4 | true | true |
+| K18 | Q17-R | selesai | 4088,82 | 0,0122 | 5 | 3 | true | true |
+Blok: mulai 2026-12-15T19:32:33.372, selesai 2026-12-15T19:35:36.446 (catatan terakhir runs.jsonl), durasi 183,1 s (± 3 menit 3 detik). Seluruh 56 catatan runs.jsonl berstatus ok dengan attempt 1. Manifest main_SF1_I2_MANIFEST_SHA256.csv memuat 58 berkas; seluruhnya cocok saat dihitung ulang dengan SHA-256 (0 selisih, 0 hilang; diverifikasi oleh Claude Code pada saat entri ini ditulis).
+Penyimpangan protokol: tidak ada.
+Langkah berikutnya: reset ke I0 dengan sql\indexes\reset_index.sql (jumlah indeks 8), lalu cek ulang SF1 I0 (K04, K13, K01, K16, K28 saja; K25 tersensor tidak dicek ulang; runner --only; folder logs\g4_SF1_I0_ulang; Precheck g4_SF1_I0_ulang).
