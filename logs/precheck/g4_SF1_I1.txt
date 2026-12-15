@@ -1,0 +1,110 @@
+﻿== g4_SF1_I1 pra-blok ==
+
+Tuesday, December 15, 2026 6:37:53 PM
+LastBootUpTime:
+Thursday, December 10, 2026 8:31:14 PM
+Memori tersedia (MB):
+4163
+
+
+
+
+RealTimeProtectionEnabled : False
+AntivirusEnabled          : True
+
+
+
+Power Scheme GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (High performance)
+  Subgroup GUID: 54533251-82be-4824-96c1-47b60b740d00  (Processor power management)
+    GUID Alias: SUB_PROCESSOR
+    Power Setting GUID: be337238-0d82-4146-a960-4f3749d470c7  (Processor performance boost mode)
+      GUID Alias: PERFBOOSTMODE
+      Possible Setting Index: 000
+      Possible Setting Friendly Name: Disabled
+      Possible Setting Index: 001
+      Possible Setting Friendly Name: Enabled
+      Possible Setting Index: 002
+      Possible Setting Friendly Name: Aggressive
+      Possible Setting Index: 003
+      Possible Setting Friendly Name: Efficient Enabled
+      Possible Setting Index: 004
+      Possible Setting Friendly Name: Efficient Aggressive
+      Possible Setting Index: 005
+      Possible Setting Friendly Name: Aggressive At Guaranteed
+      Possible Setting Index: 006
+      Possible Setting Friendly Name: Efficient Aggressive At Guaranteed
+    Current AC Power Setting Index: 0x00000000
+    Current DC Power Setting Index: 0x00000002
+
+
+
+Name   : postgresql-x64-18
+Status : Running
+
+
+
+ shared_buffers 
+----------------
+ 1GB
+(1 row)
+
+ work_mem 
+----------
+ 64MB
+(1 row)
+
+ jit 
+-----
+ off
+(1 row)
+
+ autovacuum 
+------------
+ off
+(1 row)
+
+   pg_postmaster_start_time    
+-------------------------------
+ 2026-12-14 21:13:38.789552+07
+(1 row)
+
+ jumlah_indeks 
+---------------
+            13
+(1 row)
+
+
+
+Hash : 9D60426F0390A4F0A6F7E98AB608D8C5A5350B400CBB4624A8D0759716D20A17
+
+
+
+8c08911 2026-12-15 18:22:04 +0700 G4: entri RUN_LOG blok SF1 I0 dan commands.log
+
+
+Name  : Memory Compression
+WS_MB : 466
+
+Name  : MsMpEng
+WS_MB : 219
+
+Name  : SearchApp
+WS_MB : 190
+
+Name  : HWiNFO64
+WS_MB : 121
+
+Name  : explorer
+WS_MB : 109
+
+Name  : powershell
+WS_MB : 103
+
+Name  : ShellExperienceHost
+WS_MB : 66
+
+Name  : dwm
+WS_MB : 64
+
+
+

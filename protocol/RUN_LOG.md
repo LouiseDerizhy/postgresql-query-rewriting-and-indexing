@@ -574,3 +574,29 @@ Gagal teknis: tidak ada. Seluruh 46 catatan runs.jsonl berstatus attempt = 1 (45
 Integritas: MANIFEST_SHA256.csv memuat 48 baris data (tanpa header) ⚠ tidak diverifikasi ulang terhadap berkasnya pada entri ini.
 Penyimpangan protokol: tidak ada yang terbukti. Restart PostgreSQL 21:13:36 adalah restart awal blok yang direncanakan (konfirmasi pengguna 2026-12-15).
 Langkah berikutnya: sesuai urutan G4, pindah ke I1 di SF1: reset_index.sql lalu create_indexes_I1.sql, verifikasi jumlah indeks = 13, VACUUM (ANALYZE), jeda ±5 menit, precheck g4_SF1_I1, lalu blok SF1 I1.
+
+## 2026-12-15 18:39:41 | G4 | SF1 I1 blok utama | selesai
+Versi: runner.py SHA-256 9D60426F0390A4F0A6F7E98AB608D8C5A5350B400CBB4624A8D0759716D20A17 (Get-FileHash/sha256sum pada script\runner.py; sama dengan hash terkunci G3 dan precheck); HEAD git 8c08911 (2026-12-15 18:22:04 +0700).
+Persiapan (logs\g4_SF1_I1\create_I1.txt, index_cost_I1.txt; keduanya di-decode sebagai UTF-16): create_indexes_I1.sql dijalankan dengan \timing pada tpch_sf1, pengukuran tunggal tanpa pengulangan. Lima CREATE INDEX, waktu (ms) menurut urutan keluaran: 67,722; 34,446; 693,715; 4544,681; 2846,733; jumlah 8187,297 ms (± 8,19 s). Keluaran create_I1.txt tidak memuat nama indeks; pemetaan menurut urutan pernyataan di sql\indexes\create_indexes_I1.sql ⚠ (urutan skrip, bukan label di keluaran): ix1_nation_regionkey 67,722; ix1_supplier_nationkey 34,446; ix1_partsupp_suppkey 693,715; ix1_lineitem_partkey 4544,681; ix1_lineitem_suppkey 2846,733.
+Ukuran indeks (index_cost_I1.txt, 13 baris): pk_customer 3391488 B; ix1_lineitem_partkey 45080576; ix1_lineitem_suppkey 42622976; pk_lineitem 134815744; ix1_nation_regionkey 16384; pk_nation 16384; pk_orders 33718272; pk_part 4513792; ix1_partsupp_suppkey 5505024; pk_partsupp 17989632; pk_region 16384; ix1_supplier_nationkey 90112; pk_supplier 245760.
+Jumlah indeks 13: precheck logs\precheck\g4_SF1_I1.txt (jumlah_indeks 13) dan 13 baris pada index_cost_I1.txt.
+Precheck (logs\precheck\g4_SF1_I1.txt, 2026-12-15 6:37:53 PM): RealTimeProtectionEnabled False; High performance, PERFBOOSTMODE AC 0x00000000; postgresql-x64-18 Running; shared_buffers 1GB, work_mem 64MB, jit off, autovacuum off; LastBootUpTime 2026-12-10 20:31:14; memori tersedia 4163 MB; pg_postmaster_start_time pada precheck 2026-12-14 21:13:38.789552+07 (restart blok SF1 I0, sebelum restart runner blok ini); hash runner pada precheck 9D60426F...0A17.
+Jeda: indeks selesai 18:30:37 dan index_cost 18:31:01 (jam dari pengguna; mtime create_I1.txt 18:30 dan index_cost_I1.txt 18:31 konsisten); precheck 18:37:53 (berkas); restart runner 18:39:39 (pg_postmaster_start_time yang ditempel pengguna; tidak tersimpan di berkas ⚠); eksekusi pertama 18:39:41.604 (runs.jsonl). Jeda indeks selesai sampai eksekusi pertama sekitar 9 menit, termasuk Precheck dan satu percobaan runner yang gagal (lihat Kejadian). VACUUM (ANALYZE) setelah pembuatan indeks: ⚠ tidak ada bukti berkas pada entri ini.
+Perintah (dari pengguna; dijalankan di PowerShell administrator; tidak ada di logs/commands.log karena diketik pengguna): python script\runner.py run-block --phase main --db tpch_sf1 --sf SF1 --level I1 --out logs\g4_SF1_I1 --user postgres --hwinfo-csv logs\g4_SF1_I1\hwinfo_SF1_I1.csv --restart-cmd "net stop $svc && net start $svc" --timeout-min 60
+Hasil (main_SF1_I1_conditions.jsonl; urutan eksekusi menurut runs.jsonl; ms):
+| K | query-bentuk | status | median | rho | n | warm-up n | stationary | plan_structure_match |
+| K29 | Q20-R | selesai | 1955,08 | 0,1541 | 5 | 4 | true | true |
+| K05 | Q2-R | selesai | 324,801 | 0,2762 | 5 | 4 | true | true |
+| K26 | Q20-O | selesai | 848,092 | 0,0201 | 5 | 4 | true | true |
+| K02 | Q2-O | selesai | 296,606 | 0,0271 | 5 | 4 | true | true |
+| K14 | Q17-O | selesai | 1792,18 | 0,0192 | 5 | 3 | true | true |
+| K17 | Q17-R | selesai | 4465,366 | 0,0818 | 5 | 3 | true | true |
+Blok: mulai 2026-12-15T18:39:41.604, selesai 2026-12-15T18:43:22.519 (catatan terakhir runs.jsonl), durasi 220,9 s (± 3 menit 41 detik). Seluruh 58 catatan runs.jsonl berstatus ok dengan attempt 1. Manifest main_SF1_I1_MANIFEST_SHA256.csv memuat 60 berkas; seluruhnya cocok saat dihitung ulang dengan SHA-256 (0 selisih, 0 hilang; diverifikasi oleh Claude Code pada saat entri ini ditulis).
+Pengamatan (tanpa penyebab): rho K05 0,2762 dan K29 0,1541, keduanya di bawah delta_SF1 0,35. K05 (Q2-R, I1) juga rho tertinggi pada pilot SF1 v2b (0,3096; entri 2026-12-12/13).
+Kejadian (bukan penyimpangan protokol): percobaan pertama runner dijalankan di PowerShell non-administrator lalu dihentikan pengguna; belum ada data pada percobaan itu (logs\g4_SF1_I1 hanya berisi satu rangkaian run0..plan per kondisi dan restart runner terdeteksi 18:39:39). Jam percobaan itu ⚠ tidak tercatat; keluaran terminal percobaan itu ⚠ tidak disimpan. Runner lalu dijalankan ulang di PowerShell administrator ke folder yang sama.
+Penyimpangan protokol: tidak ada.
+Langkah berikutnya: SF1 I2 (create_indexes_I2.sql dengan \timing, jumlah indeks 17, Precheck g4_SF1_I2, folder logs\g4_SF1_I2).
+
+## 2026-12-15 ⚠HH:MM | G4 | verifikasi tambahan SF1 I0 | selesai
+Pengguna menjalankan SELECT pg_postmaster_start_time() pada tpch_sf1 setelah blok SF1 I0 dan sebelum blok SF1 I1; hasil 2026-12-14 21:13:38.789552+07 (nilai yang sama tercantum pada logs\precheck\g4_SF1_I1.txt). Runs.jsonl SF1 I0 mulai 21:13:41.214, jadi restart yang tercatat adalah restart runner pada awal blok dan tidak ada restart layanan di luar runner sampai pengecekan itu.
+Keterbatasan: hanya menunjukkan restart terakhir, bukan restart sebelumnya yang sudah tertimpa; ⚠ jam pengecekan tidak dicatat.
