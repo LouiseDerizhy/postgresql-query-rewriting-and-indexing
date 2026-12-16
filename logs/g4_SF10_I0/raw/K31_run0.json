@@ -1,0 +1,2 @@
+psql:logs/g4_SF10_I0/tmp/K31_run0.psql:29: ERROR:  57014: canceling statement due to statement timeout
+LOCATION:  ProcessInterrupts, postgres.c:3446
