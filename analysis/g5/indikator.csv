@@ -1,0 +1,112 @@
+indikator,jenis,r_titik_bawah,r_titik_atas,log2_bawah,log2_atas,rentang_konservatif_bawah,rentang_konservatif_atas,theta,kelas,penanda,kondisi_penyusun
+"Rrw(Q2,I0,SF1)",Rrw,1.004344,1.004344,0.0063,0.0063,0.965852,1.331337,1.3500,3 dalam ambang variasi pilot,,K01 K04
+"Rrw(Q2,I1,SF1)",Rrw,0.913193,0.913193,-0.1310,-0.1310,0.722725,0.951816,1.3500,3 dalam ambang variasi pilot,,K02 K05
+"Rrw(Q2,I2,SF1)",Rrw,1.026375,1.026375,0.0376,0.0376,1.014118,1.030776,1.3500,3 dalam ambang variasi pilot,,K03 K06
+"Rrw(Q2,I0,SF10)",Rrw,0.987031,0.987031,-0.0188,-0.0188,0.876380,1.076210,1.2500,3 dalam ambang variasi pilot,,K07 K10
+"Rrw(Q2,I1,SF10)",Rrw,0.760278,0.760278,-0.3954,-0.3954,0.742436,0.784638,1.2500,"2 melampaui, lebih lambat",,K08 K11
+"Rrw(Q2,I2,SF10)",Rrw,0.997679,0.997679,-0.0034,-0.0034,0.944485,1.081691,1.2500,3 dalam ambang variasi pilot,,K09 K12
+"Rrw(Q17,I0,SF1)",Rrw,537.951312,537.951312,9.0713,9.0713,507.157132,540.758920,1.3500,"1 melampaui, lebih cepat",variasi kurang terjamin,K13 K16
+"Rrw(Q17,I1,SF1)",Rrw,0.401351,0.401351,-1.3171,-1.3171,0.369491,0.407718,1.3500,"2 melampaui, lebih lambat",,K14 K17
+"Rrw(Q17,I2,SF1)",Rrw,0.021144,0.021144,-5.5636,-5.5636,0.020892,0.021288,1.3500,"2 melampaui, lebih lambat",,K15 K18
+"Rrw(Q17,I0,SF10)",Rrw,57.127558,inf,5.8361,inf,42.198513,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",variasi melebihi pita pilot; melibatkan data tersensor,K19 K22
+"Rrw(Q17,I1,SF10)",Rrw,0.597993,0.597993,-0.7418,-0.7418,0.457100,0.771585,1.2500,"2 melampaui, lebih lambat",variasi melebihi pita pilot,K20 K23
+"Rrw(Q17,I2,SF10)",Rrw,0.030466,0.030466,-5.0366,-5.0366,0.029927,0.031570,1.2500,"2 melampaui, lebih lambat",,K21 K24
+"Rrw(Q20,I0,SF1)",Rrw,1615.0,inf,10.6574,inf,1538.5,inf,1.3500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K25 K28
+"Rrw(Q20,I1,SF1)",Rrw,0.433789,0.433789,-1.2049,-1.2049,0.377359,0.444810,1.3500,"2 melampaui, lebih lambat",,K26 K29
+"Rrw(Q20,I2,SF1)",Rrw,0.047732,0.047732,-4.3889,-4.3889,0.047261,0.048838,1.3500,"2 melampaui, lebih lambat",,K27 K30
+"Rrw(Q20,I0,SF10)",Rrw,95.941800,inf,6.5841,inf,74.076409,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",variasi melebihi pita pilot; melibatkan data tersensor,K31 K34
+"Rrw(Q20,I1,SF10)",Rrw,12.201823,12.201823,3.6090,3.6090,10.310186,12.669096,1.2500,"1 melampaui, lebih cepat",,K32 K35
+"Rrw(Q20,I2,SF10)",Rrw,0.276338,0.276338,-1.8555,-1.8555,0.267640,0.294717,1.2500,"2 melampaui, lebih lambat",,K33 K36
+"Rix(Q2,O,I1,SF1)",Rix,1.249658,1.249658,0.3215,0.3215,1.199782,1.656946,1.3500,3 dalam ambang variasi pilot,,K01 K02
+"Rix(Q2,O,I2,SF1)",Rix,1.287827,1.287827,0.3649,0.3649,1.258556,1.709368,1.3500,3 dalam ambang variasi pilot,,K01 K03
+"Rix(Q2,R,I1,SF1)",Rix,1.136243,1.136243,0.1843,0.1843,0.899484,1.182346,1.3500,3 dalam ambang variasi pilot,,K04 K05
+"Rix(Q2,R,I2,SF1)",Rix,1.316077,1.316077,0.3962,0.3962,1.302076,1.343155,1.3500,3 dalam ambang variasi pilot,,K04 K06
+"Rix(Q2,O,I1,SF10)",Rix,0.466699,0.466699,-1.0994,-1.0994,0.426599,0.480145,1.2500,"2 melampaui, lebih lambat",,K07 K08
+"Rix(Q2,O,I2,SF10)",Rix,0.472969,0.472969,-1.0802,-1.0802,0.417440,0.484212,1.2500,"2 melampaui, lebih lambat",,K07 K09
+"Rix(Q2,R,I1,SF10)",Rix,0.359483,0.359483,-1.4760,-1.4760,0.331233,0.381942,1.2500,"2 melampaui, lebih lambat",,K10 K11
+"Rix(Q2,R,I2,SF10)",Rix,0.478071,0.478071,-1.0647,-1.0647,0.424945,0.515235,1.2500,"2 melampaui, lebih lambat",,K10 K12
+"Rix(Q17,O,I1,SF1)",Rix,1943.1,1943.1,10.9242,10.9242,1919.6,1967.2,1.3500,"1 melampaui, lebih cepat",variasi kurang terjamin,K13 K14
+"Rix(Q17,O,I2,SF1)",Rix,40280.3,40280.3,15.2978,15.2978,39981.2,40457.1,1.3500,"1 melampaui, lebih cepat",variasi kurang terjamin,K13 K15
+"Rix(Q17,R,I1,SF1)",Rix,1.449714,1.449714,0.5358,0.5358,1.344149,1.543202,1.3500,"1 melampaui, lebih cepat",,K16 K17
+"Rix(Q17,R,I2,SF1)",Rix,1.583220,1.583220,0.6629,0.6629,1.563008,1.678201,1.3500,"1 melampaui, lebih cepat",,K16 K18
+"Rix(Q17,O,I1,SF10)",Rix,128.610195,inf,7.0069,inf,122.220394,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K19 K20
+"Rix(Q17,O,I2,SF10)",Rix,3550.4,inf,11.7938,inf,3488.6,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K19 K21
+"Rix(Q17,R,I1,SF10)",Rix,1.346250,1.346250,0.4289,0.4289,1.007440,2.234758,1.2500,"1 melampaui, lebih cepat",variasi melebihi pita pilot,K22 K23
+"Rix(Q17,R,I2,SF10)",Rix,1.893457,1.893457,0.9210,0.9210,1.820206,2.609971,1.2500,"1 melampaui, lebih cepat",variasi melebihi pita pilot,K22 K24
+"Rix(Q20,O,I1,SF1)",Rix,4244.8,inf,12.0515,inf,4175.7,inf,1.3500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K25 K26
+"Rix(Q20,O,I2,SF1)",Rix,38977.5,inf,15.2504,inf,38258.4,inf,1.3500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K25 K27
+"Rix(Q20,R,I1,SF1)",Rix,1.140128,1.140128,0.1892,0.1892,0.989566,1.207262,1.3500,3 dalam ambang variasi pilot,,K28 K29
+"Rix(Q20,R,I2,SF1)",Rix,1.151976,1.151976,0.2041,0.2041,1.141105,1.214437,1.3500,3 dalam ambang variasi pilot,,K28 K30
+"Rix(Q20,O,I1,SF10)",Rix,8.293854,inf,3.0520,inf,8.070787,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K31 K32
+"Rix(Q20,O,I2,SF10)",Rix,342.395235,inf,8.4195,inf,323.129792,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K31 K33
+"Rix(Q20,R,I1,SF10)",Rix,1.054808,1.054808,0.0770,0.0770,0.883500,1.380326,1.2500,3 dalam ambang variasi pilot,variasi melebihi pita pilot,K34 K35
+"Rix(Q20,R,I2,SF10)",Rix,0.986189,0.986189,-0.0201,-0.0201,0.967075,1.285589,1.2500,3 dalam ambang variasi pilot,variasi melebihi pita pilot,K34 K36
+"Rbase(Q2,O,I1,SF1)",Rbase,1.249658,1.249658,0.3215,0.3215,1.199782,1.656946,1.3500,3 dalam ambang variasi pilot,,K01 K02
+"Rbase(Q2,O,I2,SF1)",Rbase,1.287827,1.287827,0.3649,0.3649,1.258556,1.709368,1.3500,3 dalam ambang variasi pilot,,K01 K03
+"Rbase(Q2,R,I0,SF1)",Rbase,1.004344,1.004344,0.0063,0.0063,0.965852,1.331337,1.3500,3 dalam ambang variasi pilot,,K01 K04
+"Rbase(Q2,R,I1,SF1)",Rbase,1.141179,1.141179,0.1905,0.1905,0.890756,1.535245,1.3500,3 dalam ambang variasi pilot,,K01 K05
+"Rbase(Q2,R,I2,SF1)",Rbase,1.321793,1.321793,0.4025,0.4025,1.289442,1.744052,1.3500,3 dalam ambang variasi pilot,,K01 K06
+"Rbase(Q2,O,I1,SF10)",Rbase,0.466699,0.466699,-1.0994,-1.0994,0.426599,0.480145,1.2500,"2 melampaui, lebih lambat",,K07 K08
+"Rbase(Q2,O,I2,SF10)",Rbase,0.472969,0.472969,-1.0802,-1.0802,0.417440,0.484212,1.2500,"2 melampaui, lebih lambat",,K07 K09
+"Rbase(Q2,R,I0,SF10)",Rbase,0.987031,0.987031,-0.0188,-0.0188,0.876380,1.076210,1.2500,3 dalam ambang variasi pilot,,K07 K10
+"Rbase(Q2,R,I1,SF10)",Rbase,0.354821,0.354821,-1.4948,-1.4948,0.328176,0.363592,1.2500,"2 melampaui, lebih lambat",,K07 K11
+"Rbase(Q2,R,I2,SF10)",Rbase,0.471871,0.471871,-1.0835,-1.0835,0.421023,0.490481,1.2500,"2 melampaui, lebih lambat",,K07 K12
+"Rbase(Q17,O,I1,SF1)",Rbase,1943.1,1943.1,10.9242,10.9242,1919.6,1967.2,1.3500,"1 melampaui, lebih cepat",variasi kurang terjamin,K13 K14
+"Rbase(Q17,O,I2,SF1)",Rbase,40280.3,40280.3,15.2978,15.2978,39981.2,40457.1,1.3500,"1 melampaui, lebih cepat",variasi kurang terjamin,K13 K15
+"Rbase(Q17,R,I0,SF1)",Rbase,537.951312,537.951312,9.0713,9.0713,507.157132,540.758920,1.3500,"1 melampaui, lebih cepat",variasi kurang terjamin,K13 K16
+"Rbase(Q17,R,I1,SF1)",Rbase,779.875475,779.875475,9.6071,9.6071,723.053720,786.766661,1.3500,"1 melampaui, lebih cepat",variasi kurang terjamin,K13 K17
+"Rbase(Q17,R,I2,SF1)",Rbase,851.695460,851.695460,9.7342,9.7342,840.783935,855.592529,1.3500,"1 melampaui, lebih cepat",variasi kurang terjamin,K13 K18
+"Rbase(Q17,O,I1,SF10)",Rbase,128.610195,inf,7.0069,inf,122.220394,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K19 K20
+"Rbase(Q17,O,I2,SF10)",Rbase,3550.4,inf,11.7938,inf,3488.6,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K19 K21
+"Rbase(Q17,R,I0,SF10)",Rbase,57.127558,inf,5.8361,inf,42.198513,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",variasi melebihi pita pilot; melibatkan data tersensor,K19 K22
+"Rbase(Q17,R,I1,SF10)",Rbase,76.907989,inf,6.2651,inf,59.118794,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",variasi melebihi pita pilot; melibatkan data tersensor,K19 K23
+"Rbase(Q17,R,I2,SF10)",Rbase,108.168569,inf,6.7571,inf,106.813690,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K19 K24
+"Rbase(Q20,O,I1,SF1)",Rbase,4244.8,inf,12.0515,inf,4175.7,inf,1.3500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K25 K26
+"Rbase(Q20,O,I2,SF1)",Rbase,38977.5,inf,15.2504,inf,38258.4,inf,1.3500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K25 K27
+"Rbase(Q20,R,I0,SF1)",Rbase,1615.0,inf,10.6574,inf,1538.5,inf,1.3500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K25 K28
+"Rbase(Q20,R,I1,SF1)",Rbase,1841.4,inf,10.8466,inf,1607.6,inf,1.3500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K25 K29
+"Rbase(Q20,R,I2,SF1)",Rbase,1860.5,inf,10.8615,inf,1853.8,inf,1.3500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K25 K30
+"Rbase(Q20,O,I1,SF10)",Rbase,8.293854,inf,3.0520,inf,8.070787,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K31 K32
+"Rbase(Q20,O,I2,SF10)",Rbase,342.395235,inf,8.4195,inf,323.129792,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K31 K33
+"Rbase(Q20,R,I0,SF10)",Rbase,95.941800,inf,6.5841,inf,74.076409,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",variasi melebihi pita pilot; melibatkan data tersensor,K31 K34
+"Rbase(Q20,R,I1,SF10)",Rbase,101.200141,inf,6.6611,inf,86.148971,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K31 K35
+"Rbase(Q20,R,I2,SF10)",Rbase,94.616719,inf,6.5640,inf,94.298281,inf,1.2500,"1 melampaui, lebih cepat (batas bawah)",melibatkan data tersensor,K31 K36
+"Cint(Q2,I1,SF1)",Cint,0.909244,0.909244,-0.1373,-0.1373,0.542856,0.985467,1.8225,3 dalam ambang variasi pilot,,K01 K02 K04 K05
+"Cint(Q2,I2,SF1)",Cint,1.021936,1.021936,0.0313,0.0313,0.761729,1.067219,1.8225,3 dalam ambang variasi pilot,,K01 K03 K04 K06
+"Cint(Q2,I1,SF10)",Cint,0.770267,0.770267,-0.3766,-0.3766,0.689862,0.895318,1.5625,3 dalam ambang variasi pilot,,K07 K08 K10 K11
+"Cint(Q2,I2,SF10)",Cint,1.010788,1.010788,0.0155,0.0155,0.877603,1.234272,1.5625,3 dalam ambang variasi pilot,,K07 K09 K10 K12
+"Cint(Q17,I1,SF1)",Cint,0.000746,0.000746,-10.3884,-10.3884,0.000683,0.000804,1.8225,"2 melampaui, lebih lambat",variasi kurang terjamin,K13 K14 K16 K17
+"Cint(Q17,I2,SF1)",Cint,0.000039,0.000039,-14.6349,-14.6349,0.000039,0.000042,1.8225,"2 melampaui, lebih lambat",variasi kurang terjamin,K13 K15 K16 K18
+"Cint(Q17,I1,SF10)",Cint,0.000000,0.010468,-inf,-6.5779,0.000000,0.018285,1.5625,"2 melampaui, lebih lambat (batas atas)",variasi melebihi pita pilot; melibatkan data tersensor,K19 K20 K22 K23
+"Cint(Q17,I2,SF10)",Cint,0.000000,0.000533,-inf,-10.8727,0.000000,0.000748,1.5625,"2 melampaui, lebih lambat (batas atas)",variasi melebihi pita pilot; melibatkan data tersensor,K19 K21 K22 K24
+"Cint(Q20,I1,SF1)",Cint,0.000000,0.000269,-inf,-11.8623,0.000000,0.000289,1.8225,"2 melampaui, lebih lambat (batas atas)",melibatkan data tersensor,K25 K26 K28 K29
+"Cint(Q20,I2,SF1)",Cint,0.000000,0.000030,-inf,-15.0462,0.000000,0.000032,1.8225,"2 melampaui, lebih lambat (batas atas)",melibatkan data tersensor,K25 K27 K28 K30
+"Cint(Q20,I1,SF10)",Cint,0.000000,0.127179,-inf,-2.9751,0.000000,0.171027,1.5625,"2 melampaui, lebih lambat (batas atas)",variasi melebihi pita pilot; melibatkan data tersensor,K31 K32 K34 K35
+"Cint(Q20,I2,SF10)",Cint,0.000000,0.002880,-inf,-8.4396,0.000000,0.003979,1.5625,"2 melampaui, lebih lambat (batas atas)",variasi melebihi pita pilot; melibatkan data tersensor,K31 K33 K34 K36
+"Csf-rw(Q2,I0)",Csf,0.982763,0.982763,-0.0251,-0.0251,0.658270,1.114260,1.6875,3 dalam ambang variasi pilot,,K01 K04 K07 K10
+"Csf-rw(Q2,I1)",Csf,0.832549,0.832549,-0.2644,-0.2644,0.780021,1.085667,1.6875,3 dalam ambang variasi pilot,,K02 K05 K08 K11
+"Csf-rw(Q2,I2)",Csf,0.972042,0.972042,-0.0409,-0.0409,0.916285,1.066632,1.6875,3 dalam ambang variasi pilot,,K03 K06 K09 K12
+"Csf-ix(Q2,O,I1)",Csf,0.373462,0.373462,-1.4210,-1.4210,0.257461,0.400193,1.6875,"2 melampaui, lebih lambat",,K01 K02 K07 K08
+"Csf-ix(Q2,O,I2)",Csf,0.367261,0.367261,-1.4451,-1.4451,0.244207,0.384736,1.6875,"2 melampaui, lebih lambat",,K01 K03 K07 K09
+"Csf-ix(Q2,R,I1)",Csf,0.316379,0.316379,-1.6603,-1.6603,0.280149,0.424624,1.6875,"2 melampaui, lebih lambat",,K04 K05 K10 K11
+"Csf-ix(Q2,R,I2)",Csf,0.363254,0.363254,-1.4609,-1.4609,0.316379,0.395703,1.6875,"2 melampaui, lebih lambat",,K04 K06 K10 K12
+"Csf-int(Q2,I1)",Csf,0.847152,0.847152,-0.2393,-0.2393,0.700035,1.649272,2.8477,3 dalam ambang variasi pilot,,K01 K02 K04 K05 K07 K08 K10 K11
+"Csf-int(Q2,I2)",Csf,0.989091,0.989091,-0.0158,-0.0158,0.822326,1.620355,2.8477,3 dalam ambang variasi pilot,,K01 K03 K04 K06 K07 K09 K10 K12
+"Csf-rw(Q17,I0)",Csf,0.106195,inf,-3.2352,inf,0.078036,inf,1.6875,4 tak dapat ditentukan,variasi melebihi pita pilot; variasi kurang terjamin; melibatkan data tersensor,K13 K16 K19 K22
+"Csf-rw(Q17,I1)",Csf,1.489949,1.489949,0.5753,0.5753,1.121119,2.088237,1.6875,3 dalam ambang variasi pilot,variasi melebihi pita pilot,K14 K17 K20 K23
+"Csf-rw(Q17,I2)",Csf,1.440887,1.440887,0.5270,0.5270,1.405832,1.511151,1.6875,3 dalam ambang variasi pilot,,K15 K18 K21 K24
+"Csf-ix(Q17,O,I1)",Csf,0.066187,inf,-3.9173,inf,0.062129,inf,1.6875,4 tak dapat ditentukan,variasi kurang terjamin; melibatkan data tersensor,K13 K14 K19 K20
+"Csf-ix(Q17,O,I2)",Csf,0.088143,inf,-3.5040,inf,0.086230,inf,1.6875,4 tak dapat ditentukan,variasi kurang terjamin; melibatkan data tersensor,K13 K15 K19 K21
+"Csf-ix(Q17,R,I1)",Csf,0.928632,0.928632,-0.1068,-0.1068,0.652824,1.662582,1.6875,3 dalam ambang variasi pilot,variasi melebihi pita pilot,K16 K17 K22 K23
+"Csf-ix(Q17,R,I2)",Csf,1.195953,1.195953,0.2582,0.2582,1.084618,1.669839,1.6875,3 dalam ambang variasi pilot,variasi melebihi pita pilot,K16 K18 K22 K24
+"Csf-int(Q17,I1)",Csf,0.000000,14.030360,-inf,3.8105,0.000000,26.760008,2.8477,4 tak dapat ditentukan,variasi melebihi pita pilot; variasi kurang terjamin; melibatkan data tersensor,K13 K14 K16 K17 K19 K20 K22 K23
+"Csf-int(Q17,I2)",Csf,0.000000,13.568354,-inf,3.7622,0.000000,19.364863,2.8477,4 tak dapat ditentukan,variasi melebihi pita pilot; variasi kurang terjamin; melibatkan data tersensor,K13 K15 K16 K18 K19 K21 K22 K24
+"Csf-rw(Q20,I0)",Csf,0.000000,inf,-inf,inf,0.000000,inf,1.6875,4 tak dapat ditentukan,variasi melebihi pita pilot; melibatkan data tersensor,K25 K28 K31 K34
+"Csf-rw(Q20,I1)",Csf,28.128482,28.128482,4.8140,4.8140,23.178865,33.573068,1.6875,"1 melampaui, lebih cepat",,K26 K29 K32 K35
+"Csf-rw(Q20,I2)",Csf,5.789302,5.789302,2.5334,2.5334,5.480222,6.235992,1.6875,"1 melampaui, lebih cepat",,K27 K30 K33 K36
+"Csf-ix(Q20,O,I1)",Csf,0.000000,inf,-inf,inf,0.000000,inf,1.6875,4 tak dapat ditentukan,melibatkan data tersensor,K25 K26 K31 K32
+"Csf-ix(Q20,O,I2)",Csf,0.000000,inf,-inf,inf,0.000000,inf,1.6875,4 tak dapat ditentukan,melibatkan data tersensor,K25 K27 K31 K33
+"Csf-ix(Q20,R,I1)",Csf,0.925166,0.925166,-0.1122,-0.1122,0.731821,1.394879,1.6875,3 dalam ambang variasi pilot,variasi melebihi pita pilot,K28 K29 K34 K35
+"Csf-ix(Q20,R,I2)",Csf,0.856085,0.856085,-0.2242,-0.2242,0.796315,1.126617,1.6875,3 dalam ambang variasi pilot,variasi melebihi pita pilot,K28 K30 K34 K36
+"Csf-int(Q20,I1)",Csf,0.000000,inf,-inf,inf,0.000000,inf,2.8477,4 tak dapat ditentukan,variasi melebihi pita pilot; melibatkan data tersensor,K25 K26 K28 K29 K31 K32 K34 K35
+"Csf-int(Q20,I2)",Csf,0.000000,inf,-inf,inf,0.000000,inf,2.8477,4 tak dapat ditentukan,variasi melebihi pita pilot; melibatkan data tersensor,K25 K27 K28 K30 K31 K33 K34 K36

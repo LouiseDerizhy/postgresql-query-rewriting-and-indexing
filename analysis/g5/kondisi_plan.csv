@@ -1,0 +1,37 @@
+K,query,bentuk,skala,level,status,plan_dengan_ANALYZE,simpul,subplan,join,akses,indeks,gather_workers,salah_estimasi_maks,plan_sig,plan_waktu_sama,planning_ms_median,planning_ms_min,planning_ms_max,shared_hit_median,shared_read_median,temp_read_median,temp_written_median
+K01,Q2,O,SF1,I0,selesai,True,24,1,Hash Join:4;Nested Loop:3,Index Scan:3;Seq Scan:6,pk_nation pk_partsupp pk_supplier,2,460.0,521371ec,True,3.154,3.087,3.699,52297,0,0,0
+K02,Q2,O,SF1,I1,selesai,True,22,1,Hash Join:2;Nested Loop:5,Index Scan:4;Seq Scan:5,ix1_partsupp_suppkey pk_nation pk_partsupp pk_supplier,2,460.0,295d864e,True,3.678,3.639,3.698,199599,0,0,0
+K03,Q2,O,SF1,I2,selesai,True,21,1,Hash Join:2;Nested Loop:5,Index Only Scan:2;Index Scan:3;Seq Scan:4,ix1_partsupp_suppkey ix2_part_size ix2_partsupp_cover pk_nation pk_supplier,0,460.0,85fa34a6,True,4.034,3.989,4.063,194180,0,0,0
+K04,Q2,R,SF1,I0,selesai,True,25,0,Hash Join:4;Nested Loop:4,Index Scan:2;Seq Scan:7,pk_partsupp pk_supplier,2,460.0,4b7fa07f,True,4.052,4.022,4.056,26179,0,0,0
+K05,Q2,R,SF1,I1,selesai,True,25,0,Hash Join:2;Nested Loop:6,Bitmap Heap Scan:1;Bitmap Index Scan:1;Index Scan:3;Seq Scan:5,ix1_partsupp_suppkey ix1_supplier_nationkey pk_partsupp pk_supplier,2,460.0,272e397d,True,4.956,4.915,5.102,173299,0,0,0
+K06,Q2,R,SF1,I2,selesai,True,24,0,Hash Join:2;Nested Loop:6,Bitmap Heap Scan:1;Bitmap Index Scan:1;Index Only Scan:2;Index Scan:2;Seq Scan:4,ix1_partsupp_suppkey ix1_supplier_nationkey ix2_part_size ix2_partsupp_cover pk_supplier,0,460.0,6e5fe944,True,5.189,5.141,5.372,168702,0,0,0
+K07,Q2,O,SF10,I0,selesai,True,25,1,Hash Join:3;Merge Join:1;Nested Loop:3,Index Scan:4;Seq Scan:5,pk_nation pk_part pk_partsupp pk_supplier,2,4667.0,552b1e7b,True,3.405,3.342,3.753,219959,169434,36623,36628
+K08,Q2,O,SF10,I1,selesai,True,23,1,Hash Join:1;Merge Join:1;Nested Loop:5,Index Scan:5;Seq Scan:4,ix1_partsupp_suppkey pk_nation pk_part pk_partsupp pk_supplier,2,4667.0,5d79382e,True,6.046,5.977,6.169,1341874,534523,36622,36627
+K09,Q2,O,SF10,I2,selesai,True,23,1,Hash Join:1;Merge Join:1;Nested Loop:5,Index Only Scan:1;Index Scan:4;Seq Scan:4,ix1_partsupp_suppkey ix2_partsupp_cover pk_nation pk_part pk_supplier,2,4667.0,4759676e,True,6.513,6.447,6.834,1336841,533245,36622,36627
+K10,Q2,R,SF10,I0,selesai,True,25,0,Hash Join:4;Nested Loop:4,Index Scan:3;Seq Scan:6,pk_nation pk_partsupp pk_supplier,2,1556.0,1a11e8d8,True,4.439,4.408,4.956,395004,222136,3027,6370
+K11,Q2,R,SF10,I1,selesai,True,24,0,Hash Join:1;Nested Loop:7,Bitmap Heap Scan:1;Bitmap Index Scan:1;Index Scan:5;Seq Scan:3,ix1_partsupp_suppkey ix1_supplier_nationkey pk_nation pk_partsupp pk_supplier,2,1556.0,c0b3c932,True,7.29,7.243,10.551,4594001,506434,2424,4623
+K12,Q2,R,SF10,I2,selesai,True,24,0,Hash Join:1;Nested Loop:7,Bitmap Heap Scan:1;Bitmap Index Scan:1;Index Only Scan:2;Index Scan:3;Seq Scan:3,ix1_partsupp_suppkey ix1_supplier_nationkey ix2_part_size ix2_partsupp_cover pk_nation pk_supplier,0,4668.0,b2adebb9,True,7.959,7.837,8.14,1207318,497101,808,1541
+K13,Q17,O,SF1,I0,selesai,True,8,1,Hash Join:1,Seq Scan:3,-,2,3.34,775abc76,True,1.362,1.322,1.472,11720764,678976904,0,0
+K14,Q17,O,SF1,I1,selesai,True,9,1,Hash Join:1,Bitmap Heap Scan:1;Bitmap Index Scan:1;Seq Scan:2,ix1_lineitem_partkey,2,3.41,9b6cc734,True,1.639,1.627,3.829,264893,57973,0,0
+K15,Q17,O,SF1,I2,selesai,True,6,1,Nested Loop:1,Index Only Scan:3,ix2_lineitem_ps_cover ix2_part_brand_container,0,3.47,d94723d3,True,1.964,1.931,1.991,161140,0,0,0
+K16,Q17,R,SF1,I0,selesai,True,11,0,Hash Join:2,Seq Scan:3,-,2,4.03,b14e3b55,True,1.415,1.393,1.442,397933,59927,0,0
+K17,Q17,R,SF1,I1,selesai,True,9,0,Hash Join:1;Nested Loop:1,Index Scan:1;Seq Scan:2,ix1_lineitem_partkey,2,3.47,627fe1de,True,1.712,1.688,1.722,68883,55381,0,0
+K18,Q17,R,SF1,I2,selesai,True,8,0,Hash Join:1;Nested Loop:1,Index Only Scan:2;Seq Scan:1,ix2_lineitem_ps_cover ix2_part_brand_container,0,3.47,1ded4b06,True,2.034,2.032,2.052,9131,109401,0,0
+K19,Q17,O,SF10,I0,tersensor,False,8,1,Hash Join:1,Seq Scan:3,-,2,,775abc76,,,,,,,,
+K20,Q17,O,SF10,I1,selesai,True,8,1,Hash Join:1,Index Scan:1;Seq Scan:2,ix1_lineitem_partkey,2,3.51,2b833fff,True,2.071,2.066,2.105,2155327,1108229,0,0
+K21,Q17,O,SF10,I2,selesai,True,6,1,Nested Loop:1,Index Only Scan:3,ix2_lineitem_ps_cover ix2_part_brand_container,0,3.7,d94723d3,True,2.603,2.59,2.631,2173334,0,0,0
+K22,Q17,R,SF10,I0,selesai,True,13,0,Hash Join:2,Seq Scan:3,-,2,3.3,5b6bae0f,True,1.714,1.7,1.758,74574,2234264,232738,383288
+K23,Q17,R,SF10,I1,selesai,True,12,0,Merge Join:1;Nested Loop:1,Index Scan:2;Seq Scan:1,ix1_lineitem_partkey pk_part,2,3.4,208fb084,True,2.114,2.063,2.132,178285,1071535,228231,378904
+K24,Q17,R,SF10,I2,selesai,True,8,0,Hash Join:1;Nested Loop:1,Index Only Scan:3,ix2_lineitem_ps_cover ix2_part_brand_container,0,3.7,b48b5321,True,3.965,3.873,4.102,58336245,351173,0,0
+K25,Q20,O,SF1,I0,tersensor,False,11,1,Nested Loop:3,Index Scan:1;Seq Scan:4,pk_partsupp,0,,8d4b96a3,,,,,,,,
+K26,Q20,O,SF1,I1,selesai,True,15,1,Hash Join:1;Nested Loop:2,Bitmap Heap Scan:2;Bitmap Index Scan:3;Index Scan:1;Seq Scan:2,ix1_lineitem_partkey ix1_lineitem_suppkey ix1_supplier_nationkey pk_partsupp,0,2.74,2df4a736,True,2.78,2.769,2.792,131764,0,0,0
+K27,Q20,O,SF1,I2,selesai,True,12,1,Hash Join:1;Nested Loop:2,Bitmap Heap Scan:1;Bitmap Index Scan:1;Index Only Scan:2;Seq Scan:2,ix1_supplier_nationkey ix2_lineitem_ps_cover ix2_partsupp_cover,0,2.74,d92c42c8,True,3.194,3.167,3.212,43462,0,0,0
+K28,Q20,R,SF1,I0,selesai,True,15,0,Hash Join:1;Nested Loop:3,Index Scan:3;Seq Scan:2,pk_nation pk_partsupp pk_supplier,2,5833.0,2d3ff3c8,True,2.517,2.496,2.55,152352,10575,997,2112
+K29,Q20,R,SF1,I1,selesai,True,17,0,Hash Join:2;Nested Loop:2,Bitmap Heap Scan:1;Bitmap Index Scan:1;Index Scan:1;Seq Scan:3,ix1_supplier_nationkey pk_partsupp,2,5833.0,1124a45b,True,2.978,2.962,3.003,29433,111705,993,1730
+K30,Q20,R,SF1,I2,selesai,True,17,0,Hash Join:2;Nested Loop:2,Bitmap Heap Scan:1;Bitmap Index Scan:1;Index Only Scan:1;Seq Scan:3,ix1_supplier_nationkey ix2_partsupp_cover,2,5833.0,62e588b3,True,3.363,3.348,3.473,23352,111993,993,1730
+K31,Q20,O,SF10,I0,tersensor,False,12,1,Hash Join:1;Nested Loop:2,Index Scan:2;Seq Scan:3,pk_part pk_partsupp,1,,10561bc3,,,,,,,,
+K32,Q20,O,SF10,I1,selesai,True,15,1,Hash Join:1;Nested Loop:2,Bitmap Heap Scan:1;Bitmap Index Scan:2;Index Scan:2;Seq Scan:2,ix1_lineitem_partkey ix1_lineitem_suppkey ix1_partsupp_suppkey pk_part,1,1.71,30e6e40d,True,7.525,5.608,8.706,2427669,2201488,0,0
+K33,Q20,O,SF10,I2,selesai,True,12,1,Hash Join:1;Nested Loop:2,Index Only Scan:1;Index Scan:2;Seq Scan:2,ix1_partsupp_suppkey ix2_lineitem_ps_cover pk_part,1,1.68,619ebcd3,True,6.073,5.974,6.093,1689743,509414,0,0
+K34,Q20,R,SF10,I0,selesai,True,18,0,Hash Join:2;Nested Loop:2,Index Scan:1;Seq Scan:4,pk_partsupp,2,58655.0,28e91eee,True,2.985,2.943,3.379,280402,1132158,33715,66049
+K35,Q20,R,SF10,I1,selesai,True,18,0,Hash Join:2;Nested Loop:2,Index Scan:1;Seq Scan:4,pk_partsupp,2,58655.0,28e91eee,True,3.467,3.418,3.499,246588,1165972,33718,66053
+K36,Q20,R,SF10,I2,selesai,True,19,0,Hash Join:1;Merge Join:1;Nested Loop:2,Index Only Scan:1;Index Scan:1;Seq Scan:3,ix2_lineitem_ps_cover pk_partsupp,2,58655.0,86b2ffbb,True,6.322,6.197,7.327,27407573,428512,0,0
