@@ -751,3 +751,95 @@ Sumber: keterangan pengguna (tidak diverifikasi di luar log, kecuali yang tertul
 Keputusan (pengguna, 2026-12-17): data tidak dibuang dan blok tidak diulang, karena tidak ada kriteria gagal teknis (Subbab 3.6.4: galat DBMS selain timeout, throttling pada interval eksekusi, atau pelanggaran kontrol lingkungan yang terbukti) yang terpenuhi, dan agar keputusan tidak bergantung pada hasil. Keterangan pengguna: aturan keputusan ditetapkan sebelum pemeriksaan berkas. Dampak pada analisis: hasil cek ulang SF10 I0 dilaporkan apa adanya dengan keterbatasan ini (Precheck tidak ada; insiden tidur sesaat pada warm-up K22); penjelasan di Bab IV bila dipakai.
 Penyimpangan protokol: ada (prosedur): Precheck tidak dijalankan pada blok SF10 cek ulang I0; jeda runner 5 jam 19 menit; tidur singkat yang diduga. Tidak ada perubahan pada runner, SQL, indeks, atau konfigurasi server.
 Langkah berikutnya: jam entri ⚠ diisi pengguna; USULAN: tinjau apakah penutupan G4 dan tag Git G4 dilakukan sebelum G5 (menunggu persetujuan).
+
+## 2026-12-17 ⚠HH:MM | G4 | penutupan G4 | menunggu tag
+Versi: runner.py SHA-256 9D60426F0390A4F0A6F7E98AB608D8C5A5350B400CBB4624A8D0759716D20A17 (sha256sum pada script\runner.py; tidak berubah sejak G3); HEAD git a75ae06 ("G4: data mentah SF10 I2 dan cek ulang I0, serta RUN_LOG"). Jam entri ⚠ diisi pengguna. Tag Git G4: ⚠ belum dibuat; entri ini hanya merekap, tidak membuat tag.
+Perubahan: tidak ada pada runner, SQL, indeks, konfigurasi server, atau data mentah. Berkas terdampak: protocol\RUN_LOG.md (entri ini); commit: belum di-commit. logs\G4_MANIFEST_SHA256.csv ada di working tree dan belum di-commit (⚠ tidak dibuat oleh Claude Code pada sesi ini; hanya dibaca dan dihitung ulang).
+Perintah: Claude Code membaca logs\g4_*\main_*_conditions.jsonl, main_*_runs.jsonl, main_*_MANIFEST_SHA256.csv dan logs\G4_MANIFEST_SHA256.csv, serta menghitung ulang SHA-256 dengan python (hashlib); perintah tercatat di logs/commands.log.
+(1) Daftar 36 kondisi (nilai dari main_*_conditions.jsonl pada enam blok utama: g4_SF1_I0, g4_SF1_I1, g4_SF1_I2, g4_SF10_I0, g4_SF10_I1, g4_SF10_I2; folder *_ulang tidak dipakai; median dalam ms; rho dalam 4 desimal):
+| K | query-bentuk | skala | level | status | median | rho | n | blok |
+|---|---|---|---|---|---:|---:|---:|---|
+| K01 | Q2-O | SF1 | I0 | selesai | 370,656 | 0,3375 | 5 | g4_SF1_I0 |
+| K02 | Q2-O | SF1 | I1 | selesai | 296,606 | 0,0271 | 5 | g4_SF1_I1 |
+| K03 | Q2-O | SF1 | I2 | selesai | 287,815 | 0,0102 | 5 | g4_SF1_I2 |
+| K04 | Q2-R | SF1 | I0 | selesai | 369,053 | 0,0252 | 5 | g4_SF1_I0 |
+| K05 | Q2-R | SF1 | I1 | selesai | 324,801 | 0,2762 | 5 | g4_SF1_I1 |
+| K06 | Q2-R | SF1 | I2 | selesai | 280,419 | 0,0061 | 5 | g4_SF1_I2 |
+| K07 | Q2-O | SF10 | I0 | selesai | 5159,248 | 0,0811 | 5 | g4_SF10_I0 |
+| K08 | Q2-O | SF10 | I1 | selesai | 11054,762 | 0,0359 | 5 | g4_SF10_I1 |
+| K09 | Q2-O | SF10 | I2 | selesai | 10908,225 | 0,0677 | 5 | g4_SF10_I2 |
+| K10 | Q2-R | SF10 | I0 | selesai | 5227,036 | 0,1223 | 5 | g4_SF10_I0 |
+| K11 | Q2-R | SF10 | I1 | selesai | 14540,425 | 0,0199 | 5 | g4_SF10_I1 |
+| K12 | Q2-R | SF10 | I2 | selesai | 10933,601 | 0,0712 | 5 | g4_SF10_I2 |
+| K13 | Q17-O | SF1 | I0 | selesai | 3482429,431 | 0,0052 | 3 | g4_SF1_I0 |
+| K14 | Q17-O | SF1 | I1 | selesai | 1792,18 | 0,0192 | 5 | g4_SF1_I1 |
+| K15 | Q17-O | SF1 | I2 | selesai | 86,455 | 0,0066 | 5 | g4_SF1_I2 |
+| K16 | Q17-R | SF1 | I0 | selesai | 6473,503 | 0,0604 | 5 | g4_SF1_I0 |
+| K17 | Q17-R | SF1 | I1 | selesai | 4465,366 | 0,0818 | 5 | g4_SF1_I1 |
+| K18 | Q17-R | SF1 | I2 | selesai | 4088,82 | 0,0122 | 5 | g4_SF1_I2 |
+| K19 | Q17-O | SF10 | I0 | tersensor | T ≥ 3600000 (batas) | – | – | g4_SF10_I0 |
+| K20 | Q17-O | SF10 | I1 | selesai | 27991,56 | 0,0579 | 5 | g4_SF10_I1 |
+| K21 | Q17-O | SF10 | I2 | selesai | 1013,966 | 0,0230 | 5 | g4_SF10_I2 |
+| K22 | Q17-R | SF10 | I0 | selesai | 63016,872 | 0,3803 | 5 | g4_SF10_I0 |
+| K23 | Q17-R | SF10 | I1 | selesai | 46809,181 | 0,4854 | 5 | g4_SF10_I1 |
+| K24 | Q17-R | SF10 | I2 | selesai | 33281,387 | 0,0306 | 5 | g4_SF10_I2 |
+| K25 | Q20-O | SF1 | I0 | tersensor | T ≥ 3600000 (batas) | – | – | g4_SF1_I0 |
+| K26 | Q20-O | SF1 | I1 | selesai | 848,092 | 0,0201 | 5 | g4_SF1_I1 |
+| K27 | Q20-O | SF1 | I2 | selesai | 92,361 | 0,0251 | 5 | g4_SF1_I2 |
+| K28 | Q20-R | SF1 | I0 | selesai | 2229,041 | 0,0556 | 5 | g4_SF1_I0 |
+| K29 | Q20-R | SF1 | I1 | selesai | 1955,08 | 0,1541 | 5 | g4_SF1_I1 |
+| K30 | Q20-R | SF1 | I2 | selesai | 1934,972 | 0,0079 | 5 | g4_SF1_I2 |
+| K31 | Q20-O | SF10 | I0 | tersensor | T ≥ 3600000 (batas) | – | – | g4_SF10_I0 |
+| K32 | Q20-O | SF10 | I1 | selesai | 434056,35 | 0,0350 | 5 | g4_SF10_I1 |
+| K33 | Q20-O | SF10 | I2 | selesai | 10514,165 | 0,0878 | 5 | g4_SF10_I2 |
+| K34 | Q20-R | SF10 | I0 | selesai | 37522,748 | 0,3112 | 5 | g4_SF10_I0 |
+| K35 | Q20-R | SF10 | I1 | selesai | 35573,073 | 0,1850 | 5 | g4_SF10_I1 |
+| K36 | Q20-R | SF10 | I2 | selesai | 38048,244 | 0,0098 | 5 | g4_SF10_I2 |
+
+Pemeriksaan: 36 K berbeda muncul tepat sekali di enam blok utama (K01 sampai K36, tanpa duplikat dan tanpa yang hilang); kode K cocok dengan rumus K = 12(q-1) + 6(s-1) + 3(f-1) + j untuk seluruh 36 baris. Ringkasan status: selesai 33; tidak_stasioner 0; tersensor 3 (K25 SF1 Q20-O I0; K31 SF10 Q20-O I0; K19 SF10 Q17-O I0; seluruhnya T ≥ 3600000 ms pada warm-up pertama); gagal_teknis 0 (nilai status pada conditions.jsonl hanya "selesai" dan "tersensor"; seluruh catatan runs.jsonl pada enam blok berattempt 1, tanpa percobaan ulang). Catatan runs.jsonl: SF1 I0 46 (45 ok, 1 timeout), SF1 I1 58, SF1 I2 56, SF10 I0 43 (41 ok, 2 timeout), SF10 I1 61, SF10 I2 58; seluruh timeout adalah warm-up pertama kondisi tersensor. Kondisi n = 3: K13 (SF1 Q17-O I0; warm-up pertama 3501218,044 ms > 10 menit, kestabilan tidak dinilai; stationary null; penanda "variasi kurang terjamin (n = 3)"). Kondisi dengan rho > delta skala: SF1 (delta_SF1 = 0,35): tidak ada (rho tertinggi K01 0,3375); SF10 (delta_SF10 = 0,25): K34 0,3112, K22 0,3803, K23 0,4854 (penanda "variasi melebihi pita pilot").
+(2) Hasil cek ulang I0 (rasio = median ulang / median awal, dihitung ulang dari logs\g4_SF1_I0\ dan logs\g4_SF1_I0_ulang\, logs\g4_SF10_I0\ dan logs\g4_SF10_I0_ulang\; ms):
+SF1 (pita [1/1,35; 1,35] = [0,7407; 1,35]):
+| K | query-bentuk | median awal | median ulang | rasio T_ulang/T_awal | status ulang |
+|---|---|---:|---:|---:|---|
+| K04 | Q2-R | 369,053 | 369,758 | 1,0019 | selesai |
+| K13 | Q17-O | 3482429,431 | tersensor (T ≥ 3600000) | tak dapat ditentukan; batas bawah 1,0338 | tersensor |
+| K01 | Q2-O | 370,656 | 368,268 | 0,9936 | selesai |
+| K16 | Q17-R | 6473,503 | 5725,114 | 0,8844 | selesai |
+| K28 | Q20-R | 2229,041 | 2317,628 | 1,0397 | selesai |
+
+SF10 (pita [1/1,25; 1,25] = [0,8; 1,25]):
+| K | query-bentuk | median awal | median ulang | rasio T_ulang/T_awal | status ulang |
+|---|---|---:|---:|---:|---|
+| K07 | Q2-O | 5159,248 | 4910,748 | 0,9518 | selesai |
+| K34 | Q20-R | 37522,748 | 36360,455 | 0,9690 | selesai |
+| K22 | Q17-R | 63016,872 | 58088,707 | 0,9218 | selesai |
+| K10 | Q2-R | 5227,036 | 4585,511 | 0,8773 | selesai |
+
+Keempat rasio SF1 yang dapat dihitung dan keempat rasio SF10 berada di dalam pita masing-masing; tidak ada catatan "pergeseran kondisi" pada kedua skala. K13 SF1 tidak dapat ditentukan (batas bawah τ/T_awal = 3600000 / 3482429,431 = 1,0338 ≤ 1 + delta_SF1 = 1,35) sesuai klarifikasi aturan 3.7.4 (entri 2026-12-15 ⚠HH:MM, klarifikasi aturan analisis 3.7.4). K25 SF1, serta K31 dan K19 SF10, tersensor pada pengukuran awal dan tidak dicek ulang. Pengamatan (tanpa penyebab): keempat rasio SF10 < 1.
+(3) Penyimpangan dan kejadian yang tercatat (rujukan entri RUN_LOG yang ada):
+- Percobaan runner SF1 I1 di PowerShell non-administrator: dibatalkan pengguna, tanpa data (entri 2026-12-15 18:39:41, G4 SF1 I1 blok utama; jam percobaan ⚠ tidak tercatat). Kejadian, bukan penyimpangan protokol.
+- Aturan analisis 3.7.4 untuk kondisi tersensor pada cek ulang: klarifikasi ditetapkan pengguna pada 2026-12-15, sebelum blok SF10 (entri klarifikasi aturan analisis 3.7.4). Naskah dan PROTOKOL.md belum memuatnya ⚠.
+- Insiden SF10 cek ulang I0 (entri 2026-12-17 ⚠HH:MM, insiden SF10 cek ulang I0): tidur sekitar 16 detik menurut keterangan pengguna (selisih Kernel-Power 42 pada 22:55:27 dan Power-Troubleshooter 1 pada 22:55:43 yang dicatat entri itu; celah HWiNFO terukur 29,4 detik, 22:55:14,751 sampai 22:55:44,102), hanya beririsan dengan K22 wup2 (warm-up); jeda runner 5 jam 19 menit 27,017 detik antara K22 plan dan K10 run0; Precheck blok SF10 cek ulang I0 tidak dijalankan (penyimpangan prosedur). Data tidak dibuang dan blok tidak diulang (keputusan pengguna).
+- Restart layanan awal blok: diverifikasi pengguna untuk SF1 I0 (entri SF1 I0); untuk blok lain ⚠ tidak ada bukti restart pada berkas selain nilai pg_postmaster_start_time pada precheck blok berikutnya.
+Belum terselesaikan ⚠:
+- Penyebab jeda runner 5 jam 19 menit belum terbukti (dugaan: runner tertahan oleh jendela PowerShell dalam mode seleksi).
+- Selisih ruang disk bebas 98,2 GiB (G0) menjadi 80,6 GiB (entri 2026-12-13 00:01, penguncian G3, butir (d) dan (8)); penyebab ⚠ belum diverifikasi.
+- Apakah restart layanan 2026-12-12 22:27:13 dilakukan manual: ⚠ tidak diketahui (entri 2026-12-13 01:24, pemeriksaan log PostgreSQL; log server hanya menunjukkan penghentian bersih).
+- Jumlah dan jam blok yang dibatalkan belum direkap lengkap ⚠. Yang tercatat pada RUN_LOG: pilot v2 SF1 I2 percobaan pertama 2026-12-10 20:44:34 (DIBATALKAN, Defender aktif dan OneDrive berjalan; hasil tidak dipakai) dan percobaan runner SF1 I1 G4 non-administrator (jam ⚠ tidak tercatat). Pengulangan lain pada fase pilot (mis. pilot SF1 I0 2026-12-02 dengan Turbo aktif) dicatat sebagai pengulangan, bukan pembatalan, pada entri masing-masing.
+- Lain-lain yang masih ⚠ dari entri sebelumnya: naskah belum diperbarui (klarifikasi 3.7.4, Lampiran E, 3.8, Tabel 3.24, butir terbuka §15 PROTOKOL.md); SHA-256 notes\tesis.md berbeda dari kepala PROTOKOL.md (entri cek ulang SF1 I0).
+(4) Verifikasi manifest (SHA-256 dihitung ulang oleh Claude Code dari berkas pada saat entri ini ditulis):
+| blok | berkas di manifest blok | cocok | tidak cocok atau hilang |
+|---|---:|---:|---:|
+| g4_SF1_I0 | 48 | 48 | 0 |
+| g4_SF1_I1 | 60 | 60 | 0 |
+| g4_SF1_I2 | 58 | 58 | 0 |
+| g4_SF1_I0_ulang | 41 | 41 | 0 |
+| g4_SF10_I0 | 45 | 45 | 0 |
+| g4_SF10_I1 | 63 | 63 | 0 |
+| g4_SF10_I2 | 60 | 60 | 0 |
+| g4_SF10_I0_ulang | 45 | 45 | 0 |
+
+Total manifest blok: 420 berkas, seluruhnya cocok.
+logs\G4_MANIFEST_SHA256.csv: kolom path, sha256, bytes; 54 baris data (55 baris termasuk header); dihitung ulang: 54 cocok (SHA-256 dan ukuran), 0 tidak cocok atau hilang. Sebaran per folder: precheck 7, order 6, runner.py 1, g4_SF1_I0 4, g4_SF1_I1 6, g4_SF1_I2 6, g4_SF1_I0_ulang 4, g4_SF10_I0 4, g4_SF10_I1 6, g4_SF10_I2 6, g4_SF10_I0_ulang 4. Tujuh precheck tercantum (g4_SF10_I0_ulang tidak ada, sesuai insiden). Seluruh berkas non-raw pada logs\g4_* tercantum di manifest ini; berkas raw\ tercakup melalui manifest blok; folder tmp\ (berkas sementara runner) tidak tercantum di manifest blok maupun G4_MANIFEST ⚠. SHA-256 logs\G4_MANIFEST_SHA256.csv sendiri: 93A28F51D0A67EC30EFC29BDBF243691175C54B41C83A7052ED85600C815264A.
+Penyimpangan protokol: ada pada prosedur sesi SF10 cek ulang I0 (Precheck tidak dijalankan, jeda runner, tidur singkat; entri insiden); tidak ada pada nilai terkunci G2/G3.
+Langkah berikutnya: pengguna memutuskan (1) commit logs\G4_MANIFEST_SHA256.csv bersama entri ini dan (2) tag Git G4 (USULAN, menunggu persetujuan; tidak dibuat oleh Claude Code); sesudahnya G5 analisis.
