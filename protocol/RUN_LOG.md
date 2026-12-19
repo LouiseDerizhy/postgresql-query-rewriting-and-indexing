@@ -896,3 +896,11 @@ Hasil (Get-FileHash 2026-12-19; git diff):
 - Keluaran v2 (plan_biaya.csv 079CC2CD…, plan_node.csv 328D4D75…) tidak dipakai; dapat dipulihkan dari commit 9ac40b7.
 Penyimpangan protokol: tidak ada (analisis G5 turunan; tidak mengubah data mentah, runner, indeks, R, server, atau nilai terkunci).
 Langkah berikutnya: commit script\g5_cost.py, plan_biaya.csv, plan_node.csv, dan entri ini (keputusan pengguna).
+
+## 2026-12-19 20:35 | G4 | verifikasi pascaeksekusi restart awal blok SF10 I2 dan SF10 cek ulang I0 | SELESAI
+Versi: HEAD git c58909f; runner.py tidak disentuh.
+Perubahan: menambah satu berkas bukti protocol\bukti\kutipan_log_server_restart_SF10_2026-12-16.txt (baris utuh dari log server PostgreSQL, tanpa suntingan; hash berkas sumber tercantum di kepala berkas); tidak ada perubahan pada logs\ atau data mentah; commit: belum di-commit.
+Perintah: grep dan salinan baca-saja atas C:\Program Files\PostgreSQL\18\data\log\postgresql-2026-12-16_193018.log, postgresql-2026-12-16_220145.log, postgresql-2026-12-16_224406.log (tercatat di logs/commands.log bila lewat Claude Code).
+Hasil (dari kutipan dan runs.jsonl): penghentian bersih 22:01:43 (checkpoint shutdown immediate), server start 22:01:45; eksekusi pertama SF10 I2 22:01:48,225 (main_SF10_I2_runs.jsonl). Penghentian bersih 22:44:04, server start 22:44:06; eksekusi pertama cek ulang SF10 I0 22:44:09,410 (main_SF10_I0_runs.jsonl). Antara 22:01:45 dan 22:44:04 log tidak memuat restart lain. SHA-256 berkas kutipan 8B18A7D48BC86A1B319AE41A360DCF3A58AF5A624F9F3582BBD23E3B303C1599 (sha256sum 2026-12-19). Ini menutup ⚠ "restart awal blok ... tidak ada bukti berkas" pada entri 2026-12-16 22:01:48 dan 2026-12-16 22:44:09 hanya sebagai verifikasi pascaeksekusi: restart bersih terbukti ada tepat sebelum blok, tetapi log server tidak mencatat pelakunya (kesimpulan "oleh runner" berasal dari kecocokan waktu ⚠). Entri lama tidak disunting.
+Penyimpangan protokol: tidak ada tambahan; ketiadaan precheck cek ulang SF10 I0 tetap sebagai penyimpangan prosedur pada entri insiden.
+Langkah berikutnya: commit berkas kutipan dan entri ini (keputusan pengguna); isi Tabel 4.1 dengan "ya (22:01:45)" dan "ya (22:44:06)" disertai catatan sumber.

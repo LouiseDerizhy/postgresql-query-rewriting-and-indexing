@@ -1,0 +1,13 @@
+# Kutipan log server PostgreSQL (baris utuh, tanpa suntingan), restart awal blok SF10 I2 dan SF10 cek ulang I0
+# Sumber: C:\Program Files\PostgreSQL\18\data\log\ ; disalin 2026-12-19 (pascaeksekusi G4), hanya baca.
+# --- postgresql-2026-12-16_193018.log (SHA-256 berkas sumber 22E51CB4F315404649C73910644386E46AB72C76E095644F3858D4EDEFD670B7; baris 26,27,28)
+2026-12-16 22:01:43 +07 LOG:  shutting down
+2026-12-16 22:01:43 +07 LOG:  checkpoint starting: shutdown immediate
+2026-12-16 22:01:43 +07 LOG:  checkpoint complete: wrote 91 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.030 s, total=0.048 s; sync files=21, longest=0.002 s, average=0.002 s; distance=801 kB, estimate=432002 kB; lsn=C/D3EA0978, redo lsn=C/D3EA0978
+# --- postgresql-2026-12-16_220145.log (SHA-256 berkas sumber D2BADDC69E7E63301CD441100FD0DD90A8074495993059EBA24D2E8D9F8A9A97; baris 1,6,7,8)
+2026-12-16 22:01:45 +07 LOG:  database system was shut down at 2026-12-16 22:01:43 +07
+2026-12-16 22:44:04 +07 LOG:  shutting down
+2026-12-16 22:44:04 +07 LOG:  checkpoint starting: shutdown immediate
+2026-12-16 22:44:04 +07 LOG:  checkpoint complete: wrote 99 buffers (0.1%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.009 s, sync=0.045 s, total=0.064 s; sync files=30, longest=0.002 s, average=0.002 s; distance=884 kB, estimate=884 kB; lsn=C/D3F9E4B8, redo lsn=C/D3F9E4B8
+# --- postgresql-2026-12-16_224406.log (SHA-256 berkas sumber 637490D178A145B60160B134B8A1AD627459778F5DEFECAD7E96857CF43189A0; baris 1)
+2026-12-16 22:44:06 +07 LOG:  database system was shut down at 2026-12-16 22:44:04 +07
