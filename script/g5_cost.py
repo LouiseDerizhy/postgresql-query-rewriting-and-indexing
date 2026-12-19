@@ -52,9 +52,8 @@ def walk(n, depth, out):
 
 
 def qerr(e, a):
-    if a is None or a <= 0:
-        return ""
-    e = max(e, 1e-9)
+    if a is None: return ""
+    e = max(e, 1.0); a = max(a, 1.0)
     return round(max(a / e, e / a), 2)
 
 
